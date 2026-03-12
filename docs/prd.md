@@ -1,6 +1,6 @@
 # Definição de Requisitos do Produto (PRD)
 
-#Descrição do produto
+## Descrição do produto
 
 **Problema**: Fisioterapeutas autônomos sofrem com a ineficiência na captação de pacientes para atendimento domiciliar, resultando em agendas ociosas, instabilidade financeira e forte dependência de canais orgânicos limitados ou de planos de saúde que repassam baixos valores.
 

@@ -38,7 +38,7 @@ export default function AppointmentPage() {
 
       <main className="max-w-7xl mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
+
           {/* Profile Column */}
           <section className="lg:col-span-5 space-y-8">
             {/* Profile Identity Card */}
@@ -59,7 +59,7 @@ export default function AppointmentPage() {
               <div className="inline-block mt-4 px-4 py-1.5 bg-[#E0FDFC] text-[#00A594] rounded-full text-sm font-semibold border border-[#00E5CC]/20">
                 CREFITO Verificado • SP-123456
               </div>
-              
+
               {/* Stats Grid */}
               <div className="grid grid-cols-3 gap-3 mt-8">
                 <div className="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm">
@@ -85,7 +85,7 @@ export default function AppointmentPage() {
                 </div>
               </div>
             </div>
-            
+
             {/* Bio Section */}
             <div className="space-y-4">
               <h3 className="text-2xl font-bold text-slate-800">Sobre o Profissional</h3>
@@ -138,16 +138,15 @@ export default function AppointmentPage() {
               <h3 className="text-2xl font-bold text-slate-800 mb-6">Horários disponíveis</h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                 {times.map((item, idx) => (
-                  <button 
+                  <button
                     key={idx}
                     onClick={() => !item.disabled && setSelectedTime(item.time)}
-                    className={`py-4 rounded-2xl font-bold transition-all ${
-                      item.disabled 
+                    className={`py-4 rounded-2xl font-bold transition-all ${item.disabled
                         ? 'border border-gray-200 bg-gray-50 text-slate-300 cursor-not-allowed'
                         : selectedTime === item.time
                           ? 'border-2 border-[#00E5CC] bg-[#00E5CC]/10 text-slate-800'
                           : 'border border-gray-200 text-slate-700 hover:border-[#00E5CC] hover:bg-[#F0F9FF]'
-                    }`}
+                      }`}
                   >
                     {item.time}
                   </button>

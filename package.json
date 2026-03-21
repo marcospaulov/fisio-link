@@ -1,0 +1,16 @@
+{
+  "name": "fisio-link",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "docker-compose up --build",
+    "up": "docker-compose up -d",
+    "down": "docker-compose down"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

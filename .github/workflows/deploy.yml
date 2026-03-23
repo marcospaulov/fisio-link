@@ -65,6 +65,13 @@ jobs:
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
+      - name: Debug Environment Variables
+        run: |
+          echo "Deploying Frontend - Environment Check:"
+          echo "VERCEL_ORG_ID exists: ${{ env.VERCEL_ORG_ID != '' }}"
+          echo "VERCEL_PROJECT_ID exists: ${{ env.VERCEL_PROJECT_ID != '' }}"
+          echo "VERCEL_TOKEN exists: ${{ env.VERCEL_TOKEN != '' }}"
+
       - name: Pull Vercel Environment Information
         run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
         working-directory: ./apps/frontend
@@ -96,6 +103,13 @@ jobs:
 
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
+
+      - name: Debug Environment Variables
+        run: |
+          echo "Deploying Backend - Environment Check:"
+          echo "VERCEL_ORG_ID exists: ${{ env.VERCEL_ORG_ID != '' }}"
+          echo "VERCEL_PROJECT_ID exists: ${{ env.VERCEL_PROJECT_ID != '' }}"
+          echo "VERCEL_TOKEN exists: ${{ env.VERCEL_TOKEN != '' }}"
 
       - name: Pull Vercel Environment Information
         run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}

@@ -8,6 +8,8 @@
     "start": "next start"
   },
   "dependencies": {
+    "@clerk/nextjs": "^6.19.0",
+    "axios": "^1.13.6",
     "next": "latest",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"

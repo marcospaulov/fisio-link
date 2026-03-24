@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { SignedIn, SignedOut, UserButton } from '@clerk/nextjs';
 
 export default function Home() {
   const [activeSpecialty, setActiveSpecialty] = useState<string>('Ortopedia');
@@ -57,6 +58,15 @@ export default function Home() {
               <Link href="/dashboard" className="relative font-medium text-slate-600 uppercase text-sm tracking-wider hover:text-[#13ecda] transition-colors after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-[#13ecda] hover:after:w-full after:transition-all">Agenda</Link>
               <Link href="#" className="relative font-medium text-slate-600 uppercase text-sm tracking-wider hover:text-[#13ecda] transition-colors after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-[#13ecda] hover:after:w-full after:transition-all">Mensagens</Link>
               <Link href="/perfil" className="relative font-medium text-slate-600 uppercase text-sm tracking-wider hover:text-[#13ecda] transition-colors after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-[#13ecda] hover:after:w-full after:transition-all">Perfil</Link>
+              <SignedOut>
+                <Link href="/sign-in" className="ml-4 rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:border-[#13ecda] hover:text-[#13ecda] transition-colors">Entrar</Link>
+                <Link href="/sign-up" className="rounded-xl bg-[#13ecda] px-4 py-2 text-sm font-bold text-slate-900 hover:bg-[#0fbdad] transition-colors">Criar conta</Link>
+              </SignedOut>
+              <SignedIn>
+                <div className="ml-4">
+                  <UserButton afterSignOutUrl="/" />
+                </div>
+              </SignedIn>
               
               <div className="relative ml-4">
                 <button className="text-slate-500 hover:text-[#13ecda] transition-colors">

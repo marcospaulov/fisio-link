@@ -2,7 +2,7 @@ FROM node:20-alpine AS deps
 WORKDIR /app
 COPY package*.json ./
 COPY apps/backend/package*.json ./apps/backend/
-RUN npm ci --workspace=apps/backend
+RUN npm ci --workspace=apps/backend && mkdir -p /app/apps/backend/node_modules
 
 FROM node:20-alpine AS builder
 WORKDIR /app

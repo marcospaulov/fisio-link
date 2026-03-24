@@ -2,7 +2,7 @@ FROM node:20-alpine AS deps
 WORKDIR /app
 COPY package*.json ./
 COPY apps/frontend/package*.json ./apps/frontend/
-RUN npm ci --workspace=apps/frontend
+RUN npm ci --workspace=apps/frontend && mkdir -p /app/apps/frontend/node_modules
 
 FROM node:20-alpine AS builder
 WORKDIR /app
@@ -10,12 +10,12 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/apps/frontend/node_modules ./apps/frontend/node_modules
 COPY . .
 WORKDIR /app/apps/frontend
-RUN npm run build
+RUN npm run build && mkdir -p public
 
 FROM node:20-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
-COPY --from=builder /app/apps/frontend/.next/standalone ./apps/frontend/
+COPY --from=builder /app/apps/frontend/.next/standalone ./
 COPY --from=builder /app/apps/frontend/.next/static ./apps/frontend/.next/static
 COPY --from=builder /app/apps/frontend/public ./apps/frontend/public
 WORKDIR /app/apps/frontend

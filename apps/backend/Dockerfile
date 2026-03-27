@@ -29,7 +29,7 @@ COPY --from=deps /app/apps/backend/node_modules ./apps/backend/node_modules
 COPY apps/backend/start.sh /app/apps/backend/start.sh
 
 WORKDIR /app/apps/backend
-RUN chmod +x start.sh
+RUN sed -i 's/\r//' start.sh && chmod +x start.sh
 
 EXPOSE 3333
 CMD ["./start.sh"]

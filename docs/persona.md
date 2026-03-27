@@ -7,7 +7,8 @@
 **Nome fictício:** Marcela  
 
 **Foto / Ilustração (link ou placeholder):** 
-[Foto da Marcela](https://t3.ftcdn.net/jpg/10/74/11/24/360_F_1074112492_iJQDCuOOQKoAAn7rWnxUj8Od9FNndk97.jpg)
+
+![Foto da Marcela](https://t3.ftcdn.net/jpg/10/74/11/24/360_F_1074112492_iJQDCuOOQKoAAn7rWnxUj8Od9FNndk97.jpg)
 
 **Frase que define a persona:**  
 > "Recuperação e bem-estar em cada movimento."

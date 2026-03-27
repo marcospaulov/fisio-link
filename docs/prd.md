@@ -12,7 +12,7 @@ Nossos Diferenciais:
 
 - Verificação rigorosa de credenciais (CREFITO ativo) para garantir segurança aos pacientes.
 
-- Sistema de match inteligente baseado em geolocalização e especialidade (ex: ortopedia, geriatria, neurologia).
+- Sistema de match inteligente baseado em geolocalização e especialidade (ex: ortopedia, geriatria).
 
 - Gestão de ponta a ponta: do descobrimento ao pagamento e reagendamento, tudo no mesmo ambiente.
 

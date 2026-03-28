@@ -1,13 +1,17 @@
-import { Controller, Post, Body, HttpCode, HttpStatus, UnauthorizedException, Get, UseGuards, Req } from '@nestjs/common';
+import { Controller, Post, Body, HttpCode, HttpStatus, UnauthorizedException, Get, UseGuards, Req, NotFoundException } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { AuthGuard } from './auth.guard';
 import { RolesGuard } from './roles.guard';
 import { Roles } from './decorators/roles.decorator';
 import { LoginDto, RegisterDto } from './dto/auth.dto';
+import { PrismaService } from '../prisma/prisma.service';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) {}
+  constructor(
+    private readonly authService: AuthService,
+    private readonly prisma: PrismaService,
+  ) {}
 
   @Post('register')
   @HttpCode(HttpStatus.CREATED)
@@ -37,14 +41,23 @@ export class AuthController {
   @Get('me')
   @UseGuards(AuthGuard)
   async getMe(@Req() req: any) {
-    // req.user contém o objeto Auth do Clerk injetado pelo AuthGuard
-    const { userId, publicMetadata } = req.user;
-    
+    // req.user.userId é o clerkId (sub do JWT), injetado pelo AuthGuard após syncUser()
+    const clerkId = req.user.userId;
+
+    // Busca o usuário do banco — o guard já garantiu a sincronização antes deste ponto
+    const cliente = await this.prisma.cliente.findUnique({
+      where: { clerkId },
+    });
+
+    if (!cliente) {
+      throw new NotFoundException('Usuário não encontrado no banco de dados.');
+    }
+
     return {
-        userId,
-        nome: `${req.user.firstName ?? ''} ${req.user.lastName ?? ''}`.trim(),
-        role: publicMetadata?.role || 'paciente', // Padrão
-        message: 'Você está autenticado!'
+      userId: clerkId,
+      nome: cliente.nome,
+      role: cliente.role?.toLowerCase() || 'paciente',
+      message: 'Você está autenticado!',
     };
   }
 

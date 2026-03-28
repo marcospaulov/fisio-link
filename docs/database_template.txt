@@ -1,0 +1,58 @@
+
+Usuário {
+	e-mail
+	senha
+	nome
+	data_nascimento
+	endereço: endereco
+}
+
+Paciente {
+	id: usuário
+	cpf
+	convenio
+	cuidados especiais
+}
+
+Fisioterapeuta {
+	id: usuário
+	crefito
+	especialização
+	raio atendimento
+	certificações
+	horário de expediente
+	dias disponíveis
+	valor do atendimento
+}
+
+Agenda {
+	id: Fisioterapeuta
+	id: Paciente
+	descrição atendimento
+	data hora
+	endereço
+}
+
+Atendimento {
+	id: agenda
+	valor
+	aprovação
+}
+
+Avaliação {
+	id: Paciente
+	id: fisioterapeuta
+	nota
+	descrição
+}
+
+Endereço {
+	País
+	estado
+	cidade
+	rua
+	numero
+	bairro
+	cep
+	complemento
+}

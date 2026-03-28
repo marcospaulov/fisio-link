@@ -1,11 +1,12 @@
-import { Injectable, CanActivate, ExecutionContext, UnauthorizedException, Inject } from '@nestjs/common';
-import { ClerkClient } from '@clerk/backend';
+import { Injectable, CanActivate, ExecutionContext, UnauthorizedException, Logger } from '@nestjs/common';
+import { verifyToken } from '@clerk/backend';
 import { SyncService } from '../sync/sync.service';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
+  private readonly logger = new Logger(AuthGuard.name);
+
   constructor(
-    @Inject('CLERK_CLIENT') private clerk: ClerkClient,
     private syncService: SyncService,
   ) {}
 
@@ -18,26 +19,32 @@ export class AuthGuard implements CanActivate {
     }
 
     try {
-      // Verifica o token usando o Clerk.
-      // Se CLERK_JWT_KEY não estiver no env, o Clerk fará um request ao JWKS (Network-based).
-      const requestState = await this.clerk.authenticateRequest(request, {
+      // verifyToken é uma função standalone do @clerk/backend que valida
+      // corretamente o JWT retornado por getToken() do @clerk/nextjs no frontend.
+      // (authenticateRequest é apenas para fluxos baseados em cookies de sessão)
+      const payload = await verifyToken(token, {
+        secretKey: process.env.CLERK_SECRET_KEY,
         jwtKey: process.env.CLERK_JWT_KEY,
-        authorizedParties: process.env.AUTHORIZED_PARTY ? [process.env.AUTHORIZED_PARTY] : undefined,
+        authorizedParties: process.env.AUTHORIZED_PARTY
+          ? [process.env.AUTHORIZED_PARTY]
+          : undefined,
       });
 
-      if (!requestState.isAuthenticated) {
-        throw new UnauthorizedException(requestState.message || 'Token inválido ou expirado');
+      const userId = payload.sub;
+
+      if (!userId) {
+        throw new UnauthorizedException('Token sem userId válido');
       }
 
-      const auth = requestState.toAuth();
-      const userId = auth.userId;
-
-      // Sincroniza o usuário (Execução pós-auth no backend conforme requisito)
+      // Sincroniza o usuário no banco a cada requisição autenticada.
+      // Isso garante que após sign-up/sign-in via Clerk o usuário exista no banco.
       await this.syncService.syncUser(userId);
 
-      request.user = auth;
+      // Injeta o payload do JWT no request para uso nos controllers
+      request.user = { ...payload, userId };
       return true;
     } catch (error) {
+      this.logger.error(`Falha na autenticação: ${error.message}`);
       throw new UnauthorizedException(error.message || 'Falha na autenticação');
     }
   }

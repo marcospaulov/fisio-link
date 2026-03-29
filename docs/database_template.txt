@@ -1,53 +1,59 @@
 
-Usuário {
-	e-mail
-	senha
-	nome
-	data_nascimento
-	endereço: endereco
+PROPOSTA DE BANCO (RELACIONAL)
+
+USUARIO {
+	id (pk, uuid)
+	email (unique, not null)
+	password_hash (not null)
+	nome (not null)
+	data_nascimento (date)
+	telefone
+	created_at
+	updated_at
 }
 
-Paciente {
-	id: usuário
-	cpf
+PACIENTE {
+	id (pk, uuid)
+	usuario_id (fk -> USUARIO.id, unique, not null)
+	cpf (unique, not null)
 	convenio
-	cuidados especiais
+	cuidados_especiais
+	created_at
+	updated_at
 }
 
-Fisioterapeuta {
-	id: usuário
-	crefito
-	especialização
-	raio atendimento
-	certificações
-	horário de expediente
-	dias disponíveis
-	valor do atendimento
+FISIOTERAPEUTA {
+	id (pk, uuid)
+	usuario_id (fk -> USUARIO.id, unique, not null)
+	crefito (unique, not null)
+	especializacao
+	raio_atendimento_km
+	valor_atendimento
+	bio
+	ativo
+	created_at
+	updated_at
 }
 
-Agenda {
-	id: Fisioterapeuta
-	id: Paciente
-	descrição atendimento
-	data hora
-	endereço
+FISIOTERAPEUTA_CERTIFICACAO {
+	id (pk, uuid)
+	fisioterapeuta_id (fk -> FISIOTERAPEUTA.id, not null)
+	nome (not null)
+	instituicao
+	data_emissao
 }
 
-Atendimento {
-	id: agenda
-	valor
-	aprovação
+FISIOTERAPEUTA_DISPONIBILIDADE {
+	id (pk, uuid)
+	fisioterapeuta_id (fk -> FISIOTERAPEUTA.id, not null)
+	dia_semana (0-6)
+	hora_inicio
+	hora_fim
 }
 
-Avaliação {
-	id: Paciente
-	id: fisioterapeuta
-	nota
-	descrição
-}
-
-Endereço {
-	País
+ENDERECO {
+	id (pk, uuid)
+	pais
 	estado
 	cidade
 	rua
@@ -55,4 +61,54 @@ Endereço {
 	bairro
 	cep
 	complemento
+	latitude
+	longitude
 }
+
+AGENDA {
+	id (pk, uuid)
+	paciente_id (fk -> PACIENTE.id, not null)
+	fisioterapeuta_id (fk -> FISIOTERAPEUTA.id, not null)
+	endereco_id (fk -> ENDERECO.id)
+	descricao_atendimento
+	data_hora_inicio (not null)
+	data_hora_fim (not null)
+	status (SOLICITADO | CONFIRMADO | CONCLUIDO | CANCELADO)
+	origem_endereco_snapshot (json, opcional)
+	created_at
+	updated_at
+}
+
+ATENDIMENTO {
+	id (pk, uuid)
+	agenda_id (fk -> AGENDA.id, unique, not null)
+	valor (not null)
+	aprovado (boolean)
+	status_pagamento (PENDENTE | APROVADO | ESTORNADO)
+	observacoes
+	realizado_em
+	created_at
+	updated_at
+}
+
+AVALIACAO {
+	id (pk, uuid)
+	atendimento_id (fk -> ATENDIMENTO.id, unique, not null)
+	paciente_id (fk -> PACIENTE.id, not null)
+	fisioterapeuta_id (fk -> FISIOTERAPEUTA.id, not null)
+	nota (1..5, not null)
+	descricao
+	created_at
+}
+
+REGRAS E CONSTRAINTS
+1) Relacao N:N entre PACIENTE e FISIOTERAPEUTA ocorre por AGENDA.
+2) UNIQUE: USUARIO.email, PACIENTE.cpf, FISIOTERAPEUTA.crefito.
+3) CHECK: AVALIACAO.nota between 1 and 5.
+4) CHECK: AGENDA.data_hora_fim > AGENDA.data_hora_inicio.
+5) CHECK: FISIOTERAPEUTA.raio_atendimento_km >= 0 e ATENDIMENTO.valor >= 0.
+6) Indices sugeridos:
+	 - AGENDA(fisioterapeuta_id, data_hora_inicio)
+	 - AGENDA(paciente_id, data_hora_inicio)
+	 - AGENDA(status, data_hora_inicio)
+7) Regra de negocio: impedir sobreposicao de horarios para o mesmo fisioterapeuta.

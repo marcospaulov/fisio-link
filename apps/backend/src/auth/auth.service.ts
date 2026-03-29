@@ -2,6 +2,7 @@ import { Injectable, Inject, UnauthorizedException, Logger, ConflictException } 
 import type { ClerkClient } from '@clerk/backend';
 import axios from 'axios';
 import { SyncService } from '../sync/sync.service';
+import { UserRole } from './dto/auth.dto';
 
 @Injectable()
 export class AuthService {
@@ -12,7 +13,7 @@ export class AuthService {
     private syncService: SyncService,
   ) {}
 
-  async register(email: string, pass: string, nome: string, role?: string) {
+  async register(email: string, pass: string, nome: string, role?: UserRole) {
     try {
       this.logger.log(`Registrando usuário: ${email} com role ${role || 'paciente'}`);
       const user = await this.clerk.users.createUser({
@@ -45,7 +46,6 @@ export class AuthService {
   async login(email: string, pass: string) {
     try {
       this.logger.log(`Iniciando login para: ${email}`);
-      const CLERK_PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
       
       // Clerk Frontend API (FAPI) para login (atuando como proxy)
       const response = await axios.post(

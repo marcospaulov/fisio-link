@@ -1,6 +1,15 @@
-import { Injectable, Inject, Logger } from '@nestjs/common';
+import { ConflictException, Injectable, Inject, Logger } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import type { ClerkClient, User } from '@clerk/backend';
+
+type AppRole = 'PACIENTE' | 'FISIOTERAPEUTA';
+
+export interface SyncedUserContext {
+  usuarioId: string;
+  role: AppRole;
+  email: string;
+  nome: string;
+}
 
 @Injectable()
 export class SyncService {
@@ -11,7 +20,12 @@ export class SyncService {
     @Inject('CLERK_CLIENT') private clerk: ClerkClient,
   ) {}
 
-  async syncUser(clerkUserId: string) {
+  private normalizeRole(roleRaw: unknown): AppRole {
+    const role = String(roleRaw ?? 'PACIENTE').toUpperCase();
+    return role === 'FISIOTERAPEUTA' ? 'FISIOTERAPEUTA' : 'PACIENTE';
+  }
+
+  async syncUser(clerkUserId: string): Promise<SyncedUserContext> {
     try {
       this.logger.log(`Iniciando sincronização para o usuário: ${clerkUserId}`);
       const user: User = await this.clerk.users.getUser(clerkUserId);
@@ -21,45 +35,70 @@ export class SyncService {
         throw new Error(`Usuário ${clerkUserId} não possui e-mail.`);
       }
 
-      // Extrai a role do publicMetadata do Clerk
-      // O Clerk permite guardar { "role": "fisioterapeuta" } em public_metadata
-      const clerkRole: string = (user.publicMetadata?.role as string) || 'PACIENTE';
-      const role = clerkRole.toUpperCase() === 'FISIOTERAPEUTA' ? 'FISIOTERAPEUTA' : 'PACIENTE';
+      const role = this.normalizeRole(user.publicMetadata?.role);
+      const nome = `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim();
 
-      // Sincroniza com a tabela de Clientes (ou Fisioterapeutas caso queira separar)
-      // Para este MVP, manteremos no Cliente com a flag de role como solicitado.
-      await this.prisma.cliente.upsert({
-        where: { email },
-        update: {
-          clerkId: user.id,
-          nome: `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim(),
-          role: role as any,
-        },
-        create: {
-          clerkId: user.id,
-          email,
-          nome: `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim(),
-          role: role as any,
-        },
+      const existingUsuario = await this.prisma.usuario.findUnique({
+        where: { clerkId: user.id },
+        select: { id: true },
       });
 
-      // Se for fisioterapeuta, também garante que esteja na tabela de Fisioterapeutas
+      if (!existingUsuario) {
+        const emailConflict = await this.prisma.usuario.findUnique({
+          where: { email },
+          select: { id: true, clerkId: true },
+        });
+
+        if (emailConflict && emailConflict.clerkId !== user.id) {
+          this.logger.warn(
+            `Conflito de sincronização para ${email}: clerkId existente=${emailConflict.clerkId}, recebido=${user.id}`,
+          );
+          throw new ConflictException(
+            'Já existe um usuário local com este e-mail vinculado a outro identificador de autenticação. Faça a migração manual antes de continuar.',
+          );
+        }
+      }
+
+      const usuario = existingUsuario
+        ? await this.prisma.usuario.update({
+            where: { id: existingUsuario.id },
+            data: {
+              clerkId: user.id,
+              email,
+              nome,
+              role,
+            },
+          })
+        : await this.prisma.usuario.create({
+            data: {
+              clerkId: user.id,
+              email,
+              nome,
+              role,
+            },
+          });
+
       if (role === 'FISIOTERAPEUTA') {
         await this.prisma.fisioterapeuta.upsert({
-          where: { email },
-          update: {
-            clerkId: user.id,
-            nome: `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim(),
-          },
-          create: {
-            clerkId: user.id,
-            email,
-            nome: `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim(),
-          },
+          where: { usuarioId: usuario.id },
+          update: {},
+          create: { usuarioId: usuario.id },
+        });
+      } else {
+        await this.prisma.paciente.upsert({
+          where: { usuarioId: usuario.id },
+          update: {},
+          create: { usuarioId: usuario.id },
         });
       }
 
       this.logger.log(`Usuário ${email} sincronizado como ${role}.`);
+      return {
+        usuarioId: usuario.id,
+        role,
+        email,
+        nome,
+      };
     } catch (error) {
       this.logger.error(`Erro ao sincronizar usuário ${clerkUserId}: ${error.message}`);
       throw error;

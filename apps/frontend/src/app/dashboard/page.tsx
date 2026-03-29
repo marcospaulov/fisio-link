@@ -110,13 +110,13 @@ export default function Dashboard() {
                     </div>
                   </div>
                 </div>
-                <div className="bg-[#e0fbf8] rounded-2xl p-4 mb-6">
+                <div className="bg-soft-cyan rounded-2xl p-4 mb-6">
                   <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Motivo</p>
                   <p className="text-slate-700 font-semibold">Reabilitação Pós-operatória (Joelho)</p>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
-                  <button className="py-4 rounded-3xl font-bold text-red-500 border border-red-100 bg-[#fff1f1] hover:bg-red-100 transition-colors">Recusar</button>
-                  <button className="py-4 rounded-3xl font-bold text-white bg-[#17e9d1] shadow-lg shadow-cyan-200 hover:bg-cyan-400 transition-colors">Aceitar</button>
+                  <button className="py-4 rounded-3xl font-bold text-red-500 border border-red-100 bg-soft-red hover:bg-red-100 transition-colors">Recusar</button>
+                  <button className="py-4 rounded-3xl font-bold text-white bg-primary-cyan shadow-lg shadow-cyan-200 hover:bg-cyan-400 transition-colors">Aceitar</button>
                 </div>
               </article>
 
@@ -139,13 +139,13 @@ export default function Dashboard() {
                     </div>
                   </div>
                 </div>
-                <div className="bg-[#e0fbf8] rounded-2xl p-4 mb-6">
+                <div className="bg-soft-cyan rounded-2xl p-4 mb-6">
                   <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Motivo</p>
                   <p className="text-slate-700 font-semibold">Dor Lombar Crônica - Pilates Clínico</p>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
-                  <button className="py-4 rounded-3xl font-bold text-red-500 border border-red-100 bg-[#fff1f1] hover:bg-red-100 transition-colors">Recusar</button>
-                  <button className="py-4 rounded-3xl font-bold text-white bg-[#17e9d1] shadow-lg shadow-cyan-200 hover:bg-cyan-400 transition-colors">Aceitar</button>
+                  <button className="py-4 rounded-3xl font-bold text-red-500 border border-red-100 bg-soft-red hover:bg-red-100 transition-colors">Recusar</button>
+                  <button className="py-4 rounded-3xl font-bold text-white bg-primary-cyan shadow-lg shadow-cyan-200 hover:bg-cyan-400 transition-colors">Aceitar</button>
                 </div>
               </article>
             </div>
@@ -155,7 +155,7 @@ export default function Dashboard() {
           <section className="p-6 mb-20">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-2xl font-bold text-slate-800">Próximo Atendimento</h2>
-              <span className="bg-[#e0fbf8] text-cyan-500 px-3 py-1 rounded-lg font-bold text-sm">Em 45 min</span>
+              <span className="bg-soft-cyan text-cyan-500 px-3 py-1 rounded-lg font-bold text-sm">Em 45 min</span>
             </div>
             <div className="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100">
               {/* Map Placeholder */}
@@ -181,7 +181,7 @@ export default function Dashboard() {
                 </div>
                 <div className="flex gap-3">
                   {/* Chat Icon */}
-                  <button className="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center text-cyan-500 border border-slate-100 hover:bg-cyan-50 transition-colors">
+                  <button title="Abrir chat" aria-label="Abrir chat" className="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center text-cyan-500 border border-slate-100 hover:bg-cyan-50 transition-colors">
                     <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                       <path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
                     </svg>
@@ -226,7 +226,7 @@ export default function Dashboard() {
         </footer>
 
         {/* Floating Action Button (Mobile) */}
-        <button className="md:hidden fixed bottom-24 right-6 w-16 h-16 bg-[#17e9d1] text-white rounded-full shadow-2xl flex items-center justify-center z-40">
+        <button title="Novo atendimento" aria-label="Novo atendimento" className="md:hidden fixed bottom-24 right-6 w-16 h-16 bg-primary-cyan text-white rounded-full shadow-2xl flex items-center justify-center z-40">
           <svg className="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 4v16m8-8H4" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
           </svg>

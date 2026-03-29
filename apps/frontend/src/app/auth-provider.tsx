@@ -1,9 +1,9 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import axios from 'axios';
 import { useRouter } from 'next/navigation';
 import { useAuth as useClerkAuth, useClerk } from '@clerk/nextjs';
+import { apiGet, getApiErrorMessage } from '@/lib/api';
 
 export interface User {
   userId: string;
@@ -27,9 +27,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const { isLoaded, isSignedIn, getToken } = useClerkAuth();
   const { signOut } = useClerk();
 
-  // URL do backend (ajuste conforme o ambiente)
-  const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:3333';
-
   const checkAuth = async () => {
     if (!isLoaded) {
       return;
@@ -49,13 +46,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         return;
       }
 
-      const response = await axios.get(`${BACKEND_URL}/auth/me`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
-
-      setUser(response.data);
+      const response = await apiGet<User>('/auth/me', token);
+      setUser(response);
     } catch (error) {
-      console.error('Falha ao autenticar:', error);
+      console.error('Falha ao autenticar:', getApiErrorMessage(error));
       setUser(null);
     } finally {
       setLoading(false);

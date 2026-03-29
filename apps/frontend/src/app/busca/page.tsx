@@ -18,7 +18,7 @@ export default function SearchPage() {
         
         <div className="flex items-center space-x-6">
           <div className="flex items-center text-gray-600 bg-gray-50 px-3 py-2 rounded-lg border border-gray-200">
-            <svg className="h-5 w-5 text-[#00E5CC] mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <svg className="h-5 w-5 text-primary-DEFAULT mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
               <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd"></path>
             </svg>
             <span className="font-medium text-sm uppercase">São Paulo</span>
@@ -29,9 +29,9 @@ export default function SearchPage() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-6 py-8 flex gap-8 w-full flex-grow">
+      <main className="max-w-7xl mx-auto px-6 py-8 flex gap-8 w-full grow">
         {/* Sidebar Filters */}
-        <aside className="w-72 flex-shrink-0 hidden lg:block">
+        <aside className="w-72 shrink-0 hidden lg:block">
           <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm sticky top-24">
             <h2 className="text-lg font-bold mb-6 text-gray-800">Filtrar por</h2>
             
@@ -40,15 +40,15 @@ export default function SearchPage() {
               <label className="block text-sm font-semibold text-gray-600 mb-3 uppercase tracking-wider">Especialidade</label>
               <div className="space-y-3">
                 <label className="flex items-center cursor-pointer group">
-                  <input type="checkbox" defaultChecked className="rounded border-gray-300 text-[#00E5CC] focus:ring-[#00E5CC] cursor-pointer" />
+                  <input type="checkbox" defaultChecked className="rounded border-gray-300 text-primary-DEFAULT focus:ring-primary-DEFAULT cursor-pointer" />
                   <span className="ml-3 text-gray-700 group-hover:text-gray-900">Ortopedia</span>
                 </label>
                 <label className="flex items-center cursor-pointer group">
-                  <input type="checkbox" className="rounded border-gray-300 text-[#00E5CC] focus:ring-[#00E5CC] cursor-pointer" />
+                  <input type="checkbox" className="rounded border-gray-300 text-primary-DEFAULT focus:ring-primary-DEFAULT cursor-pointer" />
                   <span className="ml-3 text-gray-700 group-hover:text-gray-900">Neurologia</span>
                 </label>
                 <label className="flex items-center cursor-pointer group">
-                  <input type="checkbox" className="rounded border-gray-300 text-[#00E5CC] focus:ring-[#00E5CC] cursor-pointer" />
+                  <input type="checkbox" className="rounded border-gray-300 text-primary-DEFAULT focus:ring-primary-DEFAULT cursor-pointer" />
                   <span className="ml-3 text-gray-700 group-hover:text-gray-900">Geriatria</span>
                 </label>
               </div>
@@ -57,7 +57,7 @@ export default function SearchPage() {
             {/* Price Range */}
             <div className="mb-8">
               <label className="block text-sm font-semibold text-gray-600 mb-3 uppercase tracking-wider">Preço da sessão</label>
-              <input type="range" min="50" max="500" defaultValue="200" className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#00E5CC]" />
+              <input title="Faixa de preço da sessão" aria-label="Faixa de preço da sessão" type="range" min="50" max="500" defaultValue="200" className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-DEFAULT" />
               <div className="flex justify-between mt-2 text-xs font-medium text-gray-500">
                 <span>R$ 50</span>
                 <span>R$ 500+</span>
@@ -67,14 +67,14 @@ export default function SearchPage() {
             {/* Distance Filter */}
             <div className="mb-8">
               <label className="block text-sm font-semibold text-gray-600 mb-3 uppercase tracking-wider">Distância</label>
-              <select className="w-full border-gray-200 text-gray-700 rounded-xl focus:border-[#00E5CC] focus:ring-[#00E5CC] h-10 px-3 outline-none cursor-pointer">
+              <select title="Filtro de distância" aria-label="Filtro de distância" className="w-full border-gray-200 text-gray-700 rounded-xl focus:border-primary-DEFAULT focus:ring-primary-DEFAULT h-10 px-3 outline-none cursor-pointer">
                 <option>Menos de 5 km</option>
                 <option>Menos de 10 km</option>
                 <option>Qualquer distância</option>
               </select>
             </div>
             
-            <button className="w-full py-3 bg-[#00E5CC] text-gray-900 font-bold rounded-xl hover:bg-[#00D1BA] transition-all shadow-md shadow-[#00E5CC]/20 active:scale-[0.98]">
+            <button className="w-full py-3 bg-primary-DEFAULT text-gray-900 font-bold rounded-xl hover:bg-[#00D1BA] transition-all shadow-md shadow-primary-DEFAULT/20 active:scale-[0.98]">
               Aplicar Filtros
             </button>
           </div>
@@ -87,19 +87,19 @@ export default function SearchPage() {
             <p className="text-gray-500 font-medium tracking-tight">124 especialistas encontrados</p>
             <div className="flex items-center space-x-4">
               <div className="flex bg-white rounded-lg p-1 border border-gray-100 shadow-sm">
-                <button className="p-2 bg-[#00E5CC]/10 text-[#00E5CC] rounded-md transition-colors">
+                <button title="Visualização em lista" aria-label="Visualização em lista" className="p-2 bg-primary-DEFAULT/10 text-primary-DEFAULT rounded-md transition-colors">
                   <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                     <path fillRule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd"></path>
                   </svg>
                 </button>
-                <button className="p-2 text-gray-400 hover:text-gray-600 transition-colors">
+                <button title="Visualização em grade" aria-label="Visualização em grade" className="p-2 text-gray-400 hover:text-gray-600 transition-colors">
                   <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                     <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
                   </svg>
                 </button>
               </div>
               <div className="relative">
-                <select className="pl-4 pr-10 py-2 bg-white border border-gray-100 rounded-xl shadow-sm appearance-none focus:outline-none focus:ring-1 focus:ring-[#00E5CC] text-sm font-semibold text-gray-700 cursor-pointer h-10">
+                <select title="Ordenação dos resultados" aria-label="Ordenação dos resultados" className="pl-4 pr-10 py-2 bg-white border border-gray-100 rounded-xl shadow-sm appearance-none focus:outline-none focus:ring-1 focus:ring-primary-DEFAULT text-sm font-semibold text-gray-700 cursor-pointer h-10">
                   <option>Relevância</option>
                   <option>Menor preço</option>
                   <option>Melhor avaliação</option>
@@ -117,19 +117,19 @@ export default function SearchPage() {
           <div className="space-y-6">
             
             {/* Card 1 */}
-            <article className="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-50 flex flex-col md:flex-row items-center md:items-start transition-all hover:shadow-lg hover:border-[#00E5CC]/20 group">
-              <div className="relative flex-shrink-0">
-                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrRkrQzHDUVXYwohgwrwMoC3W0Odh5s865B04EdA0wR7JojsnbZB-y_La_Jcj8dNCYoiNMR6sOhFq5PfNyJ6F_fX8P5pzxx6U-TRXOBhFeSa9yNd-P63NkD_svAmjZY1wINeOTV-u9vS9vZYsn14cL3s5jRbVQe8hIYJ0Gpv5VppYGCamBW9QfqtGe-EZzm0O1JmycXYaURywwFFMXbzLZsW-crMgcsHb9hRV-7SkuwLj0CpkxQ1WsHfNNUoCGbD9dlQA2HVY8ZHw" alt="Dra. Elena Rodriguez" className="w-32 h-32 rounded-[1.5rem] object-cover bg-gray-100" />
-                <span className="absolute bottom-1 right-1 w-5 h-5 bg-[#00E5CC] border-4 border-white rounded-full"></span>
+            <article className="bg-white rounded-4xl p-6 shadow-sm border border-gray-50 flex flex-col md:flex-row items-center md:items-start transition-all hover:shadow-lg hover:border-primary-DEFAULT/20 group">
+              <div className="relative shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrRkrQzHDUVXYwohgwrwMoC3W0Odh5s865B04EdA0wR7JojsnbZB-y_La_Jcj8dNCYoiNMR6sOhFq5PfNyJ6F_fX8P5pzxx6U-TRXOBhFeSa9yNd-P63NkD_svAmjZY1wINeOTV-u9vS9vZYsn14cL3s5jRbVQe8hIYJ0Gpv5VppYGCamBW9QfqtGe-EZzm0O1JmycXYaURywwFFMXbzLZsW-crMgcsHb9hRV-7SkuwLj0CpkxQ1WsHfNNUoCGbD9dlQA2HVY8ZHw" alt="Dra. Elena Rodriguez" className="w-32 h-32 rounded-3xl object-cover bg-gray-100" />
+                <span className="absolute bottom-1 right-1 w-5 h-5 bg-primary-DEFAULT border-4 border-white rounded-full"></span>
               </div>
               <div className="flex-1 mt-6 md:mt-0 md:ml-6 w-full flex flex-col justify-between h-full">
                 <div>
                   <div className="flex justify-between items-start">
                     <div>
-                      <h3 className="text-xl font-bold text-gray-900 group-hover:text-[#00E5CC] transition-colors">Dra. Elena Rodriguez</h3>
+                      <h3 className="text-xl font-bold text-gray-900 group-hover:text-primary-DEFAULT transition-colors">Dra. Elena Rodriguez</h3>
                       <p className="text-[#00D1BA] font-semibold mt-0.5 text-sm">Fisioterapeuta Ortopédica</p>
                     </div>
-                    <button className="text-gray-300 hover:text-red-400 transition-colors">
+                    <button title="Favoritar profissional" aria-label="Favoritar profissional" className="text-gray-300 hover:text-red-400 transition-colors">
                       <svg className="h-7 w-7" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                         <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd"></path>
                       </svg>
@@ -158,7 +158,7 @@ export default function SearchPage() {
                     <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Sessão a partir de</p>
                     <p className="text-2xl font-black text-gray-900">R$ 150<span className="text-sm font-normal text-gray-500">/hr</span></p>
                   </div>
-                  <Link href="/agendamento" className="px-8 py-3 bg-[#00E5CC] text-gray-900 font-bold rounded-2xl hover:bg-[#00D1BA] transition-all shadow-lg shadow-[#00E5CC]/20 active:scale-95 text-center w-full md:w-auto">
+                  <Link href="/agendamento" className="px-8 py-3 bg-primary-DEFAULT text-gray-900 font-bold rounded-2xl hover:bg-[#00D1BA] transition-all shadow-lg shadow-primary-DEFAULT/20 active:scale-95 text-center w-full md:w-auto">
                     Ver Perfil
                   </Link>
                 </div>
@@ -166,18 +166,18 @@ export default function SearchPage() {
             </article>
 
             {/* Card 2 */}
-            <article className="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-50 flex flex-col md:flex-row items-center md:items-start transition-all hover:shadow-lg hover:border-[#00E5CC]/20 group">
-              <div className="relative flex-shrink-0">
-                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYvf1o0W6OVfZcHN7qN375gqKrLS8dwkbazBK-K0kA7SLIDQOvu-AStHIecc6YAmU5knbdpTfI7R6CQVwdltE_O63FO_dd3-igeDBWwB9S8GJNSSZboQbnGUMlRqHEb5pDO-sVodr_gtFX3UQ6Z7cfa9iDjEoeq1NyJM7ARAtrxuOBKz2U_y2rG0ITUWKfiJh-coLtE6H-sh_mts5ihvx9RB93zCppkUtbgi77vm3HSEnel08hfaRDw8W56Ur3rN6e2uRUMQs-38I" alt="Dr. Marco Tulio" className="w-32 h-32 rounded-[1.5rem] object-cover bg-gray-100" />
+            <article className="bg-white rounded-4xl p-6 shadow-sm border border-gray-50 flex flex-col md:flex-row items-center md:items-start transition-all hover:shadow-lg hover:border-primary-DEFAULT/20 group">
+              <div className="relative shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYvf1o0W6OVfZcHN7qN375gqKrLS8dwkbazBK-K0kA7SLIDQOvu-AStHIecc6YAmU5knbdpTfI7R6CQVwdltE_O63FO_dd3-igeDBWwB9S8GJNSSZboQbnGUMlRqHEb5pDO-sVodr_gtFX3UQ6Z7cfa9iDjEoeq1NyJM7ARAtrxuOBKz2U_y2rG0ITUWKfiJh-coLtE6H-sh_mts5ihvx9RB93zCppkUtbgi77vm3HSEnel08hfaRDw8W56Ur3rN6e2uRUMQs-38I" alt="Dr. Marco Tulio" className="w-32 h-32 rounded-3xl object-cover bg-gray-100" />
               </div>
               <div className="flex-1 mt-6 md:mt-0 md:ml-6 w-full flex flex-col justify-between h-full">
                 <div>
                   <div className="flex justify-between items-start">
                     <div>
-                      <h3 className="text-xl font-bold text-gray-900 group-hover:text-[#00E5CC] transition-colors">Dr. Marco Tulio</h3>
+                      <h3 className="text-xl font-bold text-gray-900 group-hover:text-primary-DEFAULT transition-colors">Dr. Marco Tulio</h3>
                       <p className="text-[#00D1BA] font-semibold mt-0.5 text-sm">Fisioterapeuta Esportivo</p>
                     </div>
-                    <button className="text-gray-300 hover:text-red-400 transition-colors">
+                    <button title="Favoritar profissional" aria-label="Favoritar profissional" className="text-gray-300 hover:text-red-400 transition-colors">
                       <svg className="h-7 w-7" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                         <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd"></path>
                       </svg>
@@ -206,7 +206,7 @@ export default function SearchPage() {
                     <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Sessão a partir de</p>
                     <p className="text-2xl font-black text-gray-900">R$ 180<span className="text-sm font-normal text-gray-500">/hr</span></p>
                   </div>
-                  <Link href="/agendamento" className="px-8 py-3 bg-[#00E5CC] text-gray-900 font-bold rounded-2xl hover:bg-[#00D1BA] transition-all shadow-lg shadow-[#00E5CC]/20 active:scale-95 text-center w-full md:w-auto">
+                  <Link href="/agendamento" className="px-8 py-3 bg-primary-DEFAULT text-gray-900 font-bold rounded-2xl hover:bg-[#00D1BA] transition-all shadow-lg shadow-primary-DEFAULT/20 active:scale-95 text-center w-full md:w-auto">
                     Ver Perfil
                   </Link>
                 </div>
@@ -218,15 +218,15 @@ export default function SearchPage() {
           {/* Pagination */}
           <div className="mt-12 flex justify-center pb-8">
             <nav className="flex space-x-2">
-              <button className="h-10 w-10 flex items-center justify-center rounded-xl bg-white border border-gray-100 text-gray-400 hover:bg-gray-50 transition-colors cursor-not-allowed">
+              <button title="Página anterior" aria-label="Página anterior" className="h-10 w-10 flex items-center justify-center rounded-xl bg-white border border-gray-100 text-gray-400 hover:bg-gray-50 transition-colors cursor-not-allowed">
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                   <path fillRule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clipRule="evenodd"></path>
                 </svg>
               </button>
-              <button className="h-10 w-10 flex items-center justify-center rounded-xl bg-[#00E5CC] text-gray-900 font-bold shadow-md">1</button>
+              <button title="Página 1" aria-label="Página 1" className="h-10 w-10 flex items-center justify-center rounded-xl bg-primary-DEFAULT text-gray-900 font-bold shadow-md">1</button>
               <button className="h-10 w-10 flex items-center justify-center rounded-xl bg-white border border-gray-200 text-gray-600 font-bold hover:bg-gray-50 hover:border-gray-300 transition-colors">2</button>
               <button className="h-10 w-10 flex items-center justify-center rounded-xl bg-white border border-gray-200 text-gray-600 font-bold hover:bg-gray-50 hover:border-gray-300 transition-colors">3</button>
-              <button className="h-10 w-10 flex items-center justify-center rounded-xl bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors">
+              <button title="Próxima página" aria-label="Próxima página" className="h-10 w-10 flex items-center justify-center rounded-xl bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors">
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                   <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd"></path>
                 </svg>
@@ -244,7 +244,7 @@ export default function SearchPage() {
           </svg>
           <span className="text-[10px] font-bold">Início</span>
         </Link>
-        <Link href="/busca" className="flex flex-col items-center space-y-1 text-[#00E5CC]">
+        <Link href="/busca" className="flex flex-col items-center space-y-1 text-primary-DEFAULT">
           <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
           </svg>

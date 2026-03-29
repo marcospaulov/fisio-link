@@ -5,6 +5,7 @@ import { ClerkModule } from './clerk/clerk.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { SyncModule } from './sync/sync.module';
 import { AuthModule } from './auth/auth.module';
+import { AgendaModule } from './agenda/agenda.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { AuthModule } from './auth/auth.module';
     PrismaModule,
     SyncModule,
     AuthModule,
+    AgendaModule,
   ],
   controllers: [AppController],
   providers: [],

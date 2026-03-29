@@ -15,23 +15,147 @@ enum Role {
   FISIOTERAPEUTA
 }
 
-model Cliente {
-  id        String   @id @default(uuid())
-  clerkId   String   @unique
-  email     String   @unique
-  nome      String?
-  role      Role     @default(PACIENTE)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+enum AgendaStatus {
+  SOLICITADO
+  CONFIRMADO
+  CONCLUIDO
+  CANCELADO
+}
+
+enum StatusPagamento {
+  PENDENTE
+  APROVADO
+  ESTORNADO
+}
+
+model Usuario {
+  id             String          @id @default(uuid())
+  clerkId        String          @unique
+  email          String          @unique
+  nome           String?
+  dataNascimento DateTime?
+  telefone       String?
+  role           Role            @default(PACIENTE)
+  paciente       Paciente?
+  fisioterapeuta Fisioterapeuta?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+}
+
+model Paciente {
+  id              String      @id @default(uuid())
+  usuarioId       String      @unique
+  usuario         Usuario     @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  cpf             String?     @unique
+  convenio        String?
+  cuidadosEspeciais String?
+  agendas         Agenda[]
+  avaliacoes      Avaliacao[]
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
 }
 
 model Fisioterapeuta {
-  id        String   @id @default(uuid())
-  clerkId   String   @unique
-  email     String   @unique
-  nome      String?
-  crm       String?
-  role      Role     @default(FISIOTERAPEUTA)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id                   String                         @id @default(uuid())
+  usuarioId            String                         @unique
+  usuario              Usuario                        @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  crefito              String?                        @unique
+  especializacao       String?
+  raioAtendimentoKm    Float?
+  valorAtendimento     Decimal?                       @db.Decimal(10, 2)
+  bio                  String?
+  ativo                Boolean                        @default(true)
+  certificacoes        FisioterapeutaCertificacao[]
+  disponibilidades     FisioterapeutaDisponibilidade[]
+  agendas              Agenda[]
+  avaliacoesRecebidas  Avaliacao[]
+  createdAt            DateTime                       @default(now())
+  updatedAt            DateTime                       @updatedAt
+}
+
+model FisioterapeutaCertificacao {
+  id               String         @id @default(uuid())
+  fisioterapeutaId String
+  fisioterapeuta   Fisioterapeuta @relation(fields: [fisioterapeutaId], references: [id], onDelete: Cascade)
+  nome             String
+  instituicao      String?
+  dataEmissao      DateTime?
+}
+
+model FisioterapeutaDisponibilidade {
+  id               String         @id @default(uuid())
+  fisioterapeutaId String
+  fisioterapeuta   Fisioterapeuta @relation(fields: [fisioterapeutaId], references: [id], onDelete: Cascade)
+  diaSemana        Int
+  horaInicio       String
+  horaFim          String
+}
+
+model Endereco {
+  id          String   @id @default(uuid())
+  pais        String?
+  estado      String?
+  cidade      String?
+  rua         String?
+  numero      String?
+  bairro      String?
+  cep         String?
+  complemento String?
+  latitude    Float?
+  longitude   Float?
+  agendas     Agenda[]
+}
+
+model Agenda {
+  id                     String         @id @default(uuid())
+  pacienteId             String
+  fisioterapeutaId       String
+  enderecoId             String?
+  paciente               Paciente       @relation(fields: [pacienteId], references: [id], onDelete: Restrict)
+  fisioterapeuta         Fisioterapeuta @relation(fields: [fisioterapeutaId], references: [id], onDelete: Restrict)
+  endereco               Endereco?      @relation(fields: [enderecoId], references: [id], onDelete: SetNull)
+  descricaoAtendimento   String?
+  dataHoraInicio         DateTime
+  dataHoraFim            DateTime
+  status                 AgendaStatus   @default(SOLICITADO)
+  cancelamentoMotivo     String?
+  origemEnderecoSnapshot Json?
+  atendimento            Atendimento?
+  createdAt              DateTime       @default(now())
+  updatedAt              DateTime       @updatedAt
+
+  @@index([fisioterapeutaId, dataHoraInicio])
+  @@index([pacienteId, dataHoraInicio])
+  @@index([status, dataHoraInicio])
+  @@unique([pacienteId, fisioterapeutaId, dataHoraInicio])
+}
+
+model Atendimento {
+  id              String          @id @default(uuid())
+  agendaId        String          @unique
+  agenda          Agenda          @relation(fields: [agendaId], references: [id], onDelete: Cascade)
+  valor           Decimal         @db.Decimal(10, 2)
+  aprovado        Boolean?
+  statusPagamento StatusPagamento @default(PENDENTE)
+  observacoes     String?
+  realizadoEm     DateTime?
+  avaliacao       Avaliacao?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+}
+
+model Avaliacao {
+  id               String         @id @default(uuid())
+  atendimentoId    String         @unique
+  pacienteId       String
+  fisioterapeutaId String
+  atendimento      Atendimento    @relation(fields: [atendimentoId], references: [id], onDelete: Cascade)
+  paciente         Paciente       @relation(fields: [pacienteId], references: [id], onDelete: Restrict)
+  fisioterapeuta   Fisioterapeuta @relation(fields: [fisioterapeutaId], references: [id], onDelete: Restrict)
+  nota             Int
+  descricao        String?
+  createdAt        DateTime       @default(now())
+
+  @@index([pacienteId])
+  @@index([fisioterapeutaId])
 }

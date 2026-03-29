@@ -17,9 +17,9 @@ export class RolesGuard implements CanActivate {
     }
 
     const { user } = context.switchToHttp().getRequest();
-    
-    // De acordo com SyncService, extraímos a role do publicMetadata.role
-    const userRoleRaw = user?.publicMetadata?.role;
+
+    // Usa a role canônica resolvida no AuthGuard; fallback para payload legado.
+    const userRoleRaw = user?.role ?? user?.publicMetadata?.role;
     const userRole = (userRoleRaw as string)?.toLowerCase();
 
     if (!userRole || !requiredRoles.includes(userRole as UserRole)) {

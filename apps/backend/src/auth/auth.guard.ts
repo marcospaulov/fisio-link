@@ -38,10 +38,15 @@ export class AuthGuard implements CanActivate {
 
       // Sincroniza o usuário no banco a cada requisição autenticada.
       // Isso garante que após sign-up/sign-in via Clerk o usuário exista no banco.
-      await this.syncService.syncUser(userId);
+      const syncedUser = await this.syncService.syncUser(userId);
 
       // Injeta o payload do JWT no request para uso nos controllers
-      request.user = { ...payload, userId };
+      request.user = {
+        ...payload,
+        userId,
+        appUserId: syncedUser.usuarioId,
+        role: syncedUser.role.toLowerCase(),
+      };
       return true;
     } catch (error) {
       this.logger.error(`Falha na autenticação: ${error.message}`);

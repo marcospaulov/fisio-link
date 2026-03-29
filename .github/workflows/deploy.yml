@@ -180,8 +180,14 @@ jobs:
 
       - name: Build Project Artifacts
         run: |
-          echo "[frontend] Configuration of root build script for monorepo..."
-          npm pkg set scripts.build="npm run build -w apps/frontend"
+          echo "[frontend] Creating temporary vercel.json at root..."
+          cat > vercel.json <<EOF
+          {
+            "framework": "nextjs",
+            "buildCommand": "npm run build -w apps/frontend && cp -rv apps/frontend/.next .next"
+          }
+          EOF
+          
           echo "[frontend] Starting vercel build..."
           if [ ! -f ".vercel/.env.production.local" ]; then
             echo "[frontend] ERROR: .vercel/.env.production.local not found"
@@ -351,8 +357,25 @@ jobs:
 
       - name: Build Project Artifacts
         run: |
-          echo "[backend] Configuration of root build script for monorepo..."
-          npm pkg set scripts.build="npm run build -w apps/backend"
+          echo "[backend] Creating temporary vercel.json at root..."
+          cat > vercel.json <<EOF
+          {
+            "version": 2,
+            "builds": [
+              {
+                "src": "apps/backend/src/main.ts",
+                "use": "@vercel/node"
+              }
+            ],
+            "routes": [
+              {
+                "src": "/(.*)",
+                "dest": "apps/backend/src/main.ts"
+              }
+            ]
+          }
+          EOF
+          
           echo "[backend] Starting vercel build..."
           if ! vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}; then
             echo "[backend] ERROR: vercel build failed"

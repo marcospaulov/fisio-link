@@ -19,7 +19,7 @@ jobs:
       - name: Setup Node.js (LTS)
         uses: actions/setup-node@v4
         with:
-          node-version: "20.x" # Conforme spec_tech.md
+          node-version: "24.x"
           cache: "npm"
 
       - name: Install Dependencies
@@ -59,7 +59,7 @@ jobs:
       - name: Setup Node.js (LTS)
         uses: actions/setup-node@v4
         with:
-          node-version: "20.x"
+          node-version: "24.x"
           cache: "npm"
 
       - name: Install Vercel CLI
@@ -94,13 +94,18 @@ jobs:
           if [ "${LIST_HTTP_CODE}" = "200" ]; then
             FOUND=$(jq -r --arg PID "${VERCEL_PROJECT_ID}" '[.projects[]? | select(.id == $PID)] | length' /tmp/vercel_frontend_projects_list.json)
             if [ "${FOUND}" = "0" ]; then
-              echo "[frontend] warning: project id not present in projects list for configured teamId"
+              echo "[frontend] ERROR: project id not present in projects list for configured teamId"
+              echo "[frontend] visible projects (id | name):"
+              jq -r '.projects[]? | "- \(.id) | \(.name)"' /tmp/vercel_frontend_projects_list.json | head -n 50 || true
+              echo "[frontend] expected secret: VERCEL_PROJECT_ID_FRONTEND must match one id above"
+              exit 1
             else
               echo "[frontend] project id found in team project list"
             fi
           else
-            echo "[frontend] warning: could not list team projects with configured org id"
+            echo "[frontend] ERROR: could not list team projects with configured org id"
             cat /tmp/vercel_frontend_projects_list.json || true
+            exit 1
           fi
 
       - name: Validate Vercel Project Access (Frontend)
@@ -208,7 +213,7 @@ jobs:
       - name: Setup Node.js (LTS)
         uses: actions/setup-node@v4
         with:
-          node-version: "20.x"
+          node-version: "24.x"
           cache: "npm"
 
       - name: Install Vercel CLI
@@ -243,13 +248,18 @@ jobs:
           if [ "${LIST_HTTP_CODE}" = "200" ]; then
             FOUND=$(jq -r --arg PID "${VERCEL_PROJECT_ID}" '[.projects[]? | select(.id == $PID)] | length' /tmp/vercel_backend_projects_list.json)
             if [ "${FOUND}" = "0" ]; then
-              echo "[backend] warning: project id not present in projects list for configured teamId"
+              echo "[backend] ERROR: project id not present in projects list for configured teamId"
+              echo "[backend] visible projects (id | name):"
+              jq -r '.projects[]? | "- \(.id) | \(.name)"' /tmp/vercel_backend_projects_list.json | head -n 50 || true
+              echo "[backend] expected secret: VERCEL_PROJECT_ID_BACKEND must match one id above"
+              exit 1
             else
               echo "[backend] project id found in team project list"
             fi
           else
-            echo "[backend] warning: could not list team projects with configured org id"
+            echo "[backend] ERROR: could not list team projects with configured org id"
             cat /tmp/vercel_backend_projects_list.json || true
+            exit 1
           fi
 
       - name: Validate Vercel Project Access (Backend)

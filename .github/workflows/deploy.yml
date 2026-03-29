@@ -49,9 +49,7 @@ jobs:
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      # Utilize VERCEL_PROJECT_ID_FRONTEND se tiver dois projetos
-      # Mas de acordo com a sua print, você adicionou apenas VERCEL_PROJECT_ID
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID || secrets.VERCEL_PROJECT_ID_FRONTEND }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_FRONTEND }}
     steps:
       - name: Checkout Source Code
         uses: actions/checkout@v4
@@ -65,21 +63,23 @@ jobs:
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
-      - name: Debug Environment Variables
+      - name: Validate Required Secrets
         run: |
-          echo "Deploying Frontend - Environment Check:"
-          echo "VERCEL_ORG_ID exists: ${{ env.VERCEL_ORG_ID != '' }}"
-          echo "VERCEL_PROJECT_ID exists: ${{ env.VERCEL_PROJECT_ID != '' }}"
-          echo "VERCEL_TOKEN exists: ${{ env.VERCEL_TOKEN != '' }}"
+          if [ -z "${VERCEL_ORG_ID}" ]; then echo "Missing VERCEL_ORG_ID" && exit 1; fi
+          if [ -z "${VERCEL_PROJECT_ID}" ]; then echo "Missing VERCEL_PROJECT_ID_FRONTEND" && exit 1; fi
+          if [ -z "${VERCEL_TOKEN}" ]; then echo "Missing VERCEL_TOKEN" && exit 1; fi
+
+      - name: Clean Existing Vercel Link
+        run: rm -rf .vercel apps/frontend/.vercel
 
       - name: Pull Vercel Environment Information
-        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel pull --yes --environment=production --cwd=apps/frontend --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Build Project Artifacts
-        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel build --prod --cwd=apps/frontend --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Deploy Project Artifacts to Vercel
-        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel deploy --prebuilt --prod --cwd=apps/frontend --token=${{ secrets.VERCEL_TOKEN }}
 
   deploy-backend:
     name: Deploy Backend (Vercel)
@@ -89,9 +89,7 @@ jobs:
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      # Utilize VERCEL_PROJECT_ID_BACKEND se tiver dois projetos
-      # Mas de acordo com a sua print, você adicionou apenas VERCEL_PROJECT_ID
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID || secrets.VERCEL_PROJECT_ID_BACKEND }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_BACKEND }}
     steps:
       - name: Checkout Source Code
         uses: actions/checkout@v4
@@ -105,21 +103,23 @@ jobs:
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
-      - name: Debug Environment Variables
+      - name: Validate Required Secrets
         run: |
-          echo "Deploying Backend - Environment Check:"
-          echo "VERCEL_ORG_ID exists: ${{ env.VERCEL_ORG_ID != '' }}"
-          echo "VERCEL_PROJECT_ID exists: ${{ env.VERCEL_PROJECT_ID != '' }}"
-          echo "VERCEL_TOKEN exists: ${{ env.VERCEL_TOKEN != '' }}"
+          if [ -z "${VERCEL_ORG_ID}" ]; then echo "Missing VERCEL_ORG_ID" && exit 1; fi
+          if [ -z "${VERCEL_PROJECT_ID}" ]; then echo "Missing VERCEL_PROJECT_ID_BACKEND" && exit 1; fi
+          if [ -z "${VERCEL_TOKEN}" ]; then echo "Missing VERCEL_TOKEN" && exit 1; fi
+
+      - name: Clean Existing Vercel Link
+        run: rm -rf .vercel apps/backend/.vercel
 
       - name: Pull Vercel Environment Information
-        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel pull --yes --environment=production --cwd=apps/backend --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Build Project Artifacts
-        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel build --prod --cwd=apps/backend --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Deploy Project Artifacts to Vercel
-        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel deploy --prebuilt --prod --cwd=apps/backend --token=${{ secrets.VERCEL_TOKEN }}
 
   notify:
     name: Pipeline Status Notification

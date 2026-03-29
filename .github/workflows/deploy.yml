@@ -155,26 +155,25 @@ jobs:
       - name: Debug Vercel Context (Frontend)
         run: |
           echo "[frontend] workspace: $(pwd)"
-          echo "[frontend] target cwd: apps/frontend"
           echo "[frontend] VERCEL_ORG_ID set: ${VERCEL_ORG_ID:+yes}"
           echo "[frontend] VERCEL_PROJECT_ID set: ${VERCEL_PROJECT_ID:+yes}"
-          echo "[frontend] apps/frontend/.vercel before pull:"
-          ls -la apps/frontend/.vercel || true
+          echo "[frontend] .vercel before pull:"
+          ls -la .vercel || true
 
       - name: Pull Vercel Environment Information
         run: |
           echo "[frontend] Starting vercel pull..."
-          mkdir -p apps/frontend/.vercel
-          cat > apps/frontend/.vercel/project.json <<EOF
+          mkdir -p .vercel
+          cat > .vercel/project.json <<EOF
           {"orgId":"${VERCEL_ORG_ID}","projectId":"${VERCEL_PROJECT_ID}"}
           EOF
           echo "[frontend] forced link file:"
-          cat apps/frontend/.vercel/project.json
-          if ! vercel pull --yes --environment=production --cwd=apps/frontend --token=${{ secrets.VERCEL_TOKEN }} --debug; then
+          cat .vercel/project.json
+          if ! vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }} --debug; then
             echo "[frontend] ERROR: vercel pull failed"
-            echo "[frontend] apps/frontend/.vercel after failure:"
-            ls -la apps/frontend/.vercel || true
-            cat apps/frontend/.vercel/project.json || true
+            echo "[frontend] .vercel after failure:"
+            ls -la .vercel || true
+            cat .vercel/project.json || true
             exit 1
           fi
           echo "[frontend] vercel pull completed"
@@ -182,15 +181,15 @@ jobs:
       - name: Build Project Artifacts
         run: |
           echo "[frontend] Starting vercel build..."
-          if [ ! -f "apps/frontend/.vercel/.env.production.local" ]; then
-            echo "[frontend] ERROR: apps/frontend/.vercel/.env.production.local not found"
+          if [ ! -f ".vercel/.env.production.local" ]; then
+            echo "[frontend] ERROR: .vercel/.env.production.local not found"
             echo "[frontend] Ensure 'vercel pull --environment=production' ran successfully"
             exit 1
           fi
 
-          echo "[frontend] Loading env vars from apps/frontend/.vercel/.env.production.local"
+          echo "[frontend] Loading env vars from .vercel/.env.production.local"
           set -a
-          . apps/frontend/.vercel/.env.production.local
+          . .vercel/.env.production.local
           set +a
 
           if [ -z "${NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}" ]; then
@@ -198,7 +197,7 @@ jobs:
             exit 1
           fi
 
-          if ! vercel build --prod --cwd=apps/frontend --token=${{ secrets.VERCEL_TOKEN }}; then
+          if ! vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}; then
             echo "[frontend] ERROR: vercel build failed"
             exit 1
           fi
@@ -207,7 +206,7 @@ jobs:
       - name: Deploy Project Artifacts to Vercel
         run: |
           echo "[frontend] Starting vercel deploy..."
-          if ! vercel deploy --prebuilt --prod --cwd=apps/frontend --token=${{ secrets.VERCEL_TOKEN }}; then
+          if ! vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}; then
             echo "[frontend] ERROR: vercel deploy failed"
             exit 1
           fi
@@ -325,26 +324,25 @@ jobs:
       - name: Debug Vercel Context (Backend)
         run: |
           echo "[backend] workspace: $(pwd)"
-          echo "[backend] target cwd: apps/backend"
           echo "[backend] VERCEL_ORG_ID set: ${VERCEL_ORG_ID:+yes}"
           echo "[backend] VERCEL_PROJECT_ID set: ${VERCEL_PROJECT_ID:+yes}"
           echo "[backend] .vercel before pull:"
-          ls -la apps/backend/.vercel || true
+          ls -la .vercel || true
 
       - name: Pull Vercel Environment Information
         run: |
           echo "[backend] Starting vercel pull..."
-          mkdir -p apps/backend/.vercel
-          cat > apps/backend/.vercel/project.json <<EOF
+          mkdir -p .vercel
+          cat > .vercel/project.json <<EOF
           {"orgId":"${VERCEL_ORG_ID}","projectId":"${VERCEL_PROJECT_ID}"}
           EOF
           echo "[backend] forced link file:"
-          cat apps/backend/.vercel/project.json
-          if ! vercel pull --yes --environment=production --cwd=apps/backend --token=${{ secrets.VERCEL_TOKEN }} --debug; then
+          cat .vercel/project.json
+          if ! vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }} --debug; then
             echo "[backend] ERROR: vercel pull failed"
             echo "[backend] .vercel after failure:"
-            ls -la apps/backend/.vercel || true
-            cat apps/backend/.vercel/project.json || true
+            ls -la .vercel || true
+            cat .vercel/project.json || true
             exit 1
           fi
           echo "[backend] vercel pull completed"
@@ -352,7 +350,7 @@ jobs:
       - name: Build Project Artifacts
         run: |
           echo "[backend] Starting vercel build..."
-          if ! vercel build --prod --cwd=apps/backend --token=${{ secrets.VERCEL_TOKEN }}; then
+          if ! vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}; then
             echo "[backend] ERROR: vercel build failed"
             exit 1
           fi
@@ -361,7 +359,7 @@ jobs:
       - name: Deploy Project Artifacts to Vercel
         run: |
           echo "[backend] Starting vercel deploy..."
-          if ! vercel deploy --prebuilt --prod --cwd=apps/backend --token=${{ secrets.VERCEL_TOKEN }}; then
+          if ! vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}; then
             echo "[backend] ERROR: vercel deploy failed"
             exit 1
           fi

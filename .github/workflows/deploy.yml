@@ -198,7 +198,7 @@ jobs:
             exit 1
           fi
 
-          if ! vercel build --prod --cwd=apps/frontend --token=${{ secrets.VERCEL_TOKEN }}; then
+          if ! vercel build --prod --cwd=apps/frontend --local-config=apps/frontend/vercel.json --token=${{ secrets.VERCEL_TOKEN }}; then
             echo "[frontend] ERROR: vercel build failed"
             exit 1
           fi
@@ -207,7 +207,7 @@ jobs:
       - name: Deploy Project Artifacts to Vercel
         run: |
           echo "[frontend] Starting vercel deploy..."
-          if ! vercel deploy --prebuilt --prod --cwd=apps/frontend --token=${{ secrets.VERCEL_TOKEN }}; then
+          if ! vercel deploy --prebuilt --prod --cwd=apps/frontend --local-config=apps/frontend/vercel.json --token=${{ secrets.VERCEL_TOKEN }}; then
             echo "[frontend] ERROR: vercel deploy failed"
             exit 1
           fi

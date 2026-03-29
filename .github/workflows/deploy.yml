@@ -182,6 +182,22 @@ jobs:
       - name: Build Project Artifacts
         run: |
           echo "[frontend] Starting vercel build..."
+          if [ ! -f "apps/frontend/.vercel/.env.production.local" ]; then
+            echo "[frontend] ERROR: apps/frontend/.vercel/.env.production.local not found"
+            echo "[frontend] Ensure 'vercel pull --environment=production' ran successfully"
+            exit 1
+          fi
+
+          echo "[frontend] Loading env vars from apps/frontend/.vercel/.env.production.local"
+          set -a
+          . apps/frontend/.vercel/.env.production.local
+          set +a
+
+          if [ -z "${NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}" ]; then
+            echo "[frontend] ERROR: NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY missing after env load"
+            exit 1
+          fi
+
           if ! vercel build --prod --cwd=apps/frontend --token=${{ secrets.VERCEL_TOKEN }}; then
             echo "[frontend] ERROR: vercel build failed"
             exit 1

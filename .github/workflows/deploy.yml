@@ -71,6 +71,38 @@ jobs:
           if [ -z "${VERCEL_PROJECT_ID}" ]; then echo "Missing VERCEL_PROJECT_ID_FRONTEND" && exit 1; fi
           if [ -z "${VERCEL_TOKEN}" ]; then echo "Missing VERCEL_TOKEN" && exit 1; fi
 
+      - name: Validate Vercel Credentials (Frontend)
+        run: |
+          set -e
+          echo "[frontend] validating token identity via /v2/user"
+          USER_HTTP_CODE=$(curl -sS -o /tmp/vercel_frontend_user_check.json -w "%{http_code}" -H "Authorization: Bearer ${VERCEL_TOKEN}" "https://api.vercel.com/v2/user")
+          echo "[frontend] /v2/user HTTP code: ${USER_HTTP_CODE}"
+          if [ "${USER_HTTP_CODE}" != "200" ]; then
+            echo "[frontend] ERROR: invalid or expired VERCEL_TOKEN"
+            cat /tmp/vercel_frontend_user_check.json || true
+            exit 1
+          fi
+
+          TOKEN_USER_ID=$(jq -r '.user.id // "unknown"' /tmp/vercel_frontend_user_check.json)
+          TOKEN_USERNAME=$(jq -r '.user.username // "unknown"' /tmp/vercel_frontend_user_check.json)
+          echo "[frontend] token user id: ${TOKEN_USER_ID}"
+          echo "[frontend] token username: ${TOKEN_USERNAME}"
+
+          echo "[frontend] validating project visibility with configured teamId"
+          LIST_HTTP_CODE=$(curl -sS -o /tmp/vercel_frontend_projects_list.json -w "%{http_code}" -H "Authorization: Bearer ${VERCEL_TOKEN}" "https://api.vercel.com/v9/projects?limit=100&teamId=${VERCEL_ORG_ID}")
+          echo "[frontend] /v9/projects with teamId HTTP code: ${LIST_HTTP_CODE}"
+          if [ "${LIST_HTTP_CODE}" = "200" ]; then
+            FOUND=$(jq -r --arg PID "${VERCEL_PROJECT_ID}" '[.projects[]? | select(.id == $PID)] | length' /tmp/vercel_frontend_projects_list.json)
+            if [ "${FOUND}" = "0" ]; then
+              echo "[frontend] warning: project id not present in projects list for configured teamId"
+            else
+              echo "[frontend] project id found in team project list"
+            fi
+          else
+            echo "[frontend] warning: could not list team projects with configured org id"
+            cat /tmp/vercel_frontend_projects_list.json || true
+          fi
+
       - name: Validate Vercel Project Access (Frontend)
         run: |
           set -e
@@ -187,6 +219,38 @@ jobs:
           if [ -z "${VERCEL_ORG_ID}" ]; then echo "Missing VERCEL_ORG_ID" && exit 1; fi
           if [ -z "${VERCEL_PROJECT_ID}" ]; then echo "Missing VERCEL_PROJECT_ID_BACKEND" && exit 1; fi
           if [ -z "${VERCEL_TOKEN}" ]; then echo "Missing VERCEL_TOKEN" && exit 1; fi
+
+      - name: Validate Vercel Credentials (Backend)
+        run: |
+          set -e
+          echo "[backend] validating token identity via /v2/user"
+          USER_HTTP_CODE=$(curl -sS -o /tmp/vercel_backend_user_check.json -w "%{http_code}" -H "Authorization: Bearer ${VERCEL_TOKEN}" "https://api.vercel.com/v2/user")
+          echo "[backend] /v2/user HTTP code: ${USER_HTTP_CODE}"
+          if [ "${USER_HTTP_CODE}" != "200" ]; then
+            echo "[backend] ERROR: invalid or expired VERCEL_TOKEN"
+            cat /tmp/vercel_backend_user_check.json || true
+            exit 1
+          fi
+
+          TOKEN_USER_ID=$(jq -r '.user.id // "unknown"' /tmp/vercel_backend_user_check.json)
+          TOKEN_USERNAME=$(jq -r '.user.username // "unknown"' /tmp/vercel_backend_user_check.json)
+          echo "[backend] token user id: ${TOKEN_USER_ID}"
+          echo "[backend] token username: ${TOKEN_USERNAME}"
+
+          echo "[backend] validating project visibility with configured teamId"
+          LIST_HTTP_CODE=$(curl -sS -o /tmp/vercel_backend_projects_list.json -w "%{http_code}" -H "Authorization: Bearer ${VERCEL_TOKEN}" "https://api.vercel.com/v9/projects?limit=100&teamId=${VERCEL_ORG_ID}")
+          echo "[backend] /v9/projects with teamId HTTP code: ${LIST_HTTP_CODE}"
+          if [ "${LIST_HTTP_CODE}" = "200" ]; then
+            FOUND=$(jq -r --arg PID "${VERCEL_PROJECT_ID}" '[.projects[]? | select(.id == $PID)] | length' /tmp/vercel_backend_projects_list.json)
+            if [ "${FOUND}" = "0" ]; then
+              echo "[backend] warning: project id not present in projects list for configured teamId"
+            else
+              echo "[backend] project id found in team project list"
+            fi
+          else
+            echo "[backend] warning: could not list team projects with configured org id"
+            cat /tmp/vercel_backend_projects_list.json || true
+          fi
 
       - name: Validate Vercel Project Access (Backend)
         run: |

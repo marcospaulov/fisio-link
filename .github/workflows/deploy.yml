@@ -5,6 +5,9 @@ on:
     branches:
       - main
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   quality:
     name: Lint & Test (Quality Assurance)
@@ -71,16 +74,43 @@ jobs:
       - name: Validate Vercel Project Access (Frontend)
         run: |
           set -e
-          API_URL="https://api.vercel.com/v9/projects/${VERCEL_PROJECT_ID}?teamId=${VERCEL_ORG_ID}"
-          echo "[frontend] checking project access via Vercel API"
-          HTTP_CODE=$(curl -sS -o /tmp/vercel_frontend_project_check.json -w "%{http_code}" -H "Authorization: Bearer ${VERCEL_TOKEN}" "${API_URL}")
-          echo "[frontend] project check HTTP code: ${HTTP_CODE}"
-          if [ "${HTTP_CODE}" != "200" ]; then
-            echo "[frontend] ERROR: token/org/project mismatch or access denied"
-            cat /tmp/vercel_frontend_project_check.json || true
-            exit 1
+          ORG_FP="${VERCEL_ORG_ID:0:6}...${VERCEL_ORG_ID: -4}"
+          PROJECT_FP="${VERCEL_PROJECT_ID:0:6}...${VERCEL_PROJECT_ID: -4}"
+          echo "[frontend] org fingerprint: ${ORG_FP}"
+          echo "[frontend] project fingerprint: ${PROJECT_FP}"
+
+          TEAM_API_URL="https://api.vercel.com/v9/projects/${VERCEL_PROJECT_ID}?teamId=${VERCEL_ORG_ID}"
+          echo "[frontend] checking project access via Vercel API with teamId"
+          TEAM_HTTP_CODE=$(curl -sS -o /tmp/vercel_frontend_project_check_team.json -w "%{http_code}" -H "Authorization: Bearer ${VERCEL_TOKEN}" "${TEAM_API_URL}")
+          echo "[frontend] project check with teamId HTTP code: ${TEAM_HTTP_CODE}"
+
+          if [ "${TEAM_HTTP_CODE}" = "200" ]; then
+            echo "[frontend] project access validated with configured VERCEL_ORG_ID"
+          else
+            echo "[frontend] warning: configured VERCEL_ORG_ID may be wrong, trying without teamId"
+            API_URL="https://api.vercel.com/v9/projects/${VERCEL_PROJECT_ID}"
+            HTTP_CODE=$(curl -sS -o /tmp/vercel_frontend_project_check.json -w "%{http_code}" -H "Authorization: Bearer ${VERCEL_TOKEN}" "${API_URL}")
+            echo "[frontend] project check without teamId HTTP code: ${HTTP_CODE}"
+
+            if [ "${HTTP_CODE}" != "200" ]; then
+              echo "[frontend] ERROR: token/project mismatch or access denied"
+              echo "[frontend] expected secret: VERCEL_PROJECT_ID_FRONTEND (project id, not project name)"
+              echo "[frontend] expected org id: team_xxx or user_xxx id (not team slug)"
+              echo "[frontend] response with configured teamId:"
+              cat /tmp/vercel_frontend_project_check_team.json || true
+              echo "[frontend] response without teamId:"
+              cat /tmp/vercel_frontend_project_check.json || true
+              exit 1
+            fi
+
+            RESOLVED_ORG_ID=$(jq -r '.project.accountId // empty' /tmp/vercel_frontend_project_check.json)
+            if [ -n "${RESOLVED_ORG_ID}" ]; then
+              echo "VERCEL_ORG_ID=${RESOLVED_ORG_ID}" >> "$GITHUB_ENV"
+              echo "[frontend] resolved org id from project metadata and updated job env"
+            else
+              echo "[frontend] warning: could not resolve org id from API payload"
+            fi
           fi
-          echo "[frontend] project access validated"
 
       - name: Clean Existing Vercel Link
         run: rm -rf .vercel apps/frontend/.vercel
@@ -161,16 +191,43 @@ jobs:
       - name: Validate Vercel Project Access (Backend)
         run: |
           set -e
-          API_URL="https://api.vercel.com/v9/projects/${VERCEL_PROJECT_ID}?teamId=${VERCEL_ORG_ID}"
-          echo "[backend] checking project access via Vercel API"
-          HTTP_CODE=$(curl -sS -o /tmp/vercel_backend_project_check.json -w "%{http_code}" -H "Authorization: Bearer ${VERCEL_TOKEN}" "${API_URL}")
-          echo "[backend] project check HTTP code: ${HTTP_CODE}"
-          if [ "${HTTP_CODE}" != "200" ]; then
-            echo "[backend] ERROR: token/org/project mismatch or access denied"
-            cat /tmp/vercel_backend_project_check.json || true
-            exit 1
+          ORG_FP="${VERCEL_ORG_ID:0:6}...${VERCEL_ORG_ID: -4}"
+          PROJECT_FP="${VERCEL_PROJECT_ID:0:6}...${VERCEL_PROJECT_ID: -4}"
+          echo "[backend] org fingerprint: ${ORG_FP}"
+          echo "[backend] project fingerprint: ${PROJECT_FP}"
+
+          TEAM_API_URL="https://api.vercel.com/v9/projects/${VERCEL_PROJECT_ID}?teamId=${VERCEL_ORG_ID}"
+          echo "[backend] checking project access via Vercel API with teamId"
+          TEAM_HTTP_CODE=$(curl -sS -o /tmp/vercel_backend_project_check_team.json -w "%{http_code}" -H "Authorization: Bearer ${VERCEL_TOKEN}" "${TEAM_API_URL}")
+          echo "[backend] project check with teamId HTTP code: ${TEAM_HTTP_CODE}"
+
+          if [ "${TEAM_HTTP_CODE}" = "200" ]; then
+            echo "[backend] project access validated with configured VERCEL_ORG_ID"
+          else
+            echo "[backend] warning: configured VERCEL_ORG_ID may be wrong, trying without teamId"
+            API_URL="https://api.vercel.com/v9/projects/${VERCEL_PROJECT_ID}"
+            HTTP_CODE=$(curl -sS -o /tmp/vercel_backend_project_check.json -w "%{http_code}" -H "Authorization: Bearer ${VERCEL_TOKEN}" "${API_URL}")
+            echo "[backend] project check without teamId HTTP code: ${HTTP_CODE}"
+
+            if [ "${HTTP_CODE}" != "200" ]; then
+              echo "[backend] ERROR: token/project mismatch or access denied"
+              echo "[backend] expected secret: VERCEL_PROJECT_ID_BACKEND (project id, not project name)"
+              echo "[backend] expected org id: team_xxx or user_xxx id (not team slug)"
+              echo "[backend] response with configured teamId:"
+              cat /tmp/vercel_backend_project_check_team.json || true
+              echo "[backend] response without teamId:"
+              cat /tmp/vercel_backend_project_check.json || true
+              exit 1
+            fi
+
+            RESOLVED_ORG_ID=$(jq -r '.project.accountId // empty' /tmp/vercel_backend_project_check.json)
+            if [ -n "${RESOLVED_ORG_ID}" ]; then
+              echo "VERCEL_ORG_ID=${RESOLVED_ORG_ID}" >> "$GITHUB_ENV"
+              echo "[backend] resolved org id from project metadata and updated job env"
+            else
+              echo "[backend] warning: could not resolve org id from API payload"
+            fi
           fi
-          echo "[backend] project access validated"
 
       - name: Clean Existing Vercel Link
         run: rm -rf .vercel apps/backend/.vercel

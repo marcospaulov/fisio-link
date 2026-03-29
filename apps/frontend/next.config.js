@@ -4,9 +4,9 @@ const dotenv = require('dotenv');
 
 dotenv.config({ path: path.join(__dirname, '../../.env') });
 
-// In CI/Vercel builds, keep root inside the app directory to avoid Turbopack
-// workspace inference errors. For local Docker/monorepo builds, use repo root.
-const tracingRoot = process.env.VERCEL ? __dirname : path.resolve(__dirname, '../..');
+// In this monorepo we keep tracing root at workspace level so Next can trace
+// dependencies installed in the repo root node_modules.
+const tracingRoot = path.resolve(__dirname, '../..');
 
 const nextConfig = {
   distDir: process.env.VERCEL ? '.next' : undefined,

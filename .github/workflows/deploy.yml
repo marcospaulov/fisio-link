@@ -71,14 +71,44 @@ jobs:
       - name: Clean Existing Vercel Link
         run: rm -rf .vercel apps/frontend/.vercel
 
+      - name: Debug Vercel Context (Frontend)
+        run: |
+          echo "[frontend] workspace: $(pwd)"
+          echo "[frontend] target cwd: apps/frontend"
+          echo "[frontend] VERCEL_ORG_ID set: ${VERCEL_ORG_ID:+yes}"
+          echo "[frontend] VERCEL_PROJECT_ID set: ${VERCEL_PROJECT_ID:+yes}"
+          echo "[frontend] .vercel before pull:"
+          ls -la apps/frontend/.vercel || true
+
       - name: Pull Vercel Environment Information
-        run: vercel pull --yes --environment=production --cwd=apps/frontend --token=${{ secrets.VERCEL_TOKEN }}
+        run: |
+          echo "[frontend] Starting vercel pull..."
+          if ! vercel pull --yes --environment=production --cwd=apps/frontend --token=${{ secrets.VERCEL_TOKEN }}; then
+            echo "[frontend] ERROR: vercel pull failed"
+            echo "[frontend] .vercel after failure:"
+            ls -la apps/frontend/.vercel || true
+            cat apps/frontend/.vercel/project.json || true
+            exit 1
+          fi
+          echo "[frontend] vercel pull completed"
 
       - name: Build Project Artifacts
-        run: vercel build --prod --cwd=apps/frontend --token=${{ secrets.VERCEL_TOKEN }}
+        run: |
+          echo "[frontend] Starting vercel build..."
+          if ! vercel build --prod --cwd=apps/frontend --token=${{ secrets.VERCEL_TOKEN }}; then
+            echo "[frontend] ERROR: vercel build failed"
+            exit 1
+          fi
+          echo "[frontend] vercel build completed"
 
       - name: Deploy Project Artifacts to Vercel
-        run: vercel deploy --prebuilt --prod --cwd=apps/frontend --token=${{ secrets.VERCEL_TOKEN }}
+        run: |
+          echo "[frontend] Starting vercel deploy..."
+          if ! vercel deploy --prebuilt --prod --cwd=apps/frontend --token=${{ secrets.VERCEL_TOKEN }}; then
+            echo "[frontend] ERROR: vercel deploy failed"
+            exit 1
+          fi
+          echo "[frontend] vercel deploy completed"
 
   deploy-backend:
     name: Deploy Backend (Vercel)
@@ -111,14 +141,44 @@ jobs:
       - name: Clean Existing Vercel Link
         run: rm -rf .vercel apps/backend/.vercel
 
+      - name: Debug Vercel Context (Backend)
+        run: |
+          echo "[backend] workspace: $(pwd)"
+          echo "[backend] target cwd: apps/backend"
+          echo "[backend] VERCEL_ORG_ID set: ${VERCEL_ORG_ID:+yes}"
+          echo "[backend] VERCEL_PROJECT_ID set: ${VERCEL_PROJECT_ID:+yes}"
+          echo "[backend] .vercel before pull:"
+          ls -la apps/backend/.vercel || true
+
       - name: Pull Vercel Environment Information
-        run: vercel pull --yes --environment=production --cwd=apps/backend --token=${{ secrets.VERCEL_TOKEN }}
+        run: |
+          echo "[backend] Starting vercel pull..."
+          if ! vercel pull --yes --environment=production --cwd=apps/backend --token=${{ secrets.VERCEL_TOKEN }}; then
+            echo "[backend] ERROR: vercel pull failed"
+            echo "[backend] .vercel after failure:"
+            ls -la apps/backend/.vercel || true
+            cat apps/backend/.vercel/project.json || true
+            exit 1
+          fi
+          echo "[backend] vercel pull completed"
 
       - name: Build Project Artifacts
-        run: vercel build --prod --cwd=apps/backend --token=${{ secrets.VERCEL_TOKEN }}
+        run: |
+          echo "[backend] Starting vercel build..."
+          if ! vercel build --prod --cwd=apps/backend --token=${{ secrets.VERCEL_TOKEN }}; then
+            echo "[backend] ERROR: vercel build failed"
+            exit 1
+          fi
+          echo "[backend] vercel build completed"
 
       - name: Deploy Project Artifacts to Vercel
-        run: vercel deploy --prebuilt --prod --cwd=apps/backend --token=${{ secrets.VERCEL_TOKEN }}
+        run: |
+          echo "[backend] Starting vercel deploy..."
+          if ! vercel deploy --prebuilt --prod --cwd=apps/backend --token=${{ secrets.VERCEL_TOKEN }}; then
+            echo "[backend] ERROR: vercel deploy failed"
+            exit 1
+          fi
+          echo "[backend] vercel deploy completed"
 
   notify:
     name: Pipeline Status Notification

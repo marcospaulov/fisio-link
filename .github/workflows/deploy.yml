@@ -68,6 +68,20 @@ jobs:
           if [ -z "${VERCEL_PROJECT_ID}" ]; then echo "Missing VERCEL_PROJECT_ID_FRONTEND" && exit 1; fi
           if [ -z "${VERCEL_TOKEN}" ]; then echo "Missing VERCEL_TOKEN" && exit 1; fi
 
+      - name: Validate Vercel Project Access (Frontend)
+        run: |
+          set -e
+          API_URL="https://api.vercel.com/v9/projects/${VERCEL_PROJECT_ID}?teamId=${VERCEL_ORG_ID}"
+          echo "[frontend] checking project access via Vercel API"
+          HTTP_CODE=$(curl -sS -o /tmp/vercel_frontend_project_check.json -w "%{http_code}" -H "Authorization: Bearer ${VERCEL_TOKEN}" "${API_URL}")
+          echo "[frontend] project check HTTP code: ${HTTP_CODE}"
+          if [ "${HTTP_CODE}" != "200" ]; then
+            echo "[frontend] ERROR: token/org/project mismatch or access denied"
+            cat /tmp/vercel_frontend_project_check.json || true
+            exit 1
+          fi
+          echo "[frontend] project access validated"
+
       - name: Clean Existing Vercel Link
         run: rm -rf .vercel apps/frontend/.vercel
 
@@ -83,7 +97,13 @@ jobs:
       - name: Pull Vercel Environment Information
         run: |
           echo "[frontend] Starting vercel pull..."
-          if ! vercel pull --yes --environment=production --cwd=apps/frontend --token=${{ secrets.VERCEL_TOKEN }}; then
+          mkdir -p apps/frontend/.vercel
+          cat > apps/frontend/.vercel/project.json <<EOF
+          {"orgId":"${VERCEL_ORG_ID}","projectId":"${VERCEL_PROJECT_ID}"}
+          EOF
+          echo "[frontend] forced link file:"
+          cat apps/frontend/.vercel/project.json
+          if ! vercel pull --yes --environment=production --cwd=apps/frontend --token=${{ secrets.VERCEL_TOKEN }} --debug; then
             echo "[frontend] ERROR: vercel pull failed"
             echo "[frontend] .vercel after failure:"
             ls -la apps/frontend/.vercel || true
@@ -138,6 +158,20 @@ jobs:
           if [ -z "${VERCEL_PROJECT_ID}" ]; then echo "Missing VERCEL_PROJECT_ID_BACKEND" && exit 1; fi
           if [ -z "${VERCEL_TOKEN}" ]; then echo "Missing VERCEL_TOKEN" && exit 1; fi
 
+      - name: Validate Vercel Project Access (Backend)
+        run: |
+          set -e
+          API_URL="https://api.vercel.com/v9/projects/${VERCEL_PROJECT_ID}?teamId=${VERCEL_ORG_ID}"
+          echo "[backend] checking project access via Vercel API"
+          HTTP_CODE=$(curl -sS -o /tmp/vercel_backend_project_check.json -w "%{http_code}" -H "Authorization: Bearer ${VERCEL_TOKEN}" "${API_URL}")
+          echo "[backend] project check HTTP code: ${HTTP_CODE}"
+          if [ "${HTTP_CODE}" != "200" ]; then
+            echo "[backend] ERROR: token/org/project mismatch or access denied"
+            cat /tmp/vercel_backend_project_check.json || true
+            exit 1
+          fi
+          echo "[backend] project access validated"
+
       - name: Clean Existing Vercel Link
         run: rm -rf .vercel apps/backend/.vercel
 
@@ -153,7 +187,13 @@ jobs:
       - name: Pull Vercel Environment Information
         run: |
           echo "[backend] Starting vercel pull..."
-          if ! vercel pull --yes --environment=production --cwd=apps/backend --token=${{ secrets.VERCEL_TOKEN }}; then
+          mkdir -p apps/backend/.vercel
+          cat > apps/backend/.vercel/project.json <<EOF
+          {"orgId":"${VERCEL_ORG_ID}","projectId":"${VERCEL_PROJECT_ID}"}
+          EOF
+          echo "[backend] forced link file:"
+          cat apps/backend/.vercel/project.json
+          if ! vercel pull --yes --environment=production --cwd=apps/backend --token=${{ secrets.VERCEL_TOKEN }} --debug; then
             echo "[backend] ERROR: vercel pull failed"
             echo "[backend] .vercel after failure:"
             ls -la apps/backend/.vercel || true

@@ -112,3 +112,5 @@ REGRAS E CONSTRAINTS
 	 - AGENDA(paciente_id, data_hora_inicio)
 	 - AGENDA(status, data_hora_inicio)
 7) Regra de negocio: impedir sobreposicao de horarios para o mesmo fisioterapeuta.
+
+a

@@ -10,6 +10,8 @@ env:
   NODE_VERSION: '20' # Versão LTS atual
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
   VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+  VERCEL_PROJECT_ID_BACK: ${{ secrets.VERCEL_PROJECT_ID_BACK }}
+  VERCEL_PROJECT_ID_FRONT: ${{ secrets.VERCEL_PROJECT_ID_FRONT }}
 
 jobs:
   # Etapa de Qualidade: Linting e Testes
@@ -56,13 +58,13 @@ jobs:
         run: npm install --global vercel@latest
 
       - name: Pull Vercel Project Settings (Backend)
-        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }} --org=${{ secrets.VERCEL_ORG_ID }} --project=${{ secrets.VERCEL_PROJECT_ID_BACKEND }}
+        run: vercel pull --yes --environment=production --token=${{ env.VERCEL_TOKEN }} --org=${{ env.VERCEL_ORG_ID }} --project=${{ env.VERCEL_PROJECT_ID_BACK }}
 
       - name: Build Project Artifacts (Backend)
-        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel build --prod --token=${{ env.VERCEL_TOKEN }}
 
       - name: Deploy Project Artifacts (Backend)
-        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel deploy --prebuilt --prod --token=${{ env.VERCEL_TOKEN }}
 
   # Deploy do Frontend para Vercel
   deploy-frontend:
@@ -77,13 +79,13 @@ jobs:
         run: npm install --global vercel@latest
 
       - name: Pull Vercel Project Settings (Frontend)
-        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }} --org=${{ secrets.VERCEL_ORG_ID }} --project=${{ secrets.VERCEL_PROJECT_ID_FRONTEND }}
+        run: vercel pull --yes --environment=production --token=${{ env.VERCEL_TOKEN }} --org=${{ env.VERCEL_ORG_ID }} --project=${{ env.VERCEL_PROJECT_ID_FRONT }}
 
       - name: Build Project Artifacts (Frontend)
-        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel build --prod --token=${{ env.VERCEL_TOKEN }}
 
       - name: Deploy Project Artifacts (Frontend)
-        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel deploy --prebuilt --prod --token=${{ env.VERCEL_TOKEN }}
 
   # Notificação de status final
   notification:

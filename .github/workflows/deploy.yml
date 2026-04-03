@@ -50,6 +50,9 @@ jobs:
     name: Deploy Backend
     needs: quality
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/backend
     env:
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_BACK }}
     steps:
@@ -73,6 +76,9 @@ jobs:
     name: Deploy Frontend
     needs: quality
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/frontend
     env:
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_FRONT }}
     steps:

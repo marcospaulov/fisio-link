@@ -50,6 +50,8 @@ jobs:
     name: Deploy Backend
     needs: quality
     runs-on: ubuntu-latest
+    env:
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_BACK }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -58,7 +60,7 @@ jobs:
         run: npm install --global vercel@latest
 
       - name: Pull Vercel Project Settings (Backend)
-        run: vercel pull --yes --environment=production --token=${{ env.VERCEL_TOKEN }} --org=${{ env.VERCEL_ORG_ID }} --project=${{ env.VERCEL_PROJECT_ID_BACK }}
+        run: vercel pull --yes --environment=production --token=${{ env.VERCEL_TOKEN }}
 
       - name: Build Project Artifacts (Backend)
         run: vercel build --prod --token=${{ env.VERCEL_TOKEN }}
@@ -71,6 +73,8 @@ jobs:
     name: Deploy Frontend
     needs: quality
     runs-on: ubuntu-latest
+    env:
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_FRONT }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -79,7 +83,7 @@ jobs:
         run: npm install --global vercel@latest
 
       - name: Pull Vercel Project Settings (Frontend)
-        run: vercel pull --yes --environment=production --token=${{ env.VERCEL_TOKEN }} --org=${{ env.VERCEL_ORG_ID }} --project=${{ env.VERCEL_PROJECT_ID_FRONT }}
+        run: vercel pull --yes --environment=production --token=${{ env.VERCEL_TOKEN }}
 
       - name: Build Project Artifacts (Frontend)
         run: vercel build --prod --token=${{ env.VERCEL_TOKEN }}

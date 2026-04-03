@@ -1,0 +1,12 @@
+node_modules
+npm-debug.log
+Dockerfile
+.dockerignore
+.git
+.next
+.env
+.env.local
+apps/backend/dist
+apps/backend/node_modules
+apps/frontend/.next
+apps/frontend/node_modules

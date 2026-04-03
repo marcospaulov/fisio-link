@@ -1,0 +1,108 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+# Define variáveis de ambiente globais para o workflow
+env:
+  NODE_VERSION: '20' # Versão LTS atual
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+jobs:
+  # Etapa de Qualidade: Linting e Testes
+  quality:
+    name: Lint & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+          # Usa-se npm ci para instalações determinísticas e rápidas em CI
+        run: npm ci
+
+      - name: Lint Backend
+        run: npm run lint -w backend
+
+      - name: Test Backend
+        run: npm run test -w backend
+
+      - name: Lint Frontend
+        run: npm run lint -w frontend
+
+      # Se o frontend tiver testes futuramente, adicionar aqui:
+      # - name: Test Frontend
+      #   run: npm run test -w frontend
+
+  # Deploy do Backend para Vercel
+  deploy-backend:
+    name: Deploy Backend
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Pull Vercel Project Settings (Backend)
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }} --org=${{ secrets.VERCEL_ORG_ID }} --project=${{ secrets.VERCEL_PROJECT_ID_BACKEND }}
+
+      - name: Build Project Artifacts (Backend)
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy Project Artifacts (Backend)
+        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+  # Deploy do Frontend para Vercel
+  deploy-frontend:
+    name: Deploy Frontend
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Pull Vercel Project Settings (Frontend)
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }} --org=${{ secrets.VERCEL_ORG_ID }} --project=${{ secrets.VERCEL_PROJECT_ID_FRONTEND }}
+
+      - name: Build Project Artifacts (Frontend)
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy Project Artifacts (Frontend)
+        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+  # Notificação de status final
+  notification:
+    name: Notify Status
+    needs: [quality, deploy-backend, deploy-frontend]
+    runs-on: ubuntu-latest
+    if: always() # Executa independente de sucesso ou falha dos deploys
+    steps:
+      - name: Build Status Summary
+        run: |
+          echo "### :clipboard: CI/CD Status Summary" >> $GITHUB_STEP_SUMMARY
+          echo "| Step | Result |" >> $GITHUB_STEP_SUMMARY
+          echo "| :--- | :--- |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Quality Check** | ${{ needs.quality.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Backend Deploy** | ${{ needs.deploy-backend.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Frontend Deploy** | ${{ needs.deploy-frontend.result }} |" >> $GITHUB_STEP_SUMMARY
+          
+          if [[ "${{ needs.deploy-backend.result }}" == "success" && "${{ needs.deploy-frontend.result }}" == "success" ]]; then
+            echo "#### :rocket: Success! All deployments completed successfully." >> $GITHUB_STEP_SUMMARY
+          else
+            echo "#### :warning: Failure! Please check the logs." >> $GITHUB_STEP_SUMMARY
+          fi

@@ -1,9 +1,8 @@
 {
-  "version": 2,
   "outputDirectory": "dist",
   "functions": {
     "src/main.ts": {
-      "runtime": "@vercel/node"
+      "runtime": "nodejs20.x"
     }
   },
   "routes": [

@@ -79,17 +79,24 @@ export default function Home() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-20 bg-neutral-text-strong text-neutral-canvas overflow-hidden relative">
+        <section className="py-24 bg-neutral-text-strong text-neutral-canvas overflow-hidden relative">
           <div className="absolute right-0 top-0 w-1/3 h-full opacity-10 pointer-events-none text-brand-primary">
-            <span className="material-symbols-outlined text-[300px] rotate-12">medical_services</span>
+            <span className="material-symbols-outlined text-[300px] rotate-12">groups</span>
           </div>
           <div className="container mx-auto px-6 text-center relative z-10">
-            <h2 className="text-3xl font-bold mb-4">Você é um profissional da área?</h2>
-            <p className="text-neutral-surface mb-8 max-w-xl mx-auto">Junte-se a centenas de fisioterapeutas que estão transformando suas carreiras com a FisioLink.</p>
-            <Link href="/cadastro" className="inline-flex items-center gap-2 bg-brand-primary text-neutral-text-strong font-bold px-8 py-4 rounded-full hover:bg-brand-primary-hover transition-colors shadow-premium hover:shadow-hover">
-              Sou fisioterapeuta e quero me cadastrar
-              <span className="material-symbols-outlined">person_add</span>
-            </Link>
+            <h2 className="text-4xl font-black mb-6 tracking-tight">Pronto para transformar sua saúde?</h2>
+            <p className="text-neutral-text-muted mb-10 max-w-2xl mx-auto text-lg font-medium">Seja você um paciente em busca de cuidado ou um profissional querendo crescer, a FisioLink é o seu lugar.</p>
+            
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+              <Link href="/cadastro" className="group sticky inline-flex items-center gap-3 bg-brand-primary text-neutral-text-strong font-black px-10 py-5 rounded-2xl hover:bg-brand-primary-hover transition-all shadow-premium hover:shadow-hover hover:-translate-y-1">
+                Começar agora
+                <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+              </Link>
+            </div>
+            
+            <p className="mt-8 text-sm text-neutral-text-muted font-bold uppercase tracking-widest">
+              Cadastro gratuito para ambos os perfis
+            </p>
           </div>
         </section>
       </main>

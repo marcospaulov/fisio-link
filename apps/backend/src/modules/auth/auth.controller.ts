@@ -1,4 +1,4 @@
-import { Controller, Get, UseGuards, Request } from '@nestjs/common';
+import { Controller, Get, Patch, Body, UseGuards, Request } from '@nestjs/common';
 import { AuthGuard } from './guards/auth.guard';
 import { AuthService } from './auth.service';
 import { Request as ExpressRequest } from 'express';
@@ -27,5 +27,18 @@ export class AuthController {
 
     // Busca o cliente pelo clerkUserId pós-sincronização
     return await this.authService.syncUser(clerkUserId);
+  }
+
+  /**
+   * Atualiza o papel do usuário logado.
+   */
+  @Patch('role')
+  @UseGuards(AuthGuard)
+  async updateRole(
+    @Request() req: AuthenticatedRequest,
+    @Body('role') role: 'PACIENTE' | 'FISIOTERAPEUTA'
+  ): Promise<any> {
+    const clerkUserId = req.user.clerkId;
+    return await this.authService.updateRole(clerkUserId, role);
   }
 }

@@ -12,7 +12,7 @@ A plataforma adotará uma arquitetura inicial de **Monolito Modular**, evoluindo
 
 - **Estilo arquitetural**: API-First com Monolito Modular baseado em Domain-Driven Design (DDD).
 - **Componentes principais**:
-  - _Client Facing_: Web App (Painel do Profissional) e Mobile App (App do Paciente/Profissional).
+  - _Client Facing_: Web App (Painel do Profissional) e  App (App do Paciente/Profissional).
   - _API Gateway/Proxy_: Ponto único de entrada, responsável por roteamento, rate limiting e terminação SSL (ex: Nginx ou AWS API Gateway).
   - _Core Services_: Módulos NestJS isolados internamente (IdentityModule, CatalogModule, BookingModule, PaymentModule).
 - **Serviço de observabilidade**: Rastreamento distribuído e coleta de métricas para monitoramento proativo de performance e detecção de anomalias no tempo de resposta (RNF-002).
@@ -27,7 +27,7 @@ A plataforma adotará uma arquitetura inicial de **Monolito Modular**, evoluindo
 ### Frontend
 
 - **Linguagem**: TypeScript
-- **Framework web/mobile**: React.js (Web) / React Native (Mobile App para ambos os perfis).
+- **Framework web/**: React.js (Web) / React Native ( App para ambos os perfis).
 - **Estilização**: Tailwind CSS (Web) / StyleSheet API otimizada (React Native).
 
 ### Backend
@@ -116,3 +116,121 @@ Ao utilizar IA para auxiliar na geração de código para este projeto, as segui
 3. **Tratamento de Erros**: Instrua a IA a criar e utilizar Custom Exception Filters do NestJS (`@Catch()`) para tratamento padronizado de exceções HTTP.
 4. **Persistência**: Peça para gerar o schema do Prisma (ou Entidades do TypeORM) considerando os relacionamentos e índices corretos para geolocalização.
 5. **Segurança e Testes**: Todo serviço gerado deve incluir arquivos de teste `*.spec.ts` utilizando o Jest e as ferramentas de teste do `@nestjs/testing`.
+
+
+## Modelo de Banco de Dados (Atualizado)
+
+
+PROPOSTA DE BANCO (RELACIONAL)
+
+USUARIO {
+	id (pk, uuid)
+	email (unique, not null)
+	password_hash (not null)
+	nome (not null)
+	data_nascimento (date)
+	telefone
+	created_at
+	updated_at
+}
+
+PACIENTE {
+	id (pk, uuid)
+	usuario_id (fk -> USUARIO.id, unique, not null)
+	cpf (unique, not null)
+	convenio
+	cuidados_especiais
+	created_at
+	updated_at
+}
+
+FISIOTERAPEUTA {
+	id (pk, uuid)
+	usuario_id (fk -> USUARIO.id, unique, not null)
+	crefito (unique, not null)
+	especializacao
+	raio_atendimento_km
+	valor_atendimento
+	bio
+	ativo
+	created_at
+	updated_at
+}
+
+FISIOTERAPEUTA_CERTIFICACAO {
+	id (pk, uuid)
+	fisioterapeuta_id (fk -> FISIOTERAPEUTA.id, not null)
+	nome (not null)
+	instituicao
+	data_emissao
+}
+
+FISIOTERAPEUTA_DISPONIBILIDADE {
+	id (pk, uuid)
+	fisioterapeuta_id (fk -> FISIOTERAPEUTA.id, not null)
+	dia_semana (0-6)
+	hora_inicio
+	hora_fim
+}
+
+ENDERECO {
+	id (pk, uuid)
+	pais
+	estado
+	cidade
+	rua
+	numero
+	bairro
+	cep
+	complemento
+	latitude
+	longitude
+}
+
+AGENDA {
+	id (pk, uuid)
+	paciente_id (fk -> PACIENTE.id, not null)
+	fisioterapeuta_id (fk -> FISIOTERAPEUTA.id, not null)
+	endereco_id (fk -> ENDERECO.id)
+	descricao_atendimento
+	data_hora_inicio (not null)
+	data_hora_fim (not null)
+	status (SOLICITADO | CONFIRMADO | CONCLUIDO | CANCELADO)
+	origem_endereco_snapshot (json, opcional)
+	created_at
+	updated_at
+}
+
+ATENDIMENTO {
+	id (pk, uuid)
+	agenda_id (fk -> AGENDA.id, unique, not null)
+	valor (not null)
+	aprovado (boolean)
+	status_pagamento (PENDENTE | APROVADO | ESTORNADO)
+	observacoes
+	realizado_em
+	created_at
+	updated_at
+}
+
+AVALIACAO {
+	id (pk, uuid)
+	atendimento_id (fk -> ATENDIMENTO.id, unique, not null)
+	paciente_id (fk -> PACIENTE.id, not null)
+	fisioterapeuta_id (fk -> FISIOTERAPEUTA.id, not null)
+	nota (1..5, not null)
+	descricao
+	created_at
+}
+
+REGRAS E CONSTRAINTS
+1) Relacao N:N entre PACIENTE e FISIOTERAPEUTA ocorre por AGENDA.
+2) UNIQUE: USUARIO.email, PACIENTE.cpf, FISIOTERAPEUTA.crefito.
+3) CHECK: AVALIACAO.nota between 1 and 5.
+4) CHECK: AGENDA.data_hora_fim > AGENDA.data_hora_inicio.
+5) CHECK: FISIOTERAPEUTA.raio_atendimento_km >= 0 e ATENDIMENTO.valor >= 0.
+6) Indices sugeridos:
+	 - AGENDA(fisioterapeuta_id, data_hora_inicio)
+	 - AGENDA(paciente_id, data_hora_inicio)
+	 - AGENDA(status, data_hora_inicio)
+7) Regra de negocio: impedir sobreposicao de horarios para o mesmo fisioterapeuta.

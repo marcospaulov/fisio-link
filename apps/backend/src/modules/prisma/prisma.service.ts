@@ -4,7 +4,8 @@ import {
   OnModuleDestroy,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-// @ts-expect-error - Prisma client types are generated at build time
+import { Pool } from 'pg';
+import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '@prisma/client';
 
 @Injectable()
@@ -12,23 +13,25 @@ export class PrismaService
   extends PrismaClient
   implements OnModuleInit, OnModuleDestroy
 {
+  private pool: Pool;
+
   constructor(private configService: ConfigService) {
-    super({
-      datasources: {
-        db: {
-          url: configService.get<string>('DATABASE_URL'),
-        },
-      },
+    const connectionString = configService.get<string>('DATABASE_URL');
+    const pool = new Pool({
+      connectionString,
     });
+    const adapter = new PrismaPg(pool);
+
+    super({ adapter });
+    this.pool = pool;
   }
 
   async onModuleInit(): Promise<void> {
-    // @ts-expect-error - $connect is part of PrismaClient but may not be recognized if not generated
     await this.$connect();
   }
 
   async onModuleDestroy(): Promise<void> {
-    // @ts-expect-error - $disconnect is part of PrismaClient but may not be recognized if not generated
     await this.$disconnect();
+    await this.pool.end();
   }
 }

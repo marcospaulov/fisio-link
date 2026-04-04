@@ -1,6 +1,14 @@
 import { Controller, Get, UseGuards, Request } from '@nestjs/common';
 import { AuthGuard } from './guards/auth.guard';
 import { AuthService } from './auth.service';
+import { Request as ExpressRequest } from 'express';
+
+interface AuthenticatedRequest extends ExpressRequest {
+  user: {
+    clerkId: string;
+    email: string | null;
+  };
+}
 
 @Controller('auth')
 export class AuthController {
@@ -12,13 +20,12 @@ export class AuthController {
    */
   @Get('session')
   @UseGuards(AuthGuard)
-  async getSession(@Request() req) {
+  async getSession(@Request() req: AuthenticatedRequest): Promise<any> {
     // Retorna os dados do cliente sincronizados no banco local.
     // O payload do token Clerk validado está em req['user']
     const clerkUserId = req.user.clerkId;
-    
+
     // Busca o cliente pelo clerkUserId pós-sincronização
-    // Ou retorna o próprio payload se for suficiente
-    return this.authService.syncUser(clerkUserId);
+    return await this.authService.syncUser(clerkUserId);
   }
 }

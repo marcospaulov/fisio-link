@@ -65,11 +65,8 @@ jobs:
       - name: Pull Vercel Project Settings (Backend)
         run: vercel pull --yes --environment=production --token=${{ env.VERCEL_TOKEN }}
 
-      - name: Build Project Artifacts (Backend)
-        run: vercel build --prod --token=${{ env.VERCEL_TOKEN }}
-
-      - name: Deploy Project Artifacts (Backend)
-        run: vercel deploy --prebuilt --prod --token=${{ env.VERCEL_TOKEN }}
+      - name: Deploy Backend to Vercel (Cloud Build)
+        run: vercel deploy --prod --token=${{ env.VERCEL_TOKEN }} --yes
 
   # Deploy do Frontend para Vercel
   deploy-frontend:
@@ -91,11 +88,8 @@ jobs:
       - name: Pull Vercel Project Settings (Frontend)
         run: vercel pull --yes --environment=production --token=${{ env.VERCEL_TOKEN }}
 
-      - name: Build Project Artifacts (Frontend)
-        run: vercel build --prod --token=${{ env.VERCEL_TOKEN }}
-
-      - name: Deploy Project Artifacts (Frontend)
-        run: vercel deploy --prebuilt --prod --token=${{ env.VERCEL_TOKEN }}
+      - name: Deploy Frontend to Vercel (Cloud Build)
+        run: vercel deploy --prod --token=${{ env.VERCEL_TOKEN }} --yes
 
   # Notificação de status final
   notification:

@@ -1,5 +1,7 @@
 import { Suspense } from 'react';
 
+export const dynamic = 'force-dynamic';
+
 async function HealthCheck() {
   try {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/health`, { 

@@ -1,3 +1,5 @@
+import { ClerkProvider } from "@clerk/nextjs";
+import { ptBR } from "@clerk/localizations";
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
@@ -23,16 +25,38 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${inter.variable} ${outfit.variable} h-full antialiased`}
+    <ClerkProvider 
+      localization={ptBR}
+      appearance={{
+        variables: {
+          colorPrimary: "#00E5D1",
+          colorBackground: "#FFFFFF",
+          colorText: "#1E293B",
+          colorInputBackground: "#F8FAFC",
+          colorInputText: "#1E293B",
+          borderRadius: "12px",
+          fontFamily: "var(--font-sans)",
+        },
+        elements: {
+          card: "shadow-premium border-none",
+          navbar: "hidden",
+          headerTitle: "text-brand-primary font-bold",
+          formButtonPrimary: "bg-brand-primary hover:bg-brand-primary-hover transition-all shadow-soft",
+          footerActionLink: "text-brand-primary hover:text-brand-primary-hover",
+        }
+      }}
     >
-      <head>
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-      </head>
-      <body className="min-h-full flex flex-col font-sans bg-background text-foreground">
-        {children}
-      </body>
-    </html>
+      <html
+        lang="pt-BR"
+        className={`${inter.variable} ${outfit.variable} h-full antialiased`}
+      >
+        <head>
+          <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+        </head>
+        <body className="min-h-full flex flex-col font-sans bg-background text-foreground">
+          {children}
+        </body>
+      </html>
+    </ClerkProvider>
   );
 }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { UserButton, Show, SignInButton } from "@clerk/nextjs";
 
 export default function Header() {
   return (
@@ -29,14 +29,25 @@ export default function Header() {
         <button className="p-2 text-neutral-text-muted hover:bg-neutral-surface rounded-full transition-colors flex items-center justify-center">
           <span className="material-symbols-outlined">notifications</span>
         </button>
-        <div className="h-10 w-10 relative rounded-full overflow-hidden bg-neutral-border">
-          <Image 
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzSU30lMcl4WaemE8koIWvHRQfHiRxOVhEO2xHAPNXA87LbfUb4EkQXXfhjw0GPTBNb4yclsfswaSQop0CXBpP8rB_TeGdO35tIvpKWlIQf6YwA_Y23d2_nxD2LpDxJu66QTL2BjS__tzGpgaTgIAHJ1spmEQLJA3G3CmjYtCmJ4ccVBUG8WeSsS2Qqb3Jyzmq0gMw_ybCTFK1z2jNrcSaes44ylAyNwCli6nCK_1HonVafzZu338_ymBcEXWpbyiLBfnJP0TLIFqj" 
-            alt="Avatar do fisioterapeuta" 
-            fill
-            className="object-cover"
+        
+        <Show when="signed-in">
+          <UserButton 
+            appearance={{
+              elements: {
+                userButtonAvatarBox: "h-10 w-10 border border-neutral-border",
+                userButtonPopoverCard: "bg-surface border border-neutral-border shadow-xl",
+              }
+            }}
           />
-        </div>
+        </Show>
+        
+        <Show when="signed-out">
+          <SignInButton mode="modal">
+            <button className="px-4 py-2 text-sm font-semibold text-white bg-brand-primary hover:bg-brand-primary/90 rounded-lg transition-all shadow-sm">
+              Entrar
+            </button>
+          </SignInButton>
+        </Show>
       </div>
     </header>
   );

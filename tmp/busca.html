@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Busca - FisioLink</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {},
+                    fontFamily: {
+                        "headline": ["Public Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+        }
+        @keyframes skeleton-loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 font-body text-slate-900 dark:text-slate-100">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 z-40 h-screen w-64 border-r bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800">
+<div class="mb-8 px-4">
+<h1 class="text-lg font-black text-slate-900 dark:text-white">FisioLink Pro</h1>
+<p class="text-xs text-slate-500 uppercase tracking-widest font-semibold mt-1">Painel de Gestão</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Explorar is Active based on "Busca" intent -->
+<a class="flex items-center gap-3 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-lg px-4 py-3 font-semibold translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">search</span>
+<span>Explorar</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span>Agenda</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Pacientes</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Financeiro</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl mb-4 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                Novo Agendamento
+            </button>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Configurações</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Sair</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar (Authority: JSON) -->
+<header class="flex justify-between items-center h-16 px-8 w-full sticky top-0 z-50 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-8">
+<div class="text-2xl font-bold tracking-tight text-blue-700 dark:text-blue-500">FisioLink</div>
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-full w-80 text-sm focus:ring-2 focus:ring-blue-500 transition-all" placeholder="Buscar profissionais ou especialidades..." type="text"/>
+</div>
+</div>
+<nav class="flex items-center gap-6 font-sans text-sm font-medium">
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 transition-colors" href="#">Início</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 transition-colors" href="#">Agenda</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 transition-colors" href="#">Mensagens</a>
+<a class="text-blue-700 dark:text-blue-400 border-b-2 border-blue-700 dark:border-blue-400 pb-2" href="#">Perfil</a>
+<div class="flex items-center gap-4 ml-4">
+<button class="p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="Avatar do fisioterapeuta" class="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-700 object-cover" data-alt="Close-up portrait of a professional male physiotherapist in a white clinic uniform smiling confidently" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4QYDJm3wfvrLvOh4MKEutWkBD_KZgzAtBqtTd8dGvqfhFfE826XTUw-DtMzNXE-r-1lx8k6Rv7Z2Wir_pvw8dXgPeukC0xPRKvBnzW2rz19OfcORiqGzHkRYPqXBK4DPxrb165aZtH7JJlFQA3xPJnCopyIFV2DwuY-sSQlrYFosKZy4HhKjs6plq6YzA_BPNxoTvHlN5zq9sEWPQbNSAmIpsVI0tinbcr7XLRKK_BkJl_M-MZOOguKwD2zjeL07iglSonSUZ1Uf6"/>
+</div>
+</nav>
+</header>
+<!-- Search Content -->
+<div class="p-8 max-w-7xl mx-auto">
+<div class="flex gap-8">
+<!-- Filters Sidebar (Left Column) -->
+<aside class="w-72 flex-shrink-0 space-y-8">
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-600">tune</span>
+                            Filtros
+                        </h3>
+<!-- Especialidade -->
+<div class="mb-6">
+<label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Especialidade</label>
+<div class="space-y-2">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input checked="" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" type="checkbox"/>
+<span class="text-sm text-slate-700 dark:text-slate-300 group-hover:text-blue-600">Traumato-Ortopedia</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" type="checkbox"/>
+<span class="text-sm text-slate-700 dark:text-slate-300 group-hover:text-blue-600">Esportiva</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" type="checkbox"/>
+<span class="text-sm text-slate-700 dark:text-slate-300 group-hover:text-blue-600">Gerontologia</span>
+</label>
+</div>
+</div>
+<!-- Preço -->
+<div class="mb-6">
+<label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Preço por Sessão</label>
+<input class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-600" type="range"/>
+<div class="flex justify-between mt-2 text-xs text-slate-500">
+<span>R$ 80</span>
+<span>R$ 450+</span>
+</div>
+</div>
+<!-- Distância -->
+<div class="mb-6">
+<label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Distância Máxima</label>
+<select class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm p-2 focus:ring-2 focus:ring-blue-500">
+<option>Até 5 km</option>
+<option>Até 10 km</option>
+<option selected="">Até 20 km</option>
+<option>Qualquer distância</option>
+</select>
+</div>
+<button class="w-full py-2 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold rounded-lg hover:bg-slate-200 transition-colors text-sm">
+                            Limpar Filtros
+                        </button>
+</div>
+<!-- Promo Card -->
+<div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl p-6 text-white overflow-hidden relative">
+<div class="relative z-10">
+<h4 class="font-bold text-lg leading-tight mb-2">Seja FisioLink Premium</h4>
+<p class="text-xs text-blue-100 mb-4 opacity-90">Destaque seu perfil nas buscas e ganhe 2x mais visibilidade.</p>
+<button class="bg-white text-blue-700 text-xs font-bold px-4 py-2 rounded-full uppercase">Saber Mais</button>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-8xl opacity-10 rotate-12">workspace_premium</span>
+</div>
+</aside>
+<!-- Professional Feed (Right Column) -->
+<section class="flex-1">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-bold text-slate-900 dark:text-white">Profissionais Disponíveis <span class="text-blue-600 font-normal ml-2">(14)</span></h2>
+<div class="flex items-center gap-2 text-sm text-slate-500">
+<span>Ordenar por:</span>
+<button class="font-bold text-slate-900 dark:text-white flex items-center gap-1">
+                                Relevância
+                                <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</div>
+<!-- List of Cards -->
+<div class="space-y-4">
+<!-- Professional Card 1 -->
+<article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex gap-6 hover:shadow-xl hover:shadow-blue-500/5 transition-all group">
+<div class="relative w-32 h-32 flex-shrink-0">
+<img alt="Foto da Dr. Juliana" class="w-full h-full object-cover rounded-xl" data-alt="Professional headshot of a female physiotherapist in a modern medical office setting, soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR0ZXP2IXFPJ3SaTSMJY9Lpq41j7vruWRt-oQGIIBQs6YIdHHD4aDpKSFKOGXFYwcQLBrf1nVUM6TTMKtU8BdeggDt50_drAKK8ULXAAqCFClu4lh0fLGI_UWHrZV2ebST5e0j_jEvF2KO5eLBSe7V8sa2wKKp56X9m159WckMzUZmC_50rVtQatMTH6hf2eZ3znIT6p1GH4DK8LFV0B-yIPMfy9V6kJnBvXz9DvIJhbovdQs9lg99efTBE0Xadpj10E-i-ggCOnmE"/>
+<div class="absolute -bottom-2 -right-2 bg-green-500 w-5 h-5 rounded-full border-4 border-white dark:border-slate-900 shadow-sm" title="Disponível agora"></div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">Dra. Juliana Mendes</h3>
+<p class="text-blue-600 dark:text-blue-400 font-medium text-sm">Traumato-Ortopedia • Quiropraxia</p>
+</div>
+<div class="text-right">
+<div class="flex items-center gap-1 text-orange-400 font-bold mb-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.9</span>
+<span class="text-slate-400 font-normal text-xs ml-1">(124 avaliações)</span>
+</div>
+<p class="text-xs text-slate-500">8.2 km de distância</p>
+</div>
+</div>
+<div class="mt-4 flex items-end justify-between">
+<div class="flex gap-4">
+<div class="bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-lg text-xs">
+<p class="text-slate-400 font-medium">Sessão a partir de</p>
+<p class="font-bold text-slate-900 dark:text-white">R$ 180</p>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-lg text-xs">
+<p class="text-slate-400 font-medium">Próximo horário</p>
+<p class="font-bold text-green-600">Hoje às 16:00</p>
+</div>
+</div>
+<button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl font-bold text-sm transition-all shadow-lg shadow-blue-500/20 active:scale-95">
+                                        Ver Perfil
+                                    </button>
+</div>
+</div>
+</article>
+<!-- Professional Card 2 -->
+<article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex gap-6 hover:shadow-xl hover:shadow-blue-500/5 transition-all group">
+<div class="relative w-32 h-32 flex-shrink-0">
+<img alt="Foto do Dr. Roberto" class="w-full h-full object-cover rounded-xl" data-alt="Professional mid-aged male doctor with glasses in a clinical setting, warm and friendly expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp6rirp39WvZIR8Tla5NujmpdF4uNA94tpYjOfa8jGJnOZ6D2k2TxKhx2b4GoUXi5X8QUTTh7jeb_2e0JwXcWITaDGiH-0H3X4w4ieJO-q1soglC6N0_SFTpHVw_pJq1LK58M6LswKLmSGhnpTZTG99DKufxz0D7X9-BusYAjryQayjEWcIwyveE_QdQt6iz1pISw1WfmXnMyEDtVTQVMQXMvI6Z-xyXM8PAWAlQ0uvdzoJirySYPKgqIOSpYBi2nLnCT7sjFVwhEQ"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">Dr. Roberto Silveira</h3>
+<p class="text-blue-600 dark:text-blue-400 font-medium text-sm">Fisioterapia Esportiva • RPG</p>
+</div>
+<div class="text-right">
+<div class="flex items-center gap-1 text-orange-400 font-bold mb-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.8</span>
+<span class="text-slate-400 font-normal text-xs ml-1">(92 avaliações)</span>
+</div>
+<p class="text-xs text-slate-500">12.5 km de distância</p>
+</div>
+</div>
+<div class="mt-4 flex items-end justify-between">
+<div class="flex gap-4">
+<div class="bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-lg text-xs">
+<p class="text-slate-400 font-medium">Sessão a partir de</p>
+<p class="font-bold text-slate-900 dark:text-white">R$ 220</p>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-lg text-xs">
+<p class="text-slate-400 font-medium">Atendimento</p>
+<p class="font-bold text-slate-900 dark:text-white">Consultório e Domiciliar</p>
+</div>
+</div>
+<button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl font-bold text-sm transition-all shadow-lg shadow-blue-500/20 active:scale-95">
+                                        Ver Perfil
+                                    </button>
+</div>
+</div>
+</article>
+<!-- Skeleton State Items (Requested) -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex gap-6 opacity-60">
+<div class="w-32 h-32 rounded-xl skeleton flex-shrink-0"></div>
+<div class="flex-1 py-1">
+<div class="flex justify-between">
+<div class="space-y-3 w-1/2">
+<div class="h-5 w-48 rounded skeleton"></div>
+<div class="h-4 w-32 rounded skeleton"></div>
+</div>
+<div class="space-y-3 w-1/4">
+<div class="h-5 w-full rounded skeleton ml-auto"></div>
+<div class="h-3 w-2/3 rounded skeleton ml-auto"></div>
+</div>
+</div>
+<div class="mt-8 flex justify-between items-end">
+<div class="flex gap-4">
+<div class="h-10 w-24 rounded-lg skeleton"></div>
+<div class="h-10 w-24 rounded-lg skeleton"></div>
+</div>
+<div class="h-10 w-32 rounded-xl skeleton"></div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex gap-6 opacity-40">
+<div class="w-32 h-32 rounded-xl skeleton flex-shrink-0"></div>
+<div class="flex-1 py-1">
+<div class="flex justify-between">
+<div class="space-y-3 w-1/2">
+<div class="h-5 w-40 rounded skeleton"></div>
+<div class="h-4 w-28 rounded skeleton"></div>
+</div>
+<div class="space-y-3 w-1/4">
+<div class="h-5 w-full rounded skeleton ml-auto"></div>
+<div class="h-3 w-1/2 rounded skeleton ml-auto"></div>
+</div>
+</div>
+<div class="mt-8 flex justify-between items-end">
+<div class="flex gap-4">
+<div class="h-10 w-24 rounded-lg skeleton"></div>
+<div class="h-10 w-24 rounded-lg skeleton"></div>
+</div>
+<div class="h-10 w-32 rounded-xl skeleton"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Load More -->
+<div class="mt-12 text-center">
+<button class="inline-flex items-center gap-2 text-blue-700 font-bold hover:gap-3 transition-all">
+                            Carregar mais profissionais
+                            <span class="material-symbols-outlined">arrow_downward</span>
+</button>
+</div>
+</section>
+</div>
+</div>
+</main>
+</body></html>

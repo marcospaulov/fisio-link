@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#f0fdfa',
+                100: '#ccfbf1',
+                200: '#99f6e4',
+                300: '#5eead4',
+                400: '#2dd4bf',
+                500: '#14b8a6',
+                600: '#0d9488',
+                700: '#0f766e',
+                800: '#115e59',
+                900: '#134e4a',
+              },
+              primary: {
+                container: '#ccfbf1',
+                onContainer: '#134e4a'
+              }
+            },
+            fontFamily: {
+              "headline": ["Public Sans", "sans-serif"],
+              "body": ["Public Sans", "sans-serif"],
+              "label": ["Public Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-body text-slate-900">
+<!-- TopNavBar -->
+<header class="bg-white dark:bg-slate-900 shadow-sm border-b border-slate-200 dark:border-slate-800 flex justify-between items-center h-16 px-8 w-full sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold tracking-tight text-brand-700 dark:text-brand-500 font-headline">FisioLink</span>
+<nav class="hidden md:flex items-center gap-6 font-sans text-sm font-medium">
+<a class="text-brand-700 dark:text-brand-400 border-b-2 border-brand-700 dark:border-brand-400 pb-2 transition-colors" href="#">Início</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-300 transition-colors" href="#">Agenda</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-300 transition-colors" href="#">Mensagens</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-300 transition-colors" href="#">Perfil</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full overflow-hidden bg-slate-200">
+<img alt="Avatar do fisioterapeuta" data-alt="Professional headshot of a smiling physiotherapist in a modern clinical setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzSU30lMcl4WaemE8koIWvHRQfHiRxOVhEO2xHAPNXA87LbfUb4EkQXXfhjw0GPTBNb4yclsfswaSQop0CXBpP8rB_TeGdO35tIvpKWlIQf6YwA_Y23d2_nxD2LpDxJu66QTL2BjS__tzGpgaTgIAHJ1spmEQLJA3G3CmjYtCmJ4ccVBUG8WeSsS2Qqb3Jyzmq0gMw_ybCTFK1z2jNrcSaes44ylAyNwCli6nCK_1HonVafzZu338_ymBcEXWpbyiLBfnJP0TLIFqj"/>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[500px] flex items-center justify-center overflow-hidden bg-brand-50">
+<div class="absolute inset-0 z-0 opacity-20">
+<img class="w-full h-full object-cover" data-alt="Clean modern physical therapy clinic with bright windows, exercise balls, and rehabilitation equipment in a soft mint and white palette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH1PNg-92kxjCVVnMqPf_6eJWHshX6aUVvicQg3kHm4-RwepxJv7KzSbePhcE3BEXKIqdE1VsswauRy2B2fra0t6iEy1b-oj1eeCtiPufj9zCDVgTspBJRHA9Jft8F9EBwtVoAQNtXcsE0Hqnu_FtKT-M0_ajUkFHkxICa1xo2_PZou7zHPxMy_Fkjcw88fzXj7gBimn-shI_q546L9dYjyPEvyikgITaiPi4SyZfDcRIK1KsNc5nqudalA-PrHtL4ESqKzj3iLFT4"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-b from-brand-50/50 to-white z-0"></div>
+<div class="container mx-auto px-6 relative z-10 text-center">
+<h1 class="text-4xl md:text-6xl font-black text-brand-900 mb-6 tracking-tight leading-tight">
+                    Recupere sua saúde com os <br/> melhores especialistas.
+                </h1>
+<p class="text-lg text-brand-800/80 mb-10 max-w-2xl mx-auto font-medium">
+                    Conectamos você aos fisioterapeutas mais qualificados da sua região para um atendimento personalizado e eficiente.
+                </p>
+<!-- Search Bar -->
+<div class="max-w-4xl mx-auto glass-card p-2 rounded-2xl shadow-xl flex flex-col md:flex-row gap-2">
+<div class="flex-1 flex items-center px-4 py-3 bg-white rounded-xl border border-brand-100">
+<span class="material-symbols-outlined text-brand-500 mr-3">location_on</span>
+<input class="w-full border-none focus:ring-0 text-slate-700 placeholder:text-slate-400 bg-transparent" placeholder="CEP ou Endereço para atendimento" type="text"/>
+</div>
+<button class="bg-brand-600 hover:bg-brand-700 text-white font-bold px-8 py-4 rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-brand-200">
+<span class="material-symbols-outlined">search</span>
+                        Buscar Fisioterapeuta
+                    </button>
+</div>
+</div>
+</section>
+<!-- Specialties Grid -->
+<section class="py-24 bg-white">
+<div class="container mx-auto px-6">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+<div>
+<span class="text-brand-600 font-bold tracking-widest text-xs uppercase">Especialidades</span>
+<h2 class="text-3xl font-extrabold text-slate-900 mt-2">Encontre o tratamento ideal</h2>
+</div>
+<a class="text-brand-600 font-semibold flex items-center gap-1 hover:gap-2 transition-all" href="#">
+                        Ver todas as especialidades <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Specialty 1 -->
+<div class="group p-8 rounded-3xl bg-slate-50 hover:bg-brand-50 border border-transparent hover:border-brand-200 transition-all cursor-pointer">
+<div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-brand-600 shadow-sm group-hover:scale-110 transition-transform mb-6">
+<span class="material-symbols-outlined text-3xl">home_health</span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 mb-3 leading-tight">Traumato-Ortopedia</h3>
+<p class="text-slate-600 text-sm leading-relaxed">Reabilitação de lesões ósseas, musculares e articulares com foco em mobilidade.</p>
+</div>
+<!-- Specialty 2 -->
+<div class="group p-8 rounded-3xl bg-slate-50 hover:bg-brand-50 border border-transparent hover:border-brand-200 transition-all cursor-pointer">
+<div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-brand-600 shadow-sm group-hover:scale-110 transition-transform mb-6">
+<span class="material-symbols-outlined text-3xl">directions_run</span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 mb-3 leading-tight">Fisioterapia Esportiva</h3>
+<p class="text-slate-600 text-sm leading-relaxed">Performance e prevenção para atletas de todos os níveis, do amador ao profissional.</p>
+</div>
+<!-- Specialty 3 -->
+<div class="group p-8 rounded-3xl bg-slate-50 hover:bg-brand-50 border border-transparent hover:border-brand-200 transition-all cursor-pointer">
+<div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-brand-600 shadow-sm group-hover:scale-110 transition-transform mb-6">
+<span class="material-symbols-outlined text-3xl">accessibility_new</span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 mb-3 leading-tight">RPG</h3>
+<p class="text-slate-600 text-sm leading-relaxed">Reeducação Postural Global para correção de desvios e alívio de dores crônicas.</p>
+</div>
+<!-- Specialty 4 -->
+<div class="group p-8 rounded-3xl bg-slate-50 hover:bg-brand-50 border border-transparent hover:border-brand-200 transition-all cursor-pointer">
+<div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-brand-600 shadow-sm group-hover:scale-110 transition-transform mb-6">
+<span class="material-symbols-outlined text-3xl">elderly</span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 mb-3 leading-tight">Geriatria</h3>
+<p class="text-slate-600 text-sm leading-relaxed">Cuidado especializado para a melhor idade, promovendo autonomia e qualidade de vida.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-20 bg-brand-900 text-white overflow-hidden relative">
+<div class="absolute right-0 top-0 w-1/3 h-full opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[300px] rotate-12">medical_services</span>
+</div>
+<div class="container mx-auto px-6 text-center relative z-10">
+<h2 class="text-3xl font-bold mb-4">Você é um profissional da área?</h2>
+<p class="text-brand-100 mb-8 max-w-xl mx-auto">Junte-se a centenas de fisioterapeutas que estão transformando suas carreiras com a FisioLink.</p>
+<a class="inline-flex items-center gap-2 bg-white text-brand-900 font-bold px-8 py-4 rounded-full hover:bg-brand-50 transition-colors shadow-lg" href="#">
+                    Sou fisioterapeuta e quero me cadastrar
+                    <span class="material-symbols-outlined">person_add</span>
+</a>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 py-12 border-t border-slate-200">
+<div class="container mx-auto px-6">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col items-center md:items-start">
+<span class="text-xl font-bold text-brand-700 mb-2">FisioLink</span>
+<p class="text-slate-500 text-sm">© 2024 FisioLink. Todos os direitos reservados.</p>
+</div>
+<div class="flex gap-8 text-sm font-medium text-slate-600">
+<a class="hover:text-brand-600 transition-colors" href="#">Termos de Uso</a>
+<a class="hover:text-brand-600 transition-colors" href="#">Privacidade</a>
+<a class="hover:text-brand-600 transition-colors" href="#">Ajuda</a>
+<a class="hover:text-brand-600 transition-colors" href="#">Contato</a>
+</div>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:text-brand-600 hover:border-brand-200 transition-all shadow-sm" href="#">
+<span class="material-symbols-outlined">share</span>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    fontFamily: {
+                        "headline": ["Public Sans", "sans-serif"],
+                        "body": ["Public Sans", "sans-serif"],
+                        "label": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #1d4ed8;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #1d4ed8;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Supressed Navigation Shell for focused Transactional Journey -->
+<main class="flex-grow flex items-center justify-center p-4 md:p-8">
+<div class="max-w-2xl w-full">
+<!-- Progress Indicator -->
+<div class="mb-12">
+<div class="flex items-center justify-between mb-4">
+<span class="text-sm font-bold tracking-wider text-blue-700 dark:text-blue-500 font-headline">PASSO 4 DE 5</span>
+<span class="text-sm font-medium text-slate-500">Configuração de atendimento</span>
+</div>
+<div class="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden flex">
+<div class="h-full bg-blue-600 w-4/5 rounded-full transition-all duration-500"></div>
+</div>
+</div>
+<!-- Wizard Card -->
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-200 dark:border-slate-800 overflow-hidden">
+<div class="p-8 md:p-12">
+<header class="mb-10">
+<h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">Onde e quanto?</h1>
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed">Defina sua área de atuação para atendimentos domiciliares e o valor base das suas sessões individuais.</p>
+</header>
+<form class="space-y-10">
+<!-- Slider: Raio de Atendimento -->
+<div class="space-y-6">
+<div class="flex justify-between items-end">
+<label class="block font-bold text-slate-800 dark:text-slate-200">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-600">distance</span>
+                                        Raio de Atendimento (km)
+                                    </span>
+</label>
+<span class="text-2xl font-black text-blue-700 dark:text-blue-400">25 <small class="text-sm font-medium">km</small></span>
+</div>
+<div class="relative pt-1">
+<input class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-600" max="100" min="0" type="range" value="25"/>
+<div class="flex justify-between text-xs text-slate-400 mt-3 font-medium px-1">
+<span>0 km</span>
+<span>25 km</span>
+<span>50 km</span>
+<span>75 km</span>
+<span>100 km+</span>
+</div>
+</div>
+<div class="p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800/50 rounded-lg flex gap-3">
+<span class="material-symbols-outlined text-blue-600 shrink-0">info</span>
+<p class="text-xs text-blue-800 dark:text-blue-300">Você aparecerá nas buscas de pacientes localizados dentro deste raio a partir do seu endereço principal cadastrado.</p>
+</div>
+</div>
+<!-- Divider -->
+<hr class="border-slate-100 dark:border-slate-800"/>
+<!-- Campo Monetário: Valor da Sessão -->
+<div class="space-y-4">
+<label class="block font-bold text-slate-800 dark:text-slate-200" for="session_value">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-600">payments</span>
+                                    Valor da Sessão
+                                </span>
+</label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+<span class="text-slate-400 font-bold group-focus-within:text-blue-600 transition-colors">R$</span>
+</div>
+<input class="block w-full pl-14 pr-12 py-5 bg-slate-50 dark:bg-slate-800 border-none rounded-xl focus:ring-2 focus:ring-blue-500 text-2xl font-bold tracking-tight text-slate-900 dark:text-white transition-all shadow-inner" id="session_value" name="session_value" placeholder="0,00" type="text"/>
+<div class="absolute inset-y-0 right-0 pr-5 flex items-center">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-widest">BRL</span>
+</div>
+</div>
+<p class="text-xs text-slate-500 italic">Média na sua região para Fisioterapia Traumato-Ortopédica: R$ 120 - R$ 180</p>
+</div>
+</form>
+</div>
+<!-- Action Footer -->
+<div class="bg-slate-50 dark:bg-slate-800/50 px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+<button class="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3 text-slate-600 dark:text-slate-400 font-bold hover:text-slate-900 dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined text-xl">arrow_back</span>
+                        Voltar
+                    </button>
+<button class="w-full sm:w-auto flex items-center justify-center gap-2 px-12 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 transition-all hover:scale-[1.02] active:scale-[0.98]">
+                        Avançar
+                        <span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Footer Help -->
+<div class="mt-8 text-center">
+<p class="text-sm text-slate-500">
+                    Precisa de ajuda com a precificação? <a class="text-blue-600 dark:text-blue-400 font-semibold underline underline-offset-4 decoration-2" href="#">Consulte nossa calculadora de custos.</a>
+</p>
+</div>
+</div>
+</main>
+<!-- Support Aesthetic Images -->
+<div class="fixed bottom-0 right-0 p-12 opacity-20 pointer-events-none hidden xl:block">
+<div class="relative w-64 h-64">
+<div class="absolute inset-0 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+<div class="absolute inset-0 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse delay-700" style="left: 40px"></div>
+</div>
+</div>
+</body></html>

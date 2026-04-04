@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: "#2563eb",
+                            dark: "#3b82f6"
+                        }
+                    },
+                    fontFamily: {
+                        "headline": ["Public Sans", "sans-serif"],
+                        "body": ["Public Sans", "sans-serif"],
+                        "label": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- TopNavBar - Rendered based on Shared Components JSON -->
+<header class="bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 font-sans text-sm font-medium docked full-width top-0 border-b border-slate-200 dark:border-slate-800 shadow-sm flex justify-between items-center h-16 px-8 w-full sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold tracking-tight text-blue-700 dark:text-blue-500">FisioLink</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">Início</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">Agenda</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">Mensagens</a>
+<a class="text-blue-700 dark:text-blue-400 border-b-2 border-blue-700 dark:border-blue-400 pb-2" href="#">Perfil</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<img alt="Avatar do fisioterapeuta" class="w-10 h-10 rounded-full object-cover border-2 border-blue-100 dark:border-blue-900" data-alt="professional headshot of a smiling physiotherapist in a clean clinical setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8ZwDPjNAEr2VZFcviJJ9iW925OWn_tSGkr9Y7760j5u-ewLZMFPU-B0jMvqjaC2_krNdsAamRYZw0yEUroC4aynawHQnH9U82iGn-CGqFXLg-pmENhCMuvS2m2VN4s6IAtzV0COimJHe9021svGgeTFTNSqN-esUh3dvEaAcPve3V_wUdki0E9lDgSdCBVkWxQTR5Jo33bR-MfNIdSsQOfsmFpB5gr_h3r16xdNajCCNvfKfOnTsQXpK6UlOKKlFSyu6mryBLlHoB"/>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Profile Header Section -->
+<div class="relative mb-8 bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="h-48 w-full bg-gradient-to-r from-blue-600 to-indigo-700" data-alt="abstract clinical interior with blurred medical equipment and clean blue and white aesthetic" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDaBzhOon2b2_rP9-YARfnu5X9C8QSMicjw_wREifnjngVnYMmgbb1qAhEj3v2ODghe-ktYU7fMdGRkcOfoNpD-NYD14xRKpqbfHn57-nSdrbSYZb-Fm1X9mrovSG5gXc70t3Yx6QoC0zhyTR4DMHOJ0CzaRuzZjgX0A8mCZ-JbkowJZ-OwoxxH-W1VpTt1WPMGkV9UC7Og6lRAJv7QRQSyTqmv_XVDlOynd6Vnu9aqTSmJ6tJ_2VwFCMjMR68mjwyBne4YxCSOytvw'); background-size: cover; background-position: center;">
+</div>
+<div class="px-8 pb-8 flex flex-col md:flex-row items-end -mt-12 gap-6">
+<div class="relative">
+<img alt="Avatar do fisioterapeuta" class="w-40 h-40 rounded-xl object-cover border-4 border-white dark:border-slate-900 shadow-lg" data-alt="close up portrait of a friendly male physiotherapist in a white coat smiling confidently" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvtHGMTpzmOAirxuk1KOjmt5bgWPDeNRYV5rZ8BXhs4IJUmdcwJavpYjjqM7sZDrwHcdriafByUOk_dcQ63GrOhZiH9d5qJO9Wzz8c0g0B5xVPEXsFFZ2NJP5Uqe1TNXmSzWNd_lAYVtfknj_A36kfbTOB1-ZEV2dEC_7muJpj3nFclqRRIWgA9O945OQjbQ31FnvgN-3MrEb9YCkUIsbMhxF65L-49osl75ObFJUnoMiz_drUdZyEHA5B2n9kwWh9gS9ZAwF6a_O5"/>
+<div class="absolute -bottom-2 -right-2 bg-blue-600 text-white p-1.5 rounded-lg shadow-lg flex items-center gap-1 border-2 border-white dark:border-slate-900">
+<span class="material-symbols-outlined text-sm" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">CREFITO Verificado</span>
+</div>
+</div>
+<div class="flex-1 pb-2">
+<h1 class="text-3xl font-extrabold text-slate-900 dark:text-white font-headline">Dr. Ricardo Menezes</h1>
+<p class="text-blue-600 dark:text-blue-400 font-medium">Fisioterapeuta Esportivo &amp; Reabilitação</p>
+<div class="flex gap-4 mt-3 text-slate-500 dark:text-slate-400 text-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base" data-icon="location_on">location_on</span> São Paulo, SP</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span> 4.9 (124 avaliações)</span>
+</div>
+</div>
+<div class="flex gap-3 mb-2">
+<button class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-all shadow-md flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="chat">chat</span> Mensagem
+                    </button>
+</div>
+</div>
+</div>
+<!-- Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Bio & Info -->
+<div class="lg:col-span-7 space-y-6">
+<section class="bg-white dark:bg-slate-900 p-8 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+<h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-600" data-icon="person">person</span>
+                        Sobre
+                    </h2>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Especialista em Fisioterapia Esportiva com mais de 10 anos de experiência no tratamento de atletas de alto rendimento e reabilitação pós-operatória. Focado em terapias manuais avançadas e técnicas de recovery personalizadas para cada paciente.
+                    </p>
+<div class="grid grid-cols-2 gap-4 mt-6">
+<div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+<span class="text-xs font-bold text-slate-400 uppercase">Especialidade</span>
+<p class="font-semibold text-slate-700 dark:text-slate-200">Ortopedia &amp; Esporte</p>
+</div>
+<div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+<span class="text-xs font-bold text-slate-400 uppercase">Registro</span>
+<p class="font-semibold text-slate-700 dark:text-slate-200">CREFITO 3/12345-F</p>
+</div>
+</div>
+</section>
+<section class="bg-white dark:bg-slate-900 p-8 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+<h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-600" data-icon="list_alt">list_alt</span>
+                        Serviços
+                    </h2>
+<ul class="space-y-3">
+<li class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">
+<span class="text-slate-700 dark:text-slate-300">Avaliação Biomecânica</span>
+<span class="font-bold text-blue-600">R$ 250</span>
+</li>
+<li class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">
+<span class="text-slate-700 dark:text-slate-300">Sessão de Fisioterapia</span>
+<span class="font-bold text-blue-600">R$ 180</span>
+</li>
+<li class="flex justify-between items-center py-2">
+<span class="text-slate-700 dark:text-slate-300">Recovery Completo</span>
+<span class="font-bold text-blue-600">R$ 220</span>
+</li>
+</ul>
+</section>
+</div>
+<!-- Right Column: Booking Widget -->
+<div class="lg:col-span-5">
+<div class="sticky top-24 bg-white dark:bg-slate-900 rounded-xl shadow-xl border-t-4 border-blue-600 p-6 overflow-hidden">
+<h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-600" data-icon="calendar_today">calendar_today</span>
+                        Agendar Atendimento
+                    </h2>
+<!-- Calendar Selector Placeholder -->
+<div class="mb-6">
+<div class="flex items-center justify-between mb-4">
+<button class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<span class="font-bold text-slate-700 dark:text-slate-200">Outubro 2023</span>
+<button class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center text-xs mb-2">
+<div class="text-slate-400">Dom</div>
+<div class="text-slate-400">Seg</div>
+<div class="text-slate-400">Ter</div>
+<div class="text-slate-400">Qua</div>
+<div class="text-slate-400">Qui</div>
+<div class="text-slate-400">Sex</div>
+<div class="text-slate-400">Sáb</div>
+</div>
+<div class="grid grid-cols-7 gap-1">
+<!-- Selected day -->
+<button class="h-9 w-full flex items-center justify-center rounded-lg text-sm bg-blue-600 text-white font-bold">24</button>
+<button class="h-9 w-full flex items-center justify-center rounded-lg text-sm hover:bg-blue-50 dark:hover:bg-blue-900/20 text-slate-700 dark:text-slate-300">25</button>
+<button class="h-9 w-full flex items-center justify-center rounded-lg text-sm hover:bg-blue-50 dark:hover:bg-blue-900/20 text-slate-700 dark:text-slate-300">26</button>
+<button class="h-9 w-full flex items-center justify-center rounded-lg text-sm hover:bg-blue-50 dark:hover:bg-blue-900/20 text-slate-700 dark:text-slate-300">27</button>
+<button class="h-9 w-full flex items-center justify-center rounded-lg text-sm hover:bg-blue-50 dark:hover:bg-blue-900/20 text-slate-700 dark:text-slate-300">28</button>
+<button class="h-9 w-full flex items-center justify-center rounded-lg text-sm text-slate-300 dark:text-slate-600" disabled="">29</button>
+<button class="h-9 w-full flex items-center justify-center rounded-lg text-sm text-slate-300 dark:text-slate-600" disabled="">30</button>
+</div>
+</div>
+<!-- Time Slots Chips -->
+<div class="mb-8">
+<label class="block text-xs font-bold text-slate-400 uppercase mb-3">Horários disponíveis</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-2 px-3 text-sm font-medium border border-blue-600 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-lg transition-colors">09:00</button>
+<button class="py-2 px-3 text-sm font-medium border border-slate-200 dark:border-slate-800 hover:border-blue-600 hover:text-blue-600 rounded-lg transition-colors">10:30</button>
+<button class="py-2 px-3 text-sm font-medium border border-slate-200 dark:border-slate-800 hover:border-blue-600 hover:text-blue-600 rounded-lg transition-colors">14:00</button>
+<button class="py-2 px-3 text-sm font-medium border border-slate-200 dark:border-slate-800 hover:border-blue-600 hover:text-blue-600 rounded-lg transition-colors">15:30</button>
+<button class="py-2 px-3 text-sm font-medium border border-slate-200 dark:border-slate-800 hover:border-blue-600 hover:text-blue-600 rounded-lg transition-colors">17:00</button>
+<button class="py-2 px-3 text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-400 rounded-lg cursor-not-allowed" disabled="">18:30</button>
+</div>
+</div>
+<!-- WhatsApp CTA -->
+<button class="w-full bg-[#25D366] hover:bg-[#20bd5c] text-white py-4 rounded-xl font-bold flex items-center justify-center gap-3 shadow-lg hover:shadow-xl transition-all active:scale-95">
+<svg class="w-6 h-6 fill-current" viewbox="0 0 24 24">
+<path d="M12.031 6.172c-2.32 0-4.591.953-6.393 2.684-1.802 1.731-2.793 4.032-2.79 6.48 0 2.448.993 4.747 2.797 6.478 1.805 1.732 4.076 2.684 6.397 2.684a9.308 9.308 0 0 0 4.766-1.3l.343-.203 3.542.928-.944-3.454.223-.355A9.303 9.303 0 0 0 21.203 15.34c0-2.448-.993-4.747-2.797-6.478-1.804-1.732-4.075-2.684-6.396-2.684h.021zm0-1.875c2.81 0 5.618 1.071 7.76 3.213 2.141 2.142 3.213 4.95 3.213 7.76 0 2.81-1.072 5.618-3.213 7.76-2.142 2.141-4.95 3.213-7.76 3.213a11.127 11.127 0 0 1-5.69-1.554L2 22l1.641-5.992a11.134 11.134 0 0 1-1.637-5.66c0-2.81 1.072-5.618 3.213-7.76 2.142-2.142 4.95-3.213 7.76-3.213z"></path>
+</svg>
+                        Solicitar Agendamento via WhatsApp
+                    </button>
+<p class="text-center text-[10px] text-slate-400 mt-4 px-4">
+                        Ao clicar, você será redirecionado para o chat direto com o profissional.
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer for context -->
+<footer class="mt-20 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-12">
+<div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+<div>
+<span class="text-xl font-black text-slate-900 dark:text-white">FisioLink Pro</span>
+<p class="text-slate-500 text-sm mt-1">Sua saúde em boas mãos.</p>
+</div>
+<div class="flex gap-8 text-sm text-slate-600 dark:text-slate-400">
+<a class="hover:text-blue-600 transition-colors" href="#">Termos de Uso</a>
+<a class="hover:text-blue-600 transition-colors" href="#">Privacidade</a>
+<a class="hover:text-blue-600 transition-colors" href="#">Suporte</a>
+</div>
+<div class="flex gap-4">
+<button class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:bg-blue-50 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="share">share</span>
+</button>
+</div>
+</div>
+</footer>
+</body></html>

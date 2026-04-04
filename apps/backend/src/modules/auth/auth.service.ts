@@ -3,6 +3,20 @@ import { createClerkClient, verifyToken } from '@clerk/backend';
 import { PrismaService } from '../prisma/prisma.service';
 import { ConfigService } from '@nestjs/config';
 
+interface ClerkUser {
+  id: string;
+  emailAddresses: { emailAddress: string }[];
+  firstName?: string | null;
+  lastName?: string | null;
+  phoneNumbers: { phoneNumber: string | null }[];
+}
+
+interface DecodedToken {
+  sub: string;
+  email_address?: string;
+  [key: string]: any;
+}
+
 @Injectable()
 export class AuthService {
   private clerkClient: ReturnType<typeof createClerkClient>;
@@ -26,15 +40,14 @@ export class AuthService {
   /**
    * Valida o token JWT vindo do frontend e sincroniza o usuário.
    */
-  async validateToken(token: string): Promise<any> {
+  async validateToken(token: string): Promise<DecodedToken> {
     try {
       const secretKey = this.configService.get<string>('CLERK_SECRET_KEY') || '';
-      // @ts-ignore - Bypassing unsafe call for verifyToken if types are not resolving in CI
-      const decoded = await verifyToken(token, { secretKey });
+      const decoded = (await verifyToken(token, { secretKey })) as unknown as DecodedToken;
 
       // O Clerk ID está no campo 'sub' do JWT
-      if (decoded && (decoded as any).sub) {
-        await this.syncUser((decoded as any).sub as string);
+      if (decoded?.sub) {
+        await this.syncUser(decoded.sub);
       }
 
       return decoded;
@@ -50,23 +63,21 @@ export class AuthService {
    */
   async syncUser(clerkUserId: string): Promise<any> {
     try {
-      // @ts-ignore
-      const user = await (this.clerkClient as any).users.getUser(clerkUserId);
+      const user = (await this.clerkClient.users.getUser(clerkUserId)) as unknown as ClerkUser;
 
       if (!user) {
         throw new Error(`Usuário ${clerkUserId} não encontrado no Clerk`);
       }
 
-      const email = (user.emailAddresses[0] as any)?.emailAddress;
+      const email = user.emailAddresses[0]?.emailAddress;
       if (!email) {
         throw new Error(`Usuário ${clerkUserId} não possui e-mail principal`);
       }
 
-      const nome = `${(user as any).firstName ?? ''} ${(user as any).lastName ?? ''}`.trim();
-      const telefone = (user.phoneNumbers[0] as any)?.phoneNumber || null;
+      const nome = `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim();
+      const telefone = user.phoneNumbers[0]?.phoneNumber || null;
 
-      // @ts-ignore
-      const client = await (this.prisma as any).cliente.upsert({
+      const client = await this.prisma.cliente.upsert({
         where: { email },
         update: {
           clerkId: user.id,
@@ -94,8 +105,7 @@ export class AuthService {
    * Permite buscar os dados do cliente logado diretamente do banco local.
    */
   async getLoggedClient(email: string): Promise<any> {
-    // @ts-ignore
-    return await (this.prisma as any).cliente.findUnique({
+    return await this.prisma.cliente.findUnique({
       where: { email },
     });
   }

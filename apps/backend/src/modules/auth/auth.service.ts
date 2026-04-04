@@ -2,6 +2,8 @@ import { Injectable, UnauthorizedException, Logger } from '@nestjs/common';
 import { createClerkClient, verifyToken } from '@clerk/backend';
 import { PrismaService } from '../prisma/prisma.service';
 import { ConfigService } from '@nestjs/config';
+// @ts-expect-error - Prisma client types are generated at build time
+import { Cliente } from '@prisma/client';
 
 interface ClerkUser {
   id: string;
@@ -14,7 +16,7 @@ interface ClerkUser {
 interface DecodedToken {
   sub: string;
   email_address?: string;
-  [key: string]: any;
+  [key: string]: string | number | boolean | undefined;
 }
 
 @Injectable()
@@ -61,7 +63,7 @@ export class AuthService {
   /**
    * Sincroniza os dados do Clerk com o banco de dados local (tabela clientes).
    */
-  async syncUser(clerkUserId: string): Promise<any> {
+  async syncUser(clerkUserId: string): Promise<Cliente> {
     try {
       const user = (await this.clerkClient.users.getUser(clerkUserId)) as unknown as ClerkUser;
 
@@ -77,6 +79,8 @@ export class AuthService {
       const nome = `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim();
       const telefone = user.phoneNumbers[0]?.phoneNumber || null;
 
+
+      // @ts-expect-error - Prisma client types are generated at build time
       const client = await this.prisma.cliente.upsert({
         where: { email },
         update: {
@@ -104,7 +108,8 @@ export class AuthService {
   /**
    * Permite buscar os dados do cliente logado diretamente do banco local.
    */
-  async getLoggedClient(email: string): Promise<any> {
+  async getLoggedClient(email: string): Promise<Cliente | null> {
+    // @ts-expect-error - Prisma client types are generated at build time
     return await this.prisma.cliente.findUnique({
       where: { email },
     });

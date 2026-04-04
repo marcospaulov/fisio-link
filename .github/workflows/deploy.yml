@@ -32,6 +32,9 @@ jobs:
           # Usa-se npm ci para instalações determinísticas e rápidas em CI
         run: npm ci
 
+      - name: Generate Prisma Client
+        run: npx prisma generate --schema=apps/backend/prisma/schema.prisma
+
       - name: Lint Backend
         run: npm run lint -w backend
 

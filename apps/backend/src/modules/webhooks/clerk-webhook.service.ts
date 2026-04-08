@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { UserRole } from '../../generated/client';
+import { UserRole } from '@prisma/client';
 
 interface ClerkEmailAddress {
   email_address: string;
@@ -41,7 +41,7 @@ export class ClerkWebhookService {
       const nome = `${first_name || ''} ${last_name || ''}`.trim();
 
       // Define a role extraindo do public_metadata. Se não existir, PACIENTE.
-      let role = UserRole.PACIENTE;
+      let role: UserRole = UserRole.PACIENTE;
       if (public_metadata && public_metadata.role) {
         if (public_metadata.role === 'FISIOTERAPEUTA') {
           role = UserRole.FISIOTERAPEUTA;

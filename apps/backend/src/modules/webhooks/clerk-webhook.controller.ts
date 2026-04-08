@@ -9,7 +9,7 @@ import {
   HttpCode,
   BadRequestException,
 } from '@nestjs/common';
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Webhook } from 'svix';
 import { ClerkWebhookService } from './clerk-webhook.service';
 import { ConfigService } from '@nestjs/config';
@@ -35,7 +35,7 @@ export class ClerkWebhookController {
   @Post()
   @HttpCode(200)
   async handleWebhook(
-    @Req() req: Request,
+    @Req() req: any,
     @Headers('svix-id') svixId: string,
     @Headers('svix-timestamp') svixTimestamp: string,
     @Headers('svix-signature') svixSignature: string,
@@ -84,7 +84,7 @@ export class ClerkWebhookController {
     );
 
     try {
-      await this.clerkWebhookService.handleUserEvent(eventType, evt.data);
+      await this.clerkWebhookService.handleUserEvent(eventType, evt.data as any);
       return { success: true };
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : 'Unknown error';

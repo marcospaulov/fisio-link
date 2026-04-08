@@ -59,12 +59,16 @@ export class AuthGuard implements CanActivate {
 
       return true;
     } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Erro desconhecido';
+      console.error('AuthGuard: Erro na autenticação:', errorMessage);
+      
+      // Se já for uma exceção do NestJS, apenas repassa ela
       if (err instanceof UnauthorizedException) {
-        console.error('AuthGuard: Erro de autorização:', err.message);
         throw err;
       }
-      console.error('AuthGuard: Erro inesperado ao validar token:', err);
-      throw new UnauthorizedException('Token inválido ou não autorizado');
+      
+      // Caso contrário, encapsula com a mensagem original para debug
+      throw new UnauthorizedException(`Erro de autorização: ${errorMessage}`);
     }
   }
 

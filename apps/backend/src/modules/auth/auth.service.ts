@@ -57,9 +57,9 @@ export class AuthService {
       this.logger.debug('Iniciando validação de token...');
 
       const decoded = (await verifyToken(token, {
-        secretKey,
+        secretKey: secretKey.trim(),
         // Aumentando a tolerância de skew de relógio para evitar erros de expiração precoce
-        clockSkewInMs: 60000, // 1 minuto
+        clockSkewInMs: 60000, 
       })) as unknown as DecodedToken;
 
       return decoded;
@@ -68,7 +68,7 @@ export class AuthService {
       this.logger.error(`Erro ao validar token: ${message}`);
       
       // Retorna uma mensagem mais específica para o frontend
-      throw new UnauthorizedException(`Token inválido ou expirado: ${message}`);
+      throw new UnauthorizedException(`Falha na validação do Clerk: ${message}`);
     }
   }
 

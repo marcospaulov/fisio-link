@@ -11,6 +11,7 @@ export default function Page() {
           },
         }}
         signUpUrl="/sign-up"
+        fallbackRedirectUrl="/cadastro"
       />
     </div>
   );

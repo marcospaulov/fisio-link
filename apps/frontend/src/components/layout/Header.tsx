@@ -42,7 +42,7 @@ export default function Header() {
         </Show>
         
         <Show when="signed-out">
-          <SignInButton mode="modal">
+          <SignInButton mode="modal" forceRedirectUrl="/cadastro">
             <button className="px-4 py-2 text-sm font-semibold text-white bg-brand-primary hover:bg-brand-primary/90 rounded-lg transition-all shadow-sm">
               Entrar
             </button>

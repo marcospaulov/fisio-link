@@ -46,10 +46,12 @@ export class AuthService {
   async validateToken(token: string): Promise<DecodedToken> {
     try {
       const secretKey =
-        this.configService.get<string>('CLERK_SECRET_KEY') || '';
+        this.configService.get<string>('CLERK_SECRET_KEY') || 
+        process.env.CLERK_SECRET_KEY ||
+        '';
       
       if (!secretKey) {
-        throw new Error('CLERK_SECRET_KEY não configurada');
+        throw new Error('CLERK_SECRET_KEY não configurada no Vercel Dashboard');
       }
 
       this.logger.debug('Iniciando validação de token...');

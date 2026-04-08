@@ -162,7 +162,7 @@ export default async function Dashboard() {
                   Dica de Saúde
                 </h4>
                 <p className="text-neutral-text-strong text-sm font-medium leading-relaxed">
-                  "Manter a postura ereta ao usar o celular reduz significativamente a carga sobre a coluna cervical."
+                  &quot;Manter a postura ereta ao usar o celular reduz significativamente a carga sobre a coluna cervical.&quot;
                 </p>
               </div>
             </section>

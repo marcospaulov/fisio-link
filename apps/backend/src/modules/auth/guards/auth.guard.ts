@@ -52,21 +52,22 @@ export class AuthGuard implements CanActivate {
       // Adiciona o usuário do banco ao request para uso em controllers subsequentes
       request.user = {
         clerkId: payload.sub,
-        id: dbUser?.id ?? '', 
+        id: dbUser?.id ?? '',
         email: dbUser?.email ?? payload.email_address ?? null,
         role: dbUser?.role ?? 'PACIENTE',
       };
 
       return true;
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Erro desconhecido';
+      const errorMessage =
+        err instanceof Error ? err.message : 'Erro desconhecido';
       console.error('AuthGuard: Erro na autenticação:', errorMessage);
-      
+
       // Se já for uma exceção do NestJS, apenas repassa ela
       if (err instanceof UnauthorizedException) {
         throw err;
       }
-      
+
       // Caso contrário, encapsula com a mensagem original para debug
       throw new UnauthorizedException(`Erro de autorização: ${errorMessage}`);
     }

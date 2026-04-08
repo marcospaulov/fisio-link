@@ -21,13 +21,16 @@ export class AuthService {
   ) {
     const secretKey = this.configService.get<string>('CLERK_SECRET_KEY') || '';
     const publishableKey =
-      this.configService.get<string>('NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY') || '';
+      this.configService.get<string>('CLERK_PUBLISHABLE_KEY') || 
+      this.configService.get<string>('NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY') || 
+      '';
 
     if (!secretKey) {
       this.logger.error('CLERK_SECRET_KEY não encontrada nas variáveis de ambiente!');
     }
+    
     if (!publishableKey) {
-      this.logger.error('NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY não encontrada nas variáveis de ambiente!');
+      this.logger.warn('CLERK_PUBLISHABLE_KEY não encontrada. Algumas funções do Clerk podem não funcionar.');
     }
 
     this.clerkClient = createClerkClient({
@@ -44,14 +47,26 @@ export class AuthService {
     try {
       const secretKey =
         this.configService.get<string>('CLERK_SECRET_KEY') || '';
+      
+      if (!secretKey) {
+        throw new Error('CLERK_SECRET_KEY não configurada');
+      }
+
+      this.logger.debug('Iniciando validação de token...');
+
       const decoded = (await verifyToken(token, {
         secretKey,
+        // Aumentando a tolerância de skew de relógio para evitar erros de expiração precoce
+        clockSkewInMs: 60000, // 1 minuto
       })) as unknown as DecodedToken;
+
       return decoded;
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
       this.logger.error(`Erro ao validar token: ${message}`);
-      throw new UnauthorizedException('Token inválido ou expirado');
+      
+      // Retorna uma mensagem mais específica para o frontend
+      throw new UnauthorizedException(`Token inválido ou expirado: ${message}`);
     }
   }
 

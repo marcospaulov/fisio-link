@@ -31,6 +31,7 @@ export class AuthGuard implements CanActivate {
     const token = this.extractTokenFromHeader(request);
 
     if (!token || token === 'null' || token === 'undefined') {
+      console.error('AuthGuard: Token não fornecido ou inválido:', token);
       throw new UnauthorizedException('Token não fornecido ou inválido');
     }
 
@@ -41,25 +42,28 @@ export class AuthGuard implements CanActivate {
       )) as ClerkPayload;
 
       if (!payload?.sub) {
+        console.error('AuthGuard: Payload sem campo sub:', payload);
         throw new UnauthorizedException('Payload inválido');
       }
 
       // Tenta buscar o usuário no banco local, mas não bloqueia se não existir ainda.
-      // Isso é importante para o primeiro login/cadastro, onde o webhook pode não ter processado.
       const dbUser = await this.authService.getLoggedUser(payload.sub);
 
       // Adiciona o usuário do banco ao request para uso em controllers subsequentes
-      // Se dbUser for null, os dados do banco não estarão disponíveis, apenas o clerkId.
       request.user = {
         clerkId: payload.sub,
-        id: dbUser?.id ?? '', // Vazio se não sincronizado
+        id: dbUser?.id ?? '', 
         email: dbUser?.email ?? payload.email_address ?? null,
         role: dbUser?.role ?? 'PACIENTE',
       };
 
       return true;
     } catch (err) {
-      if (err instanceof UnauthorizedException) throw err;
+      if (err instanceof UnauthorizedException) {
+        console.error('AuthGuard: Erro de autorização:', err.message);
+        throw err;
+      }
+      console.error('AuthGuard: Erro inesperado ao validar token:', err);
       throw new UnauthorizedException('Token inválido ou não autorizado');
     }
   }

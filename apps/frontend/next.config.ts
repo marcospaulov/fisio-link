@@ -1,23 +1,22 @@
-/** @type {import('next').NextConfig} */
-const path = require('path');
-const dotenv = require('dotenv');
+import type { NextConfig } from "next";
+import path from "path";
+import * as dotenv from 'dotenv';
 
-dotenv.config({ path: path.join(__dirname, '../../.env') });
+dotenv.config({ path: path.join(__dirname, "../../.env") });
 
-// In this monorepo we keep tracing root at workspace level so Next can trace
-// dependencies installed in the repo root node_modules.
-const tracingRoot = path.resolve(__dirname, '../..');
-
-const nextConfig = {
+const nextConfig: NextConfig = {
+  /* config options here */
   distDir: process.env.VERCEL ? '.next' : undefined,
   reactCompiler: true,
   // No Vercel, o standalone não é necessário e o tracing é gerenciado pela plataforma.
   // No Docker, o standalone é obrigatório (veja Dockerfile).
   output: process.env.VERCEL ? undefined : 'standalone',
+
+  // No monorepo, o root do workspace é o diretório pai.
   // Mantemos consistência entre outputFileTracingRoot e turbopack.root para evitar avisos.
-  outputFileTracingRoot: tracingRoot,
+  outputFileTracingRoot: process.env.VERCEL ? undefined : path.resolve(__dirname, "../.."),
   turbopack: {
-    root: tracingRoot,
+    root: path.resolve(__dirname, "../.."),
   },
   images: {
     remotePatterns: [
@@ -29,4 +28,4 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig;
+export default nextConfig;

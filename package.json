@@ -8,13 +8,10 @@
     "down": "docker-compose down"
   },
   "workspaces": [
-    "apps/*"
+    "apps/backend",
+    "apps/frontend"
   ],
   "engines": {
-    "node": ">=24.0.0"
-  },
-  "dependencies": {
-    "class-transformer": "^0.5.1",
-    "class-validator": "^0.15.1"
+    "node": ">=20.0.0"
   }
 }

@@ -1,10 +1,10 @@
-FROM node:24-alpine AS deps
+FROM node:20-alpine AS deps
 WORKDIR /app
 COPY package*.json ./
 COPY apps/frontend/package*.json ./apps/frontend/
-RUN npm ci --workspace=apps/frontend && mkdir -p /app/apps/frontend/node_modules
+RUN npm ci --workspace=frontend && mkdir -p /app/apps/frontend/node_modules
 
-FROM node:24-alpine AS builder
+FROM node:20-alpine AS builder
 WORKDIR /app
 ARG NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
 ARG NEXT_PUBLIC_API_URL
@@ -16,7 +16,7 @@ COPY . .
 WORKDIR /app/apps/frontend
 RUN npm run build && mkdir -p public
 
-FROM node:24-alpine AS runtime
+FROM node:20-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=builder /app/apps/frontend/.next/standalone ./

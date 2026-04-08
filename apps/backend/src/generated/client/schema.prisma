@@ -27,6 +27,11 @@ model User {
   raioAtendimento Int?     @map("raio_atendimento")
   valorSessao     Decimal? @map("valor_sessao") @db.Decimal(10, 2)
 
+  // Campos para Pacientes
+  cpf               String?
+  convenio          String?
+  cuidadosEspeciais String? @map("cuidados_especiais")
+
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 

@@ -917,6 +917,9 @@ export namespace Prisma {
     especialidade: string | null
     raioAtendimento: number | null
     valorSessao: Decimal | null
+    cpf: string | null
+    convenio: string | null
+    cuidadosEspeciais: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -932,6 +935,9 @@ export namespace Prisma {
     especialidade: string | null
     raioAtendimento: number | null
     valorSessao: Decimal | null
+    cpf: string | null
+    convenio: string | null
+    cuidadosEspeciais: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -947,6 +953,9 @@ export namespace Prisma {
     especialidade: number
     raioAtendimento: number
     valorSessao: number
+    cpf: number
+    convenio: number
+    cuidadosEspeciais: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -974,6 +983,9 @@ export namespace Prisma {
     especialidade?: true
     raioAtendimento?: true
     valorSessao?: true
+    cpf?: true
+    convenio?: true
+    cuidadosEspeciais?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -989,6 +1001,9 @@ export namespace Prisma {
     especialidade?: true
     raioAtendimento?: true
     valorSessao?: true
+    cpf?: true
+    convenio?: true
+    cuidadosEspeciais?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -1004,6 +1019,9 @@ export namespace Prisma {
     especialidade?: true
     raioAtendimento?: true
     valorSessao?: true
+    cpf?: true
+    convenio?: true
+    cuidadosEspeciais?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -1106,6 +1124,9 @@ export namespace Prisma {
     especialidade: string | null
     raioAtendimento: number | null
     valorSessao: Decimal | null
+    cpf: string | null
+    convenio: string | null
+    cuidadosEspeciais: string | null
     createdAt: Date
     updatedAt: Date
     _count: UserCountAggregateOutputType | null
@@ -1140,6 +1161,9 @@ export namespace Prisma {
     especialidade?: boolean
     raioAtendimento?: boolean
     valorSessao?: boolean
+    cpf?: boolean
+    convenio?: boolean
+    cuidadosEspeciais?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["user"]>
@@ -1155,6 +1179,9 @@ export namespace Prisma {
     especialidade?: boolean
     raioAtendimento?: boolean
     valorSessao?: boolean
+    cpf?: boolean
+    convenio?: boolean
+    cuidadosEspeciais?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["user"]>
@@ -1170,6 +1197,9 @@ export namespace Prisma {
     especialidade?: boolean
     raioAtendimento?: boolean
     valorSessao?: boolean
+    cpf?: boolean
+    convenio?: boolean
+    cuidadosEspeciais?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["user"]>
@@ -1185,11 +1215,14 @@ export namespace Prisma {
     especialidade?: boolean
     raioAtendimento?: boolean
     valorSessao?: boolean
+    cpf?: boolean
+    convenio?: boolean
+    cuidadosEspeciais?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "nome" | "dataNascimento" | "telefone" | "role" | "crefito" | "especialidade" | "raioAtendimento" | "valorSessao" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "nome" | "dataNascimento" | "telefone" | "role" | "crefito" | "especialidade" | "raioAtendimento" | "valorSessao" | "cpf" | "convenio" | "cuidadosEspeciais" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "User"
@@ -1205,6 +1238,9 @@ export namespace Prisma {
       especialidade: string | null
       raioAtendimento: number | null
       valorSessao: Prisma.Decimal | null
+      cpf: string | null
+      convenio: string | null
+      cuidadosEspeciais: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["user"]>
@@ -1640,6 +1676,9 @@ export namespace Prisma {
     readonly especialidade: FieldRef<"User", 'String'>
     readonly raioAtendimento: FieldRef<"User", 'Int'>
     readonly valorSessao: FieldRef<"User", 'Decimal'>
+    readonly cpf: FieldRef<"User", 'String'>
+    readonly convenio: FieldRef<"User", 'String'>
+    readonly cuidadosEspeciais: FieldRef<"User", 'String'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
   }
@@ -2038,6 +2077,9 @@ export namespace Prisma {
     especialidade: 'especialidade',
     raioAtendimento: 'raioAtendimento',
     valorSessao: 'valorSessao',
+    cpf: 'cpf',
+    convenio: 'convenio',
+    cuidadosEspeciais: 'cuidadosEspeciais',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -2175,6 +2217,9 @@ export namespace Prisma {
     especialidade?: StringNullableFilter<"User"> | string | null
     raioAtendimento?: IntNullableFilter<"User"> | number | null
     valorSessao?: DecimalNullableFilter<"User"> | Decimal | DecimalJsLike | number | string | null
+    cpf?: StringNullableFilter<"User"> | string | null
+    convenio?: StringNullableFilter<"User"> | string | null
+    cuidadosEspeciais?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
   }
@@ -2190,6 +2235,9 @@ export namespace Prisma {
     especialidade?: SortOrderInput | SortOrder
     raioAtendimento?: SortOrderInput | SortOrder
     valorSessao?: SortOrderInput | SortOrder
+    cpf?: SortOrderInput | SortOrder
+    convenio?: SortOrderInput | SortOrder
+    cuidadosEspeciais?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -2208,6 +2256,9 @@ export namespace Prisma {
     especialidade?: StringNullableFilter<"User"> | string | null
     raioAtendimento?: IntNullableFilter<"User"> | number | null
     valorSessao?: DecimalNullableFilter<"User"> | Decimal | DecimalJsLike | number | string | null
+    cpf?: StringNullableFilter<"User"> | string | null
+    convenio?: StringNullableFilter<"User"> | string | null
+    cuidadosEspeciais?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
   }, "id" | "email">
@@ -2223,6 +2274,9 @@ export namespace Prisma {
     especialidade?: SortOrderInput | SortOrder
     raioAtendimento?: SortOrderInput | SortOrder
     valorSessao?: SortOrderInput | SortOrder
+    cpf?: SortOrderInput | SortOrder
+    convenio?: SortOrderInput | SortOrder
+    cuidadosEspeciais?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: UserCountOrderByAggregateInput
@@ -2246,6 +2300,9 @@ export namespace Prisma {
     especialidade?: StringNullableWithAggregatesFilter<"User"> | string | null
     raioAtendimento?: IntNullableWithAggregatesFilter<"User"> | number | null
     valorSessao?: DecimalNullableWithAggregatesFilter<"User"> | Decimal | DecimalJsLike | number | string | null
+    cpf?: StringNullableWithAggregatesFilter<"User"> | string | null
+    convenio?: StringNullableWithAggregatesFilter<"User"> | string | null
+    cuidadosEspeciais?: StringNullableWithAggregatesFilter<"User"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
   }
@@ -2261,6 +2318,9 @@ export namespace Prisma {
     especialidade?: string | null
     raioAtendimento?: number | null
     valorSessao?: Decimal | DecimalJsLike | number | string | null
+    cpf?: string | null
+    convenio?: string | null
+    cuidadosEspeciais?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -2276,6 +2336,9 @@ export namespace Prisma {
     especialidade?: string | null
     raioAtendimento?: number | null
     valorSessao?: Decimal | DecimalJsLike | number | string | null
+    cpf?: string | null
+    convenio?: string | null
+    cuidadosEspeciais?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -2291,6 +2354,9 @@ export namespace Prisma {
     especialidade?: NullableStringFieldUpdateOperationsInput | string | null
     raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
     valorSessao?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    convenio?: NullableStringFieldUpdateOperationsInput | string | null
+    cuidadosEspeciais?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -2306,6 +2372,9 @@ export namespace Prisma {
     especialidade?: NullableStringFieldUpdateOperationsInput | string | null
     raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
     valorSessao?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    convenio?: NullableStringFieldUpdateOperationsInput | string | null
+    cuidadosEspeciais?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -2321,6 +2390,9 @@ export namespace Prisma {
     especialidade?: string | null
     raioAtendimento?: number | null
     valorSessao?: Decimal | DecimalJsLike | number | string | null
+    cpf?: string | null
+    convenio?: string | null
+    cuidadosEspeciais?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -2336,6 +2408,9 @@ export namespace Prisma {
     especialidade?: NullableStringFieldUpdateOperationsInput | string | null
     raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
     valorSessao?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    convenio?: NullableStringFieldUpdateOperationsInput | string | null
+    cuidadosEspeciais?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -2351,6 +2426,9 @@ export namespace Prisma {
     especialidade?: NullableStringFieldUpdateOperationsInput | string | null
     raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
     valorSessao?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    convenio?: NullableStringFieldUpdateOperationsInput | string | null
+    cuidadosEspeciais?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -2452,6 +2530,9 @@ export namespace Prisma {
     especialidade?: SortOrder
     raioAtendimento?: SortOrder
     valorSessao?: SortOrder
+    cpf?: SortOrder
+    convenio?: SortOrder
+    cuidadosEspeciais?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -2472,6 +2553,9 @@ export namespace Prisma {
     especialidade?: SortOrder
     raioAtendimento?: SortOrder
     valorSessao?: SortOrder
+    cpf?: SortOrder
+    convenio?: SortOrder
+    cuidadosEspeciais?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -2487,6 +2571,9 @@ export namespace Prisma {
     especialidade?: SortOrder
     raioAtendimento?: SortOrder
     valorSessao?: SortOrder
+    cpf?: SortOrder
+    convenio?: SortOrder
+    cuidadosEspeciais?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }

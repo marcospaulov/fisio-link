@@ -131,6 +131,9 @@ exports.Prisma.UserScalarFieldEnum = {
   especialidade: 'especialidade',
   raioAtendimento: 'raioAtendimento',
   valorSessao: 'valorSessao',
+  cpf: 'cpf',
+  convenio: 'convenio',
+  cuidadosEspeciais: 'cuidadosEspeciais',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

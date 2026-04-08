@@ -20,6 +20,9 @@ export interface ClerkUserPayload {
     especialidade?: string;
     raioAtendimento?: string | number;
     valorSessao?: string | number;
+    cpf?: string;
+    convenio?: string;
+    cuidados?: string;
     [key: string]: unknown;
   };
 }
@@ -70,6 +73,11 @@ export class ClerkWebhookService {
         ? Number(unsafe_metadata.raioAtendimento)
         : null;
 
+      // Extrai dados de paciente do unsafe_metadata
+      const cpf = unsafe_metadata?.cpf || null;
+      const convenio = unsafe_metadata?.convenio || null;
+      const cuidadosEspeciais = unsafe_metadata?.cuidados || null;
+
       // Converte valorSessao para number para o Prisma Decimal de forma robusta
       let valorSessao = null;
       if (unsafe_metadata?.valorSessao) {
@@ -92,6 +100,9 @@ export class ClerkWebhookService {
           especialidade,
           raioAtendimento,
           valorSessao,
+          cpf,
+          convenio,
+          cuidadosEspeciais,
         },
         create: {
           id,
@@ -102,6 +113,9 @@ export class ClerkWebhookService {
           especialidade,
           raioAtendimento,
           valorSessao,
+          cpf,
+          convenio,
+          cuidadosEspeciais,
         },
       });
 

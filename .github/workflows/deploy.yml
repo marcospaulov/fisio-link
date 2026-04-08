@@ -7,7 +7,8 @@ on:
 
 # Define variáveis de ambiente globais para o workflow
 env:
-  NODE_VERSION: '20' # Versão LTS atual
+  NODE_VERSION: '22' # Versão LTS atual compatível com Prisma 7.6.0+
+  DATABASE_URL: 'postgresql://postgres:postgres@localhost:5432/fisiolink' # Placeholder para o build
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
   VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
   VERCEL_PROJECT_ID_BACK: ${{ secrets.VERCEL_PROJECT_ID_BACK }}

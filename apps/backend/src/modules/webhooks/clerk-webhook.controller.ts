@@ -11,14 +11,11 @@ import {
 } from '@nestjs/common';
 import type { Request } from 'express';
 import { Webhook } from 'svix';
-import { ClerkWebhookService } from './clerk-webhook.service';
+import { ClerkWebhookService, ClerkUserPayload } from './clerk-webhook.service';
 import { ConfigService } from '@nestjs/config';
 
 interface ClerkWebhookEvent {
-  data: {
-    id: string;
-    [key: string]: any;
-  };
+  data: ClerkUserPayload;
   object: 'event';
   type: string;
 }
@@ -35,12 +32,12 @@ export class ClerkWebhookController {
   @Post()
   @HttpCode(200)
   async handleWebhook(
-    @Req() req: any,
+    @Req() req: Request,
     @Headers('svix-id') svixId: string,
     @Headers('svix-timestamp') svixTimestamp: string,
     @Headers('svix-signature') svixSignature: string,
   ) {
-    const rawReq = req as RawBodyRequest<Request>;
+    const rawReq = req as unknown as RawBodyRequest<Request>;
     if (!svixId || !svixTimestamp || !svixSignature) {
       throw new BadRequestException('Faltam cabeçalhos do Svix');
     }
@@ -84,7 +81,7 @@ export class ClerkWebhookController {
     );
 
     try {
-      await this.clerkWebhookService.handleUserEvent(eventType, evt.data as any);
+      await this.clerkWebhookService.handleUserEvent(eventType, evt.data);
       return { success: true };
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : 'Unknown error';

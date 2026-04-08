@@ -6,7 +6,7 @@ interface ClerkEmailAddress {
   email_address: string;
 }
 
-interface ClerkUserPayload {
+export interface ClerkUserPayload {
   id: string;
   email_addresses: ClerkEmailAddress[];
   first_name?: string | null;

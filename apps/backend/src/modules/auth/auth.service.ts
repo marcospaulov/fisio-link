@@ -15,6 +15,8 @@ export class AuthService {
   private clerkClient: ReturnType<typeof createClerkClient>;
   private readonly logger = new Logger(AuthService.name);
 
+  // teste
+
   constructor(
     private prisma: PrismaService,
     private configService: ConfigService,

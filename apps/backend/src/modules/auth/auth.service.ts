@@ -2,7 +2,6 @@ import { Injectable, UnauthorizedException, Logger } from '@nestjs/common';
 import { createClerkClient, verifyToken } from '@clerk/backend';
 import { PrismaService } from '../prisma/prisma.service';
 import { ConfigService } from '@nestjs/config';
-// @ts-expect-error - Prisma client types are generated at build time
 import { User, UserRole } from '@prisma/client';
 
 interface ClerkUser {
@@ -43,18 +42,13 @@ export class AuthService {
   }
 
   /**
-   * Valida o token JWT vindo do frontend e sincroniza o usuário.
+   * Valida o token JWT vindo do frontend usando a chave secreta do Clerk.
+   * Não sincroniza mais com o banco, pois isso é responsabilidade do Webhook.
    */
   async validateToken(token: string): Promise<DecodedToken> {
     try {
       const secretKey = this.configService.get<string>('CLERK_SECRET_KEY') || '';
       const decoded = (await verifyToken(token, { secretKey })) as unknown as DecodedToken;
-
-      // O Clerk ID está no campo 'sub' do JWT
-      if (decoded?.sub) {
-        await this.syncUser(decoded.sub);
-      }
-
       return decoded;
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
@@ -64,61 +58,14 @@ export class AuthService {
   }
 
   /**
-   * Sincroniza os dados do Clerk com o banco de dados local (tabela usuarios).
+   * Atualiza o papel (role) do usuário no Clerk.
+   * A sincronização para o banco local ocorrerá de forma assíncrona via Webhook.
    */
-  async syncUser(clerkUserId: string): Promise<User> {
-    try {
-      const user = (await this.clerkClient.users.getUser(clerkUserId)) as unknown as ClerkUser;
-
-      if (!user) {
-        throw new Error(`Usuário ${clerkUserId} não encontrado no Clerk`);
-      }
-
-      const email = user.emailAddresses[0]?.emailAddress;
-      if (!email) {
-        throw new Error(`Usuário ${clerkUserId} não possui e-mail principal`);
-      }
-
-      const nome = `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim();
-      const telefone = user.phoneNumbers[0]?.phoneNumber || null;
-      const role = user.publicMetadata?.role || 'PACIENTE';
-
-      // @ts-expect-error - Prisma client types are generated at build time
-      const dbUser = await this.prisma.user.upsert({
-        where: { email },
-        update: {
-          clerkId: user.id,
-          nome,
-          telefone,
-          role: role as UserRole,
-        },
-        create: {
-          clerkId: user.id,
-          email,
-          nome,
-          telefone,
-          role: role as UserRole,
-        },
-      });
-
-      this.logger.log(`Usuário ${email} (${role}) sincronizado com sucesso.`);
-      return dbUser;
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : String(err);
-      this.logger.error(`Erro na sincronização: ${message}`);
-      throw err;
-    }
-  }
-
-  /**
-   * Atualiza o papel (role) do usuário no Clerk e sincroniza.
-   */
-  async updateRole(clerkUserId: string, role: 'PACIENTE' | 'FISIOTERAPEUTA'): Promise<User> {
+  async updateRole(clerkUserId: string, role: 'PACIENTE' | 'FISIOTERAPEUTA'): Promise<void> {
     try {
       await this.clerkClient.users.updateUser(clerkUserId, {
         publicMetadata: { role },
       });
-      return await this.syncUser(clerkUserId);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
       this.logger.error(`Erro ao atualizar role: ${message}`);
@@ -129,10 +76,9 @@ export class AuthService {
   /**
    * Permite buscar os dados do usuário logado diretamente do banco local.
    */
-  async getLoggedUser(email: string): Promise<User | null> {
-    // @ts-expect-error - Prisma client types are generated at build time
+  async getLoggedUser(id: string): Promise<User | null> {
     return await this.prisma.user.findUnique({
-      where: { email },
+      where: { id },
     });
   }
 }

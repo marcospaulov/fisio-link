@@ -13,46 +13,14 @@ enum UserRole {
 }
 
 model User {
-  id              String           @id @default(uuid())
+  id              String           @id // Clerk User ID (e.g., user_2N...)
   email           String           @unique
-  clerkId         String?          @unique
   nome            String
   dataNascimento  DateTime?        @map("data_nascimento")
   telefone        String?
   role            UserRole         @default(PACIENTE)
-  paciente        Paciente?
-  fisioterapeuta  Fisioterapeuta?
   createdAt       DateTime         @default(now()) @map("created_at")
   updatedAt       DateTime         @updatedAt @map("updated_at")
 
   @@map("usuarios")
-}
-
-model Paciente {
-  id                String   @id @default(uuid())
-  userId            String   @unique @map("usuario_id")
-  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  cpf               String   @unique
-  convenio          String?
-  cuidadosEspeciais String?  @map("cuidados_especiais")
-  createdAt         DateTime @default(now()) @map("created_at")
-  updatedAt         DateTime @updatedAt @map("updated_at")
-
-  @@map("pacientes")
-}
-
-model Fisioterapeuta {
-  id                String   @id @default(uuid())
-  userId            String   @unique @map("usuario_id")
-  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  crefito           String   @unique
-  especializacao    String?
-  raioAtendimentoKm Int?     @map("raio_atendimento_km")
-  valorAtendimento  Decimal? @map("valor_atendimento")
-  bio               String?
-  ativo             Boolean  @default(true)
-  createdAt         DateTime @default(now()) @map("created_at")
-  updatedAt         DateTime @updatedAt @map("updated_at")
-
-  @@map("fisioterapeutas")
 }

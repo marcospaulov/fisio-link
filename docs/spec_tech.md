@@ -124,42 +124,22 @@ Ao utilizar IA para auxiliar na geração de código para este projeto, as segui
 PROPOSTA DE BANCO (RELACIONAL)
 
 USUARIO {
-	id (pk, uuid)
+	id (pk, varchar) // Clerk User ID
 	email (unique, not null)
-	password_hash (not null)
 	nome (not null)
 	data_nascimento (date)
 	telefone
+	role (enum: PACIENTE, FISIOTERAPEUTA, ADMIN)
 	created_at
 	updated_at
 }
 
-PACIENTE {
-	id (pk, uuid)
-	usuario_id (fk -> USUARIO.id, unique, not null)
-	cpf (unique, not null)
-	convenio
-	cuidados_especiais
-	created_at
-	updated_at
-}
-
-FISIOTERAPEUTA {
-	id (pk, uuid)
-	usuario_id (fk -> USUARIO.id, unique, not null)
-	crefito (unique, not null)
-	especializacao
-	raio_atendimento_km
-	valor_atendimento
-	bio
-	ativo
-	created_at
-	updated_at
-}
+// Nota: Detalhes sensíveis e específicos de perfil como CPF, CREFITO e valor do atendimento
+// são gerenciados primeiramente pelo Identity Provider (Clerk) utilizando a propriedade unsafeMetadata.
 
 FISIOTERAPEUTA_CERTIFICACAO {
 	id (pk, uuid)
-	fisioterapeuta_id (fk -> FISIOTERAPEUTA.id, not null)
+	usuario_id (fk -> USUARIO.id, not null) // Refere-se apenas a usuários com role FISIOTERAPEUTA
 	nome (not null)
 	instituicao
 	data_emissao
@@ -167,7 +147,7 @@ FISIOTERAPEUTA_CERTIFICACAO {
 
 FISIOTERAPEUTA_DISPONIBILIDADE {
 	id (pk, uuid)
-	fisioterapeuta_id (fk -> FISIOTERAPEUTA.id, not null)
+	usuario_id (fk -> USUARIO.id, not null) // Refere-se apenas a usuários com role FISIOTERAPEUTA
 	dia_semana (0-6)
 	hora_inicio
 	hora_fim
@@ -189,8 +169,8 @@ ENDERECO {
 
 AGENDA {
 	id (pk, uuid)
-	paciente_id (fk -> PACIENTE.id, not null)
-	fisioterapeuta_id (fk -> FISIOTERAPEUTA.id, not null)
+	paciente_id (fk -> USUARIO.id, not null) // User com role PACIENTE
+	fisioterapeuta_id (fk -> USUARIO.id, not null) // User com role FISIOTERAPEUTA
 	endereco_id (fk -> ENDERECO.id)
 	descricao_atendimento
 	data_hora_inicio (not null)
@@ -216,19 +196,19 @@ ATENDIMENTO {
 AVALIACAO {
 	id (pk, uuid)
 	atendimento_id (fk -> ATENDIMENTO.id, unique, not null)
-	paciente_id (fk -> PACIENTE.id, not null)
-	fisioterapeuta_id (fk -> FISIOTERAPEUTA.id, not null)
+	paciente_id (fk -> USUARIO.id, not null)
+	fisioterapeuta_id (fk -> USUARIO.id, not null)
 	nota (1..5, not null)
 	descricao
 	created_at
 }
 
 REGRAS E CONSTRAINTS
-1) Relacao N:N entre PACIENTE e FISIOTERAPEUTA ocorre por AGENDA.
-2) UNIQUE: USUARIO.email, PACIENTE.cpf, FISIOTERAPEUTA.crefito.
+1) Relacao N:N entre Pacientes e Fisioterapeutas ocorre por AGENDA usando o ID do USUARIO.
+2) UNIQUE: USUARIO.email. O IdP (Clerk) lida com a unicidade de CPF e CREFITO através do metadata validation ou hooks prévios.
 3) CHECK: AVALIACAO.nota between 1 and 5.
 4) CHECK: AGENDA.data_hora_fim > AGENDA.data_hora_inicio.
-5) CHECK: FISIOTERAPEUTA.raio_atendimento_km >= 0 e ATENDIMENTO.valor >= 0.
+5) CHECK: ATENDIMENTO.valor >= 0. (Raio e valor do fisio são referenciados primariamente no metadado do Clerk).
 6) Indices sugeridos:
 	 - AGENDA(fisioterapeuta_id, data_hora_inicio)
 	 - AGENDA(paciente_id, data_hora_inicio)

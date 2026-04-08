@@ -1,11 +1,53 @@
-import Link from "next/link";
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useUser } from '@clerk/nextjs';
+import Link from 'next/link';
 
 export default function DadosPaciente() {
+  const { user, isLoaded } = useUser();
+  const router = useRouter();
+  
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({
+    cpf: '',
+    convenio: '',
+    cuidados: '',
+  });
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user) return;
+
+    setLoading(true);
+    try {
+      await user.update({
+        unsafeMetadata: {
+          cpf: formData.cpf,
+          convenio: formData.convenio,
+          cuidados: formData.cuidados,
+        },
+      });
+      // Navega para o dashboard após concluir
+      router.push('/dashboard');
+    } catch (err) {
+      console.error(err);
+      alert('Erro ao salvar os dados. Tente novamente.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  if (!isLoaded) return null;
+
   return (
     <main className="bg-neutral-surface min-h-screen flex items-center justify-center p-4 md:p-8 relative overflow-hidden font-sans">
       <div className="max-w-2xl w-full z-10 relative">
-        
-        {/* Progress Indicator */}
         <div className="mb-12">
           <div className="flex items-center justify-between mb-4">
             <span className="text-sm font-bold tracking-wider text-brand-primary uppercase">Passo 2 de 5</span>
@@ -16,7 +58,6 @@ export default function DadosPaciente() {
           </div>
         </div>
 
-        {/* Wizard Card */}
         <div className="bg-neutral-canvas rounded-[2rem] shadow-premium border border-neutral-border/50 overflow-hidden">
           <div className="p-8 md:p-12">
             <header className="mb-10 text-neutral-text-strong">
@@ -24,8 +65,7 @@ export default function DadosPaciente() {
               <p className="text-neutral-text-muted leading-relaxed font-medium">Precisamos de mais alguns detalhes para garantir que seu atendimento seja o melhor possível.</p>
             </header>
             
-            <form className="space-y-10">
-              {/* CPF Field */}
+            <form id="dados-form" onSubmit={handleSubmit} className="space-y-10">
               <div className="space-y-4">
                 <label className="block font-bold text-neutral-text-strong" htmlFor="cpf">
                   <span className="flex items-center gap-2">
@@ -37,12 +77,13 @@ export default function DadosPaciente() {
                   type="text" 
                   id="cpf" 
                   name="cpf" 
+                  value={formData.cpf}
+                  onChange={handleChange}
                   placeholder="000.000.000-00"
                   className="block w-full px-6 py-5 bg-neutral-surface border-none rounded-2xl focus:ring-4 focus:ring-brand-primary/20 text-xl font-bold text-neutral-text-strong transition-all shadow-inner outline-none placeholder:text-neutral-border" 
                 />
               </div>
 
-              {/* Convenio Field */}
               <div className="space-y-4">
                 <label className="block font-bold text-neutral-text-strong" htmlFor="convenio">
                   <span className="flex items-center gap-2">
@@ -54,6 +95,8 @@ export default function DadosPaciente() {
                   <select 
                     id="convenio" 
                     name="convenio"
+                    value={formData.convenio}
+                    onChange={handleChange}
                     className="block w-full px-6 py-5 bg-neutral-surface border-none rounded-2xl focus:ring-4 focus:ring-brand-primary/20 text-lg font-semibold text-neutral-text-strong transition-all shadow-inner outline-none appearance-none cursor-pointer"
                   >
                     <option value="">Não possuo convênio / Particular</option>
@@ -69,7 +112,6 @@ export default function DadosPaciente() {
                 </div>
               </div>
 
-              {/* Cuidados Especiais Field */}
               <div className="space-y-4">
                 <label className="block font-bold text-neutral-text-strong" htmlFor="cuidados">
                   <span className="flex items-center gap-2">
@@ -81,6 +123,8 @@ export default function DadosPaciente() {
                   id="cuidados" 
                   name="cuidados" 
                   rows={3}
+                  value={formData.cuidados}
+                  onChange={handleChange}
                   placeholder="Alguma condição de saúde que o fisioterapeuta precise saber antes da primeira sessão?"
                   className="block w-full px-6 py-5 bg-neutral-surface border-none rounded-2xl focus:ring-4 focus:ring-brand-primary/20 text-lg font-medium text-neutral-text-strong transition-all shadow-inner outline-none resize-none placeholder:text-neutral-text-muted font-sans" 
                 ></textarea>
@@ -88,20 +132,23 @@ export default function DadosPaciente() {
             </form>
           </div>
           
-          {/* Action Footer */}
           <div className="bg-neutral-surface/50 border-t border-neutral-border/40 px-10 py-8 flex flex-col sm:flex-row justify-between items-center gap-6">
             <Link href="/cadastro" className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-3 text-neutral-text-muted font-black hover:text-neutral-text-strong transition-all hover:-translate-x-1 outline-none font-sans uppercase text-sm tracking-widest">
               <span className="material-symbols-outlined text-xl">arrow_back</span>
               Voltar
             </Link>
-            <Link href="/dashboard" className="w-full sm:w-auto flex items-center justify-center gap-4 px-14 py-5 bg-brand-primary hover:bg-brand-primary-hover text-neutral-text-strong font-black rounded-2xl shadow-premium transition-all hover:scale-105 active:scale-95 hover:shadow-hover outline-none uppercase tracking-wider font-sans">
-              Próximo
+            <button 
+              type="submit" 
+              form="dados-form"
+              disabled={loading}
+              className={`w-full sm:w-auto flex items-center justify-center gap-4 px-14 py-5 font-black rounded-2xl shadow-premium transition-all outline-none uppercase tracking-wider font-sans ${loading ? 'bg-neutral-border text-neutral-text-muted cursor-not-allowed' : 'bg-brand-primary hover:bg-brand-primary-hover text-neutral-text-strong hover:scale-105 active:scale-95 hover:shadow-hover'}`}
+            >
+              {loading ? 'Salvando...' : 'Próximo'}
               <span className="material-symbols-outlined font-black">arrow_forward</span>
-            </Link>
+            </button>
           </div>
         </div>
 
-        {/* Support Help */}
         <div className="mt-10 text-center">
           <p className="text-sm text-neutral-text-muted font-medium font-sans">
             Seus dados estão protegidos pela <span className="text-brand-primary font-bold">LGPD</span>.
@@ -109,7 +156,6 @@ export default function DadosPaciente() {
         </div>
       </div>
 
-      {/* Decorative Elements */}
       <div className="fixed bottom-0 left-0 p-12 opacity-10 pointer-events-none z-0">
           <span className="material-symbols-outlined text-[300px] text-brand-primary transform -rotate-12">health_and_safety</span>
       </div>

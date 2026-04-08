@@ -16,7 +16,9 @@ interface ClerkPayload {
 interface AuthenticatedRequest extends Request {
   user: {
     clerkId: string;
+    id: string;
     email: string | null;
+    role: string;
   };
 }
 
@@ -33,7 +35,7 @@ export class AuthGuard implements CanActivate {
     }
 
     try {
-      // Valida o token e já dispara a sincronização no AuthService
+      // Valida o token semanticamente (verificando a assinatura)
       const payload = (await this.authService.validateToken(
         token,
       )) as ClerkPayload;
@@ -42,17 +44,24 @@ export class AuthGuard implements CanActivate {
         throw new UnauthorizedException('Payload inválido');
       }
 
-      // Adiciona o payload do Clerk ao request para uso em controllers subsequentes
-      // O campo payload.sub contém o ID do usuário no Clerk
+      const dbUser = await this.authService.getLoggedUser(payload.sub);
+
+      if (!dbUser) {
+        throw new UnauthorizedException('Usuário não sincronizado ou inexistente');
+      }
+
+      // Adiciona o usuário do banco ao request para uso em controllers subsequentes
+      // O ID e Role agora são garantidos pelo BD
       request.user = {
-        clerkId: payload.sub,
-        email: payload.email_address ?? null,
+        clerkId: payload.sub, // Para compatibilidade
+        id: dbUser.id,
+        email: dbUser.email,
+        role: dbUser.role,
       };
 
       return true;
     } catch {
-      // Registrar log interno pode ser útil, mas não queremos repassar erro detalhado
-      throw new UnauthorizedException('Token inválido ou expirado');
+      throw new UnauthorizedException('Token inválido ou não autorizado');
     }
   }
 

@@ -4,7 +4,7 @@ import { INestApplication } from '@nestjs/common';
 import { Request, Response } from 'express';
 
 async function bootstrap(): Promise<INestApplication> {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, { rawBody: true });
   // Habilita CORS para permitir acesso do frontend
   app.enableCors();
 

@@ -34,8 +34,10 @@ export default function EscolhaPerfil() {
     setLoading(role);
     try {
       const token = await getToken();
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://fisiolink-backend.vercel.app';
       
+      console.log(`Tentando definir papel ${role} na API: ${apiUrl}`);
+
       const response = await fetch(`${apiUrl}/auth/role`, {
         method: 'PATCH',
         headers: {
@@ -45,10 +47,17 @@ export default function EscolhaPerfil() {
         body: JSON.stringify({ role }),
       });
 
-      if (!response.ok) throw new Error('Falha ao definir perfil');
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || `Falha ao definir perfil (Status: ${response.status})`);
+      }
 
       // Forçar atualização do user local do Clerk para refletir a mudança no metadata
-      await user.reload();
+      try {
+        await user.reload();
+      } catch (reloadErr) {
+        console.warn('Erro ao recarregar usuário Clerk, mas o papel foi definido:', reloadErr);
+      }
 
       // Redireciona para o próximo passo específico
       if (role === 'FISIOTERAPEUTA') {
@@ -57,8 +66,9 @@ export default function EscolhaPerfil() {
         router.push('/cadastro/paciente/dados');
       }
     } catch (err) {
-      console.error(err);
-      alert('Ocorreu um erro ao processar sua escolha. Tente novamente.');
+      console.error('Erro detalhado no selectRole:', err);
+      const errorMessage = err instanceof Error ? err.message : 'Erro desconhecido';
+      alert(`Ocorreu um erro ao processar sua escolha: ${errorMessage}\nAPI URL: ${process.env.NEXT_PUBLIC_API_URL || 'Padrão'}`);
     } finally {
       setLoading(null);
     }

@@ -30,8 +30,8 @@ export class AuthGuard implements CanActivate {
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
     const token = this.extractTokenFromHeader(request);
 
-    if (!token) {
-      throw new UnauthorizedException('Token não fornecido');
+    if (!token || token === 'null' || token === 'undefined') {
+      throw new UnauthorizedException('Token não fornecido ou inválido');
     }
 
     try {

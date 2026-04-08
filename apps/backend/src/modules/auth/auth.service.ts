@@ -23,6 +23,13 @@ export class AuthService {
     const publishableKey =
       this.configService.get<string>('NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY') || '';
 
+    if (!secretKey) {
+      this.logger.error('CLERK_SECRET_KEY não encontrada nas variáveis de ambiente!');
+    }
+    if (!publishableKey) {
+      this.logger.error('NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY não encontrada nas variáveis de ambiente!');
+    }
+
     this.clerkClient = createClerkClient({
       secretKey,
       publishableKey,

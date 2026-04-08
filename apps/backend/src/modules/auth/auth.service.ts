@@ -2,18 +2,7 @@ import { Injectable, UnauthorizedException, Logger } from '@nestjs/common';
 import { createClerkClient, verifyToken } from '@clerk/backend';
 import { PrismaService } from '../prisma/prisma.service';
 import { ConfigService } from '@nestjs/config';
-import { User, UserRole } from '@prisma/client';
-
-interface ClerkUser {
-  id: string;
-  emailAddresses: { emailAddress: string }[];
-  firstName?: string | null;
-  lastName?: string | null;
-  phoneNumbers: { phoneNumber: string | null }[];
-  publicMetadata: {
-    role?: 'PACIENTE' | 'FISIOTERAPEUTA' | 'ADMIN';
-  };
-}
+import { User } from '@prisma/client';
 
 interface DecodedToken {
   sub: string;
@@ -31,9 +20,8 @@ export class AuthService {
     private configService: ConfigService,
   ) {
     const secretKey = this.configService.get<string>('CLERK_SECRET_KEY') || '';
-    const publishableKey = this.configService.get<string>(
-      'NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY',
-    ) || '';
+    const publishableKey =
+      this.configService.get<string>('NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY') || '';
 
     this.clerkClient = createClerkClient({
       secretKey,
@@ -47,8 +35,11 @@ export class AuthService {
    */
   async validateToken(token: string): Promise<DecodedToken> {
     try {
-      const secretKey = this.configService.get<string>('CLERK_SECRET_KEY') || '';
-      const decoded = (await verifyToken(token, { secretKey })) as unknown as DecodedToken;
+      const secretKey =
+        this.configService.get<string>('CLERK_SECRET_KEY') || '';
+      const decoded = (await verifyToken(token, {
+        secretKey,
+      })) as unknown as DecodedToken;
       return decoded;
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
@@ -61,7 +52,10 @@ export class AuthService {
    * Atualiza o papel (role) do usuário no Clerk.
    * A sincronização para o banco local ocorrerá de forma assíncrona via Webhook.
    */
-  async updateRole(clerkUserId: string, role: 'PACIENTE' | 'FISIOTERAPEUTA'): Promise<void> {
+  async updateRole(
+    clerkUserId: string,
+    role: 'PACIENTE' | 'FISIOTERAPEUTA',
+  ): Promise<void> {
     try {
       await this.clerkClient.users.updateUser(clerkUserId, {
         publicMetadata: { role },

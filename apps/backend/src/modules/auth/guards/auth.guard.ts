@@ -47,7 +47,9 @@ export class AuthGuard implements CanActivate {
       const dbUser = await this.authService.getLoggedUser(payload.sub);
 
       if (!dbUser) {
-        throw new UnauthorizedException('Usuário não sincronizado ou inexistente');
+        throw new UnauthorizedException(
+          'Usuário não sincronizado ou inexistente',
+        );
       }
 
       // Adiciona o usuário do banco ao request para uso em controllers subsequentes

@@ -23,6 +23,7 @@ model User {
 
   // Campos para Fisioterapeutas
   crefito         String?
+  especialidade   String?
   raioAtendimento Int?     @map("raio_atendimento")
   valorSessao     Decimal? @map("valor_sessao") @db.Decimal(10, 2)
 

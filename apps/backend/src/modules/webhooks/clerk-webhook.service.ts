@@ -15,6 +15,12 @@ export interface ClerkUserPayload {
     role?: string;
     [key: string]: any;
   };
+  unsafe_metadata: {
+    crefito?: string;
+    raioAtendimento?: string | number;
+    valorSessao?: string | number;
+    [key: string]: any;
+  };
 }
 
 @Injectable()
@@ -25,8 +31,14 @@ export class ClerkWebhookService {
 
   async handleUserEvent(eventType: string, payload: ClerkUserPayload) {
     if (eventType === 'user.created' || eventType === 'user.updated') {
-      const { id, email_addresses, first_name, last_name, public_metadata } =
-        payload;
+      const { 
+        id, 
+        email_addresses, 
+        first_name, 
+        last_name, 
+        public_metadata,
+        unsafe_metadata 
+      } = payload;
 
       const email =
         email_addresses && email_addresses.length > 0
@@ -50,22 +62,45 @@ export class ClerkWebhookService {
         }
       }
 
+      // Extrai dados profissionais do unsafe_metadata
+      const crefito = unsafe_metadata?.crefito || null;
+      const especialidade = unsafe_metadata?.especialidade || null;
+      const raioAtendimento = unsafe_metadata?.raioAtendimento ? Number(unsafe_metadata.raioAtendimento) : null;
+      
+      // Converte valorSessao para number para o Prisma Decimal de forma robusta
+      let valorSessao = null;
+      if (unsafe_metadata?.valorSessao) {
+        const valueStr = String(unsafe_metadata.valorSessao).replace(',', '.').trim();
+        const parsed = parseFloat(valueStr);
+        if (!isNaN(parsed)) {
+          valorSessao = parsed;
+        }
+      }
+
       await this.prisma.user.upsert({
         where: { id },
         update: {
           email,
           nome,
           role,
+          crefito,
+          especialidade,
+          raioAtendimento,
+          valorSessao,
         },
         create: {
           id,
           email,
           nome,
           role,
+          crefito,
+          especialidade,
+          raioAtendimento,
+          valorSessao,
         },
       });
 
-      this.logger.log(`User ${id} (${email}) upserted successfully`);
+      this.logger.log(`User ${id} (${email}) upserted successfully with role ${role}`);
     } else {
       this.logger.log(`Event type ${eventType} ignored`);
     }

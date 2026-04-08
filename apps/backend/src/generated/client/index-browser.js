@@ -128,6 +128,7 @@ exports.Prisma.UserScalarFieldEnum = {
   telefone: 'telefone',
   role: 'role',
   crefito: 'crefito',
+  especialidade: 'especialidade',
   raioAtendimento: 'raioAtendimento',
   valorSessao: 'valorSessao',
   createdAt: 'createdAt',

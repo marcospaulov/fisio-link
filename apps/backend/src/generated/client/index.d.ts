@@ -914,6 +914,7 @@ export namespace Prisma {
     telefone: string | null
     role: $Enums.UserRole | null
     crefito: string | null
+    especialidade: string | null
     raioAtendimento: number | null
     valorSessao: Decimal | null
     createdAt: Date | null
@@ -928,6 +929,7 @@ export namespace Prisma {
     telefone: string | null
     role: $Enums.UserRole | null
     crefito: string | null
+    especialidade: string | null
     raioAtendimento: number | null
     valorSessao: Decimal | null
     createdAt: Date | null
@@ -942,6 +944,7 @@ export namespace Prisma {
     telefone: number
     role: number
     crefito: number
+    especialidade: number
     raioAtendimento: number
     valorSessao: number
     createdAt: number
@@ -968,6 +971,7 @@ export namespace Prisma {
     telefone?: true
     role?: true
     crefito?: true
+    especialidade?: true
     raioAtendimento?: true
     valorSessao?: true
     createdAt?: true
@@ -982,6 +986,7 @@ export namespace Prisma {
     telefone?: true
     role?: true
     crefito?: true
+    especialidade?: true
     raioAtendimento?: true
     valorSessao?: true
     createdAt?: true
@@ -996,6 +1001,7 @@ export namespace Prisma {
     telefone?: true
     role?: true
     crefito?: true
+    especialidade?: true
     raioAtendimento?: true
     valorSessao?: true
     createdAt?: true
@@ -1097,6 +1103,7 @@ export namespace Prisma {
     telefone: string | null
     role: $Enums.UserRole
     crefito: string | null
+    especialidade: string | null
     raioAtendimento: number | null
     valorSessao: Decimal | null
     createdAt: Date
@@ -1130,6 +1137,7 @@ export namespace Prisma {
     telefone?: boolean
     role?: boolean
     crefito?: boolean
+    especialidade?: boolean
     raioAtendimento?: boolean
     valorSessao?: boolean
     createdAt?: boolean
@@ -1144,6 +1152,7 @@ export namespace Prisma {
     telefone?: boolean
     role?: boolean
     crefito?: boolean
+    especialidade?: boolean
     raioAtendimento?: boolean
     valorSessao?: boolean
     createdAt?: boolean
@@ -1158,6 +1167,7 @@ export namespace Prisma {
     telefone?: boolean
     role?: boolean
     crefito?: boolean
+    especialidade?: boolean
     raioAtendimento?: boolean
     valorSessao?: boolean
     createdAt?: boolean
@@ -1172,13 +1182,14 @@ export namespace Prisma {
     telefone?: boolean
     role?: boolean
     crefito?: boolean
+    especialidade?: boolean
     raioAtendimento?: boolean
     valorSessao?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "nome" | "dataNascimento" | "telefone" | "role" | "crefito" | "raioAtendimento" | "valorSessao" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "nome" | "dataNascimento" | "telefone" | "role" | "crefito" | "especialidade" | "raioAtendimento" | "valorSessao" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "User"
@@ -1191,6 +1202,7 @@ export namespace Prisma {
       telefone: string | null
       role: $Enums.UserRole
       crefito: string | null
+      especialidade: string | null
       raioAtendimento: number | null
       valorSessao: Prisma.Decimal | null
       createdAt: Date
@@ -1625,6 +1637,7 @@ export namespace Prisma {
     readonly telefone: FieldRef<"User", 'String'>
     readonly role: FieldRef<"User", 'UserRole'>
     readonly crefito: FieldRef<"User", 'String'>
+    readonly especialidade: FieldRef<"User", 'String'>
     readonly raioAtendimento: FieldRef<"User", 'Int'>
     readonly valorSessao: FieldRef<"User", 'Decimal'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
@@ -2022,6 +2035,7 @@ export namespace Prisma {
     telefone: 'telefone',
     role: 'role',
     crefito: 'crefito',
+    especialidade: 'especialidade',
     raioAtendimento: 'raioAtendimento',
     valorSessao: 'valorSessao',
     createdAt: 'createdAt',
@@ -2158,6 +2172,7 @@ export namespace Prisma {
     telefone?: StringNullableFilter<"User"> | string | null
     role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
     crefito?: StringNullableFilter<"User"> | string | null
+    especialidade?: StringNullableFilter<"User"> | string | null
     raioAtendimento?: IntNullableFilter<"User"> | number | null
     valorSessao?: DecimalNullableFilter<"User"> | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
@@ -2172,6 +2187,7 @@ export namespace Prisma {
     telefone?: SortOrderInput | SortOrder
     role?: SortOrder
     crefito?: SortOrderInput | SortOrder
+    especialidade?: SortOrderInput | SortOrder
     raioAtendimento?: SortOrderInput | SortOrder
     valorSessao?: SortOrderInput | SortOrder
     createdAt?: SortOrder
@@ -2189,6 +2205,7 @@ export namespace Prisma {
     telefone?: StringNullableFilter<"User"> | string | null
     role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
     crefito?: StringNullableFilter<"User"> | string | null
+    especialidade?: StringNullableFilter<"User"> | string | null
     raioAtendimento?: IntNullableFilter<"User"> | number | null
     valorSessao?: DecimalNullableFilter<"User"> | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
@@ -2203,6 +2220,7 @@ export namespace Prisma {
     telefone?: SortOrderInput | SortOrder
     role?: SortOrder
     crefito?: SortOrderInput | SortOrder
+    especialidade?: SortOrderInput | SortOrder
     raioAtendimento?: SortOrderInput | SortOrder
     valorSessao?: SortOrderInput | SortOrder
     createdAt?: SortOrder
@@ -2225,6 +2243,7 @@ export namespace Prisma {
     telefone?: StringNullableWithAggregatesFilter<"User"> | string | null
     role?: EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
     crefito?: StringNullableWithAggregatesFilter<"User"> | string | null
+    especialidade?: StringNullableWithAggregatesFilter<"User"> | string | null
     raioAtendimento?: IntNullableWithAggregatesFilter<"User"> | number | null
     valorSessao?: DecimalNullableWithAggregatesFilter<"User"> | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -2239,6 +2258,7 @@ export namespace Prisma {
     telefone?: string | null
     role?: $Enums.UserRole
     crefito?: string | null
+    especialidade?: string | null
     raioAtendimento?: number | null
     valorSessao?: Decimal | DecimalJsLike | number | string | null
     createdAt?: Date | string
@@ -2253,6 +2273,7 @@ export namespace Prisma {
     telefone?: string | null
     role?: $Enums.UserRole
     crefito?: string | null
+    especialidade?: string | null
     raioAtendimento?: number | null
     valorSessao?: Decimal | DecimalJsLike | number | string | null
     createdAt?: Date | string
@@ -2267,6 +2288,7 @@ export namespace Prisma {
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     crefito?: NullableStringFieldUpdateOperationsInput | string | null
+    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
     raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
     valorSessao?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -2281,6 +2303,7 @@ export namespace Prisma {
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     crefito?: NullableStringFieldUpdateOperationsInput | string | null
+    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
     raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
     valorSessao?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -2295,6 +2318,7 @@ export namespace Prisma {
     telefone?: string | null
     role?: $Enums.UserRole
     crefito?: string | null
+    especialidade?: string | null
     raioAtendimento?: number | null
     valorSessao?: Decimal | DecimalJsLike | number | string | null
     createdAt?: Date | string
@@ -2309,6 +2333,7 @@ export namespace Prisma {
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     crefito?: NullableStringFieldUpdateOperationsInput | string | null
+    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
     raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
     valorSessao?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -2323,6 +2348,7 @@ export namespace Prisma {
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     crefito?: NullableStringFieldUpdateOperationsInput | string | null
+    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
     raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
     valorSessao?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -2423,6 +2449,7 @@ export namespace Prisma {
     telefone?: SortOrder
     role?: SortOrder
     crefito?: SortOrder
+    especialidade?: SortOrder
     raioAtendimento?: SortOrder
     valorSessao?: SortOrder
     createdAt?: SortOrder
@@ -2442,6 +2469,7 @@ export namespace Prisma {
     telefone?: SortOrder
     role?: SortOrder
     crefito?: SortOrder
+    especialidade?: SortOrder
     raioAtendimento?: SortOrder
     valorSessao?: SortOrder
     createdAt?: SortOrder
@@ -2456,6 +2484,7 @@ export namespace Prisma {
     telefone?: SortOrder
     role?: SortOrder
     crefito?: SortOrder
+    especialidade?: SortOrder
     raioAtendimento?: SortOrder
     valorSessao?: SortOrder
     createdAt?: SortOrder

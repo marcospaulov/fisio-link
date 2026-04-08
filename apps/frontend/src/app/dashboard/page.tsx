@@ -1,7 +1,14 @@
+import { currentUser } from "@clerk/nextjs/server";
 import Image from "next/image";
 import Link from "next/link";
 
-export default function Dashboard() {
+export default async function Dashboard() {
+  const user = await currentUser();
+  const firstName = user?.firstName || "Doutor";
+  const lastName = user?.lastName || "";
+  const fullName = (user?.firstName || user?.lastName) ? `${user?.firstName || ""} ${user?.lastName || ""}`.trim() : (user?.username || "Profissional");
+  const role = user?.publicMetadata?.role === "FISIOTERAPEUTA" ? "Fisioterapeuta" : "Profissional";
+
   return (
     <div className="flex bg-neutral-surface min-h-screen text-neutral-text-strong font-sans antialiased">
       {/* SideNavBar */}
@@ -55,16 +62,16 @@ export default function Dashboard() {
         <header className="flex justify-between items-end mb-10">
           <div>
             <h2 className="text-3xl font-extrabold tracking-tight text-neutral-text-strong">Dashboard</h2>
-            <p className="text-neutral-text-muted font-medium mt-1">Bom dia, Dr. Ricardo. Você tem 6 atendimentos hoje.</p>
+            <p className="text-neutral-text-muted font-medium mt-1">Bom dia, {firstName}. Você tem 6 atendimentos hoje.</p>
           </div>
           <div className="flex items-center gap-4">
             <div className="text-right mr-2 hidden md:block">
-              <p className="text-sm font-bold text-neutral-text-strong">Dr. Ricardo Silva</p>
-              <p className="text-xs text-neutral-text-muted">Fisioterapeuta Sênior</p>
+              <p className="text-sm font-bold text-neutral-text-strong">{fullName}</p>
+              <p className="text-xs text-neutral-text-muted">{role}</p>
             </div>
             <div className="relative w-12 h-12">
               <Image 
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDAlDU-5JTMLaHtem3Py6MHZYBPOXYXvmPRSY5dLGonDtLFFyFca317u7o16p7WbCk_jjsoV3YoI9SpZTvWLkkukMCcK5O3aH2iI30EOMICb9jJY7x8QO75iAp1F-kQtf3aCw8Y6xKrLC2aE3kee02ClFGk08GW76DWvwIQBfeUazxRo5Rejf3E2vOzHjHSWDRYx4vRye67bov4YWsUMcItUVp7OKOzr2KaUQoVLiKtJV_8LAXI15ut_XNeofo963_u81ou72tp5Ns"
+                src={user?.imageUrl || "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=2670&auto=format&fit=crop"}
                 alt="Avatar"
                 fill
                 className="rounded-full object-cover ring-2 ring-brand-primary"

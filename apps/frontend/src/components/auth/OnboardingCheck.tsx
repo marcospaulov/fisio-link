@@ -15,17 +15,23 @@ export default function OnboardingCheck() {
 
   useEffect(() => {
     if (isLoaded && isSignedIn) {
-      const role = user?.publicMetadata?.role;
+      // Verifica se o onboarding está completo
+      const role = user?.publicMetadata?.role as string | undefined;
+      const hasCrefito = !!user?.unsafeMetadata?.crefito;
+      const hasServices = !!user?.unsafeMetadata?.valorSessao;
       
-      // Se não tem role e não está na página de cadastro ou sign-in/up
       const isConfiguringProfile = pathname.startsWith('/cadastro') || 
                                    pathname.startsWith('/sign-in') || 
                                    pathname.startsWith('/sign-up');
                                    
-      if (!role && !isConfiguringProfile) {
-        // Redireciona para escolher o perfil se não tiver um definido
-        router.push('/cadastro');
+      if (!isConfiguringProfile) {
+        if (!role) {
+          router.push('/cadastro');
+        } else if (role === 'FISIOTERAPEUTA' && (!hasCrefito || !hasServices)) {
+          router.push('/cadastro');
+        }
       }
+
     }
   }, [isLoaded, isSignedIn, user, pathname, router]);
 

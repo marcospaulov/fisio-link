@@ -23,10 +23,12 @@ export default function ServicosProfissional() {
     try {
       await user.update({
         unsafeMetadata: {
+          ...user.unsafeMetadata,
           raioAtendimento: formData.raioAtendimento,
           valorSessao: formData.valorSessao,
         },
       });
+
       // Navega para o dashboard após concluir
       router.push('/dashboard');
     } catch (err) {
@@ -139,10 +141,11 @@ export default function ServicosProfissional() {
           </div>
           
           <div className="bg-neutral-surface/50 border-t border-neutral-border/40 px-10 py-8 flex flex-col sm:flex-row justify-between items-center gap-6">
-            <Link href="/cadastro" className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-3 text-neutral-text-muted font-black hover:text-neutral-text-strong transition-all hover:-translate-x-1 outline-none">
+            <Link href="/cadastro/profissional/dados" className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-3 text-neutral-text-muted font-black hover:text-neutral-text-strong transition-all hover:-translate-x-1 outline-none">
               <span className="material-symbols-outlined">arrow_back</span>
               VOLTAR
             </Link>
+
             <button 
               type="submit" 
               form="profissional-form"

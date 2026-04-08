@@ -890,8 +890,20 @@ export namespace Prisma {
 
   export type AggregateUser = {
     _count: UserCountAggregateOutputType | null
+    _avg: UserAvgAggregateOutputType | null
+    _sum: UserSumAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
     _max: UserMaxAggregateOutputType | null
+  }
+
+  export type UserAvgAggregateOutputType = {
+    raioAtendimento: number | null
+    valorSessao: Decimal | null
+  }
+
+  export type UserSumAggregateOutputType = {
+    raioAtendimento: number | null
+    valorSessao: Decimal | null
   }
 
   export type UserMinAggregateOutputType = {
@@ -901,6 +913,9 @@ export namespace Prisma {
     dataNascimento: Date | null
     telefone: string | null
     role: $Enums.UserRole | null
+    crefito: string | null
+    raioAtendimento: number | null
+    valorSessao: Decimal | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -912,6 +927,9 @@ export namespace Prisma {
     dataNascimento: Date | null
     telefone: string | null
     role: $Enums.UserRole | null
+    crefito: string | null
+    raioAtendimento: number | null
+    valorSessao: Decimal | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -923,11 +941,24 @@ export namespace Prisma {
     dataNascimento: number
     telefone: number
     role: number
+    crefito: number
+    raioAtendimento: number
+    valorSessao: number
     createdAt: number
     updatedAt: number
     _all: number
   }
 
+
+  export type UserAvgAggregateInputType = {
+    raioAtendimento?: true
+    valorSessao?: true
+  }
+
+  export type UserSumAggregateInputType = {
+    raioAtendimento?: true
+    valorSessao?: true
+  }
 
   export type UserMinAggregateInputType = {
     id?: true
@@ -936,6 +967,9 @@ export namespace Prisma {
     dataNascimento?: true
     telefone?: true
     role?: true
+    crefito?: true
+    raioAtendimento?: true
+    valorSessao?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -947,6 +981,9 @@ export namespace Prisma {
     dataNascimento?: true
     telefone?: true
     role?: true
+    crefito?: true
+    raioAtendimento?: true
+    valorSessao?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -958,6 +995,9 @@ export namespace Prisma {
     dataNascimento?: true
     telefone?: true
     role?: true
+    crefito?: true
+    raioAtendimento?: true
+    valorSessao?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -1001,6 +1041,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: UserAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: UserSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: UserMinAggregateInputType
@@ -1031,6 +1083,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: UserCountAggregateInputType | true
+    _avg?: UserAvgAggregateInputType
+    _sum?: UserSumAggregateInputType
     _min?: UserMinAggregateInputType
     _max?: UserMaxAggregateInputType
   }
@@ -1042,9 +1096,14 @@ export namespace Prisma {
     dataNascimento: Date | null
     telefone: string | null
     role: $Enums.UserRole
+    crefito: string | null
+    raioAtendimento: number | null
+    valorSessao: Decimal | null
     createdAt: Date
     updatedAt: Date
     _count: UserCountAggregateOutputType | null
+    _avg: UserAvgAggregateOutputType | null
+    _sum: UserSumAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
     _max: UserMaxAggregateOutputType | null
   }
@@ -1070,6 +1129,9 @@ export namespace Prisma {
     dataNascimento?: boolean
     telefone?: boolean
     role?: boolean
+    crefito?: boolean
+    raioAtendimento?: boolean
+    valorSessao?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["user"]>
@@ -1081,6 +1143,9 @@ export namespace Prisma {
     dataNascimento?: boolean
     telefone?: boolean
     role?: boolean
+    crefito?: boolean
+    raioAtendimento?: boolean
+    valorSessao?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["user"]>
@@ -1092,6 +1157,9 @@ export namespace Prisma {
     dataNascimento?: boolean
     telefone?: boolean
     role?: boolean
+    crefito?: boolean
+    raioAtendimento?: boolean
+    valorSessao?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["user"]>
@@ -1103,11 +1171,14 @@ export namespace Prisma {
     dataNascimento?: boolean
     telefone?: boolean
     role?: boolean
+    crefito?: boolean
+    raioAtendimento?: boolean
+    valorSessao?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "nome" | "dataNascimento" | "telefone" | "role" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "nome" | "dataNascimento" | "telefone" | "role" | "crefito" | "raioAtendimento" | "valorSessao" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "User"
@@ -1119,6 +1190,9 @@ export namespace Prisma {
       dataNascimento: Date | null
       telefone: string | null
       role: $Enums.UserRole
+      crefito: string | null
+      raioAtendimento: number | null
+      valorSessao: Prisma.Decimal | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["user"]>
@@ -1550,6 +1624,9 @@ export namespace Prisma {
     readonly dataNascimento: FieldRef<"User", 'DateTime'>
     readonly telefone: FieldRef<"User", 'String'>
     readonly role: FieldRef<"User", 'UserRole'>
+    readonly crefito: FieldRef<"User", 'String'>
+    readonly raioAtendimento: FieldRef<"User", 'Int'>
+    readonly valorSessao: FieldRef<"User", 'Decimal'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
   }
@@ -1944,6 +2021,9 @@ export namespace Prisma {
     dataNascimento: 'dataNascimento',
     telefone: 'telefone',
     role: 'role',
+    crefito: 'crefito',
+    raioAtendimento: 'raioAtendimento',
+    valorSessao: 'valorSessao',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -2034,6 +2114,34 @@ export namespace Prisma {
    */
   export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
+
+
+  /**
+   * Reference to a field of type 'Decimal'
+   */
+  export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+  /**
+   * Reference to a field of type 'Decimal[]'
+   */
+  export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float'
+   */
+  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float[]'
+   */
+  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
   /**
    * Deep Input Types
    */
@@ -2049,6 +2157,9 @@ export namespace Prisma {
     dataNascimento?: DateTimeNullableFilter<"User"> | Date | string | null
     telefone?: StringNullableFilter<"User"> | string | null
     role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
+    crefito?: StringNullableFilter<"User"> | string | null
+    raioAtendimento?: IntNullableFilter<"User"> | number | null
+    valorSessao?: DecimalNullableFilter<"User"> | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
   }
@@ -2060,6 +2171,9 @@ export namespace Prisma {
     dataNascimento?: SortOrderInput | SortOrder
     telefone?: SortOrderInput | SortOrder
     role?: SortOrder
+    crefito?: SortOrderInput | SortOrder
+    raioAtendimento?: SortOrderInput | SortOrder
+    valorSessao?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -2074,6 +2188,9 @@ export namespace Prisma {
     dataNascimento?: DateTimeNullableFilter<"User"> | Date | string | null
     telefone?: StringNullableFilter<"User"> | string | null
     role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
+    crefito?: StringNullableFilter<"User"> | string | null
+    raioAtendimento?: IntNullableFilter<"User"> | number | null
+    valorSessao?: DecimalNullableFilter<"User"> | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
   }, "id" | "email">
@@ -2085,11 +2202,16 @@ export namespace Prisma {
     dataNascimento?: SortOrderInput | SortOrder
     telefone?: SortOrderInput | SortOrder
     role?: SortOrder
+    crefito?: SortOrderInput | SortOrder
+    raioAtendimento?: SortOrderInput | SortOrder
+    valorSessao?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: UserCountOrderByAggregateInput
+    _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
     _min?: UserMinOrderByAggregateInput
+    _sum?: UserSumOrderByAggregateInput
   }
 
   export type UserScalarWhereWithAggregatesInput = {
@@ -2102,6 +2224,9 @@ export namespace Prisma {
     dataNascimento?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     telefone?: StringNullableWithAggregatesFilter<"User"> | string | null
     role?: EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
+    crefito?: StringNullableWithAggregatesFilter<"User"> | string | null
+    raioAtendimento?: IntNullableWithAggregatesFilter<"User"> | number | null
+    valorSessao?: DecimalNullableWithAggregatesFilter<"User"> | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
   }
@@ -2113,6 +2238,9 @@ export namespace Prisma {
     dataNascimento?: Date | string | null
     telefone?: string | null
     role?: $Enums.UserRole
+    crefito?: string | null
+    raioAtendimento?: number | null
+    valorSessao?: Decimal | DecimalJsLike | number | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -2124,6 +2252,9 @@ export namespace Prisma {
     dataNascimento?: Date | string | null
     telefone?: string | null
     role?: $Enums.UserRole
+    crefito?: string | null
+    raioAtendimento?: number | null
+    valorSessao?: Decimal | DecimalJsLike | number | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -2135,6 +2266,9 @@ export namespace Prisma {
     dataNascimento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    crefito?: NullableStringFieldUpdateOperationsInput | string | null
+    raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
+    valorSessao?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -2146,6 +2280,9 @@ export namespace Prisma {
     dataNascimento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    crefito?: NullableStringFieldUpdateOperationsInput | string | null
+    raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
+    valorSessao?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -2157,6 +2294,9 @@ export namespace Prisma {
     dataNascimento?: Date | string | null
     telefone?: string | null
     role?: $Enums.UserRole
+    crefito?: string | null
+    raioAtendimento?: number | null
+    valorSessao?: Decimal | DecimalJsLike | number | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -2168,6 +2308,9 @@ export namespace Prisma {
     dataNascimento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    crefito?: NullableStringFieldUpdateOperationsInput | string | null
+    raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
+    valorSessao?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -2179,6 +2322,9 @@ export namespace Prisma {
     dataNascimento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    crefito?: NullableStringFieldUpdateOperationsInput | string | null
+    raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
+    valorSessao?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -2231,6 +2377,28 @@ export namespace Prisma {
     not?: NestedEnumUserRoleFilter<$PrismaModel> | $Enums.UserRole
   }
 
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type DecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -2254,8 +2422,16 @@ export namespace Prisma {
     dataNascimento?: SortOrder
     telefone?: SortOrder
     role?: SortOrder
+    crefito?: SortOrder
+    raioAtendimento?: SortOrder
+    valorSessao?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type UserAvgOrderByAggregateInput = {
+    raioAtendimento?: SortOrder
+    valorSessao?: SortOrder
   }
 
   export type UserMaxOrderByAggregateInput = {
@@ -2265,6 +2441,9 @@ export namespace Prisma {
     dataNascimento?: SortOrder
     telefone?: SortOrder
     role?: SortOrder
+    crefito?: SortOrder
+    raioAtendimento?: SortOrder
+    valorSessao?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -2276,8 +2455,16 @@ export namespace Prisma {
     dataNascimento?: SortOrder
     telefone?: SortOrder
     role?: SortOrder
+    crefito?: SortOrder
+    raioAtendimento?: SortOrder
+    valorSessao?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type UserSumOrderByAggregateInput = {
+    raioAtendimento?: SortOrder
+    valorSessao?: SortOrder
   }
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
@@ -2340,6 +2527,38 @@ export namespace Prisma {
     _max?: NestedEnumUserRoleFilter<$PrismaModel>
   }
 
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
+  }
+
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -2368,6 +2587,22 @@ export namespace Prisma {
 
   export type EnumUserRoleFieldUpdateOperationsInput = {
     set?: $Enums.UserRole
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type NullableDecimalFieldUpdateOperationsInput = {
+    set?: Decimal | DecimalJsLike | number | string | null
+    increment?: Decimal | DecimalJsLike | number | string
+    decrement?: Decimal | DecimalJsLike | number | string
+    multiply?: Decimal | DecimalJsLike | number | string
+    divide?: Decimal | DecimalJsLike | number | string
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
@@ -2418,6 +2653,28 @@ export namespace Prisma {
     in?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
     notIn?: $Enums.UserRole[] | ListEnumUserRoleFieldRefInput<$PrismaModel>
     not?: NestedEnumUserRoleFilter<$PrismaModel> | $Enums.UserRole
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedDecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
   }
 
   export type NestedDateTimeFilter<$PrismaModel = never> = {
@@ -2473,17 +2730,6 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
-  export type NestedIntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -2509,6 +2755,49 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumUserRoleFilter<$PrismaModel>
     _max?: NestedEnumUserRoleFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {

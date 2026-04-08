@@ -20,8 +20,15 @@ model User {
   dataNascimento  DateTime?        @map("data_nascimento")
   telefone        String?
   role            UserRole         @default(PACIENTE)
+  
+  // Campos para Fisioterapeutas
+  crefito         String?
+  raioAtendimento Int?             @map("raio_atendimento")
+  valorSessao     Decimal?         @map("valor_sessao") @db.Decimal(10, 2)
+  
   createdAt       DateTime         @default(now()) @map("created_at")
   updatedAt       DateTime         @updatedAt @map("updated_at")
 
   @@map("usuarios")
 }
+

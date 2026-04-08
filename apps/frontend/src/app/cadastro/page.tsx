@@ -15,9 +15,19 @@ export default function EscolhaPerfil() {
   useEffect(() => {
     if (isLoaded && isSignedIn && user?.publicMetadata?.role) {
       const role = user.publicMetadata.role as string;
+      const hasCrefito = !!user.unsafeMetadata?.crefito;
+      const hasServices = !!user.unsafeMetadata?.valorSessao;
+
       if (role === 'FISIOTERAPEUTA') {
-        router.push('/cadastro/profissional/servicos');
+        if (!hasCrefito) {
+          router.push('/cadastro/profissional/dados');
+        } else if (!hasServices) {
+          router.push('/cadastro/profissional/servicos');
+        } else {
+          router.push('/dashboard');
+        }
       } else if (role === 'PACIENTE') {
+        // Lógica similar para paciente se houver múltiplos passos
         router.push('/cadastro/paciente/dados');
       }
     }
@@ -25,9 +35,7 @@ export default function EscolhaPerfil() {
 
   const selectRole = async (role: 'PACIENTE' | 'FISIOTERAPEUTA') => {
     if (!isSignedIn) {
-      // Se não estiver logado, redireciona para o signup do Clerk, mas deveríamos ter passado por ele antes.
-      // O ideal é que o usuário chegue aqui JÁ autenticado pelo Clerk.
-      router.push('/sign-in'); // Ou disparar o flow de signup
+      router.push('/sign-in');
       return;
     }
 
@@ -36,8 +44,6 @@ export default function EscolhaPerfil() {
       const token = await getToken();
       const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://fisiolink-backend.vercel.app';
       
-      console.log(`Tentando definir papel ${role} na API: ${apiUrl}`);
-
       const response = await fetch(`${apiUrl}/auth/role`, {
         method: 'PATCH',
         headers: {
@@ -52,19 +58,15 @@ export default function EscolhaPerfil() {
         throw new Error(errorData.message || `Falha ao definir perfil (Status: ${response.status})`);
       }
 
-      // Forçar atualização do user local do Clerk para refletir a mudança no metadata
-      try {
-        await user.reload();
-      } catch (reloadErr) {
-        console.warn('Erro ao recarregar usuário Clerk, mas o papel foi definido:', reloadErr);
-      }
+      await user.reload();
 
       // Redireciona para o próximo passo específico
       if (role === 'FISIOTERAPEUTA') {
-        router.push('/cadastro/profissional/servicos');
+        router.push('/cadastro/profissional/dados');
       } else {
         router.push('/cadastro/paciente/dados');
       }
+
     } catch (err) {
       console.error('Erro detalhado no selectRole:', err);
       const errorMessage = err instanceof Error ? err.message : 'Erro desconhecido';

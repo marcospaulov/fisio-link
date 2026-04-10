@@ -2,13 +2,14 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useUser } from '@clerk/nextjs';
+import { useUser, useAuth } from '@clerk/nextjs';
 import Link from 'next/link';
 
 export default function ServicosProfissional() {
   const { user, isLoaded } = useUser();
+  const { getToken } = useAuth();
   const router = useRouter();
-  
+
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     raioAtendimento: '25',
@@ -21,19 +22,32 @@ export default function ServicosProfissional() {
 
     setLoading(true);
     try {
-      await user.update({
-        unsafeMetadata: {
-          ...user.unsafeMetadata,
-          raioAtendimento: formData.raioAtendimento,
-          valorSessao: formData.valorSessao,
+      const token = await getToken();
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://fisiolink-backend.vercel.app';
+
+      // Parseia o valor para número
+      const valorStr = formData.valorSessao.replace(',', '.').trim();
+      const valorNum = parseFloat(valorStr);
+
+      const response = await fetch(`${apiUrl}/users/profile/fisioterapeuta`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
         },
+        body: JSON.stringify({
+          raioAtendimento: parseInt(formData.raioAtendimento, 10),
+          valorAtendimento: isNaN(valorNum) ? null : valorNum,
+        }),
       });
+
+      if (!response.ok) throw new Error('Falha ao salvar preferências de atendimento');
 
       // Navega para o dashboard após concluir
       router.push('/dashboard');
     } catch (err) {
       console.error(err);
-      alert('Erro ao salvar os dados. Tente novamente.');
+      alert('Erro ao salvar as configurações de atendimento. Tente novamente.');
     } finally {
       setLoading(false);
     }
@@ -64,7 +78,7 @@ export default function ServicosProfissional() {
               <h1 className="text-3xl font-black tracking-tight mb-3">Onde e quanto?</h1>
               <p className="text-neutral-text-muted leading-relaxed font-medium">Defina sua área de atuação para atendimentos domiciliares e o valor base das suas sessões individuais.</p>
             </header>
-            
+
             <form id="profissional-form" onSubmit={handleSubmit} className="space-y-12">
               <div className="space-y-6">
                 <div className="flex justify-between items-end">
@@ -76,16 +90,16 @@ export default function ServicosProfissional() {
                   </label>
                   <span className="text-3xl font-black text-brand-primary">{formData.raioAtendimento} <small className="text-sm font-bold uppercase tracking-widest text-neutral-text-muted">km</small></span>
                 </div>
-                
+
                 <div className="relative pt-2">
-                  <input 
-                    type="range" 
-                    min="0" 
-                    max="100" 
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
                     name="raioAtendimento"
                     value={formData.raioAtendimento}
                     onChange={handleChange}
-                    className="w-full h-2.5 bg-neutral-border rounded-lg appearance-none cursor-pointer accent-brand-primary" 
+                    className="w-full h-2.5 bg-neutral-border rounded-lg appearance-none cursor-pointer accent-brand-primary"
                   />
                   <div className="flex justify-between text-xs text-neutral-text-muted mt-4 font-bold px-1 uppercase tracking-tighter">
                     <span>0 km</span>
@@ -95,7 +109,7 @@ export default function ServicosProfissional() {
                     <span>100 km+</span>
                   </div>
                 </div>
-                
+
                 <div className="p-5 bg-brand-primary/5 border border-brand-primary/20 rounded-2xl flex gap-4 items-start shadow-sm">
                   <span className="material-symbols-outlined text-brand-primary mt-0.5">info</span>
                   <p className="text-sm text-neutral-text-strong font-medium leading-normal italic">
@@ -105,9 +119,9 @@ export default function ServicosProfissional() {
               </div>
 
               <div className="flex items-center gap-4">
-                <hr className="flex-grow border-neutral-border/60"/>
+                <hr className="flex-grow border-neutral-border/60" />
                 <span className="text-neutral-border shrink-0 font-bold text-[10px] uppercase tracking-[0.2em] px-2 italic">Financeiro</span>
-                <hr className="flex-grow border-neutral-border/60"/>
+                <hr className="flex-grow border-neutral-border/60" />
               </div>
 
               <div className="space-y-5">
@@ -117,19 +131,19 @@ export default function ServicosProfissional() {
                     Valor da Sessão
                   </span>
                 </label>
-                
+
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-6 flex items-center pointer-events-none group-focus-within:scale-110 transition-transform">
                     <span className="text-neutral-text-muted font-black text-xl transition-colors">R$</span>
                   </div>
-                  <input 
-                    type="text" 
-                    id="valorSessao" 
-                    name="valorSessao" 
+                  <input
+                    type="text"
+                    id="valorSessao"
+                    name="valorSessao"
                     value={formData.valorSessao}
                     onChange={handleChange}
                     placeholder="0,00"
-                    className="block w-full pl-16 pr-14 py-6 bg-neutral-surface border-none rounded-2xl focus:ring-4 focus:ring-brand-primary/20 text-3xl font-black tracking-tight text-neutral-text-strong transition-all shadow-inner outline-none placeholder:text-neutral-border" 
+                    className="block w-full pl-16 pr-14 py-6 bg-neutral-surface border-none rounded-2xl focus:ring-4 focus:ring-brand-primary/20 text-3xl font-black tracking-tight text-neutral-text-strong transition-all shadow-inner outline-none placeholder:text-neutral-border"
                   />
                   <div className="absolute inset-y-0 right-0 pr-6 flex items-center">
                     <span className="text-xs font-black text-neutral-text-muted uppercase tracking-widest bg-neutral-border/30 px-3 py-1.5 rounded-lg">BRL</span>
@@ -139,15 +153,15 @@ export default function ServicosProfissional() {
               </div>
             </form>
           </div>
-          
+
           <div className="bg-neutral-surface/50 border-t border-neutral-border/40 px-10 py-8 flex flex-col sm:flex-row justify-between items-center gap-6">
             <Link href="/cadastro/profissional/dados" className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-3 text-neutral-text-muted font-black hover:text-neutral-text-strong transition-all hover:-translate-x-1 outline-none">
               <span className="material-symbols-outlined">arrow_back</span>
               VOLTAR
             </Link>
 
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               form="profissional-form"
               disabled={loading}
               className={`w-full sm:w-auto flex items-center justify-center gap-4 px-14 py-5 font-black rounded-2xl shadow-premium transition-all outline-none uppercase tracking-wider ${loading ? 'bg-neutral-border text-neutral-text-muted cursor-not-allowed' : 'bg-brand-primary hover:bg-brand-primary-hover text-neutral-text-strong hover:scale-105 active:scale-95 hover:shadow-hover'}`}

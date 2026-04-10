@@ -2,11 +2,12 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useUser } from '@clerk/nextjs';
+import { useUser, useAuth } from '@clerk/nextjs';
 import Link from 'next/link';
 
 export default function DadosProfissional() {
   const { user, isLoaded } = useUser();
+  const { getToken } = useAuth();
   const router = useRouter();
   
   const [loading, setLoading] = useState(false);
@@ -26,19 +27,30 @@ export default function DadosProfissional() {
 
     setLoading(true);
     try {
-      await user.update({
-        unsafeMetadata: {
-          ...user.unsafeMetadata,
+      const token = await getToken();
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://fisiolink-backend.vercel.app';
+      
+      const response = await fetch(`${apiUrl}/users/profile/fisioterapeuta`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
+        body: JSON.stringify({
           crefito: formData.crefito,
           especialidade: formData.especialidade,
-          onboardingStep: 2,
-        },
+        }),
       });
-      // Navega para o próximo passo
-      router.push('/cadastro/profissional/servicos');
+
+      if (!response.ok) {
+        throw new Error('Falha ao salvar dados no servidor');
+      }
+
+      // Navega para o próximo passo (Endereço)
+      router.push('/cadastro/endereco');
     } catch (err) {
       console.error(err);
-      alert('Erro ao salvar os dados. Tente novamente.');
+      alert('Erro ao salvar os dados profissionais no banco de dados. Tente novamente.');
     } finally {
       setLoading(false);
     }

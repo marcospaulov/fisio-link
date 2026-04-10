@@ -2,11 +2,12 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useUser } from '@clerk/nextjs';
+import { useUser, useAuth } from '@clerk/nextjs';
 import Link from 'next/link';
 
 export default function DadosPaciente() {
   const { user, isLoaded } = useUser();
+  const { getToken } = useAuth();
   const router = useRouter();
   
   const [loading, setLoading] = useState(false);
@@ -22,18 +23,31 @@ export default function DadosPaciente() {
 
     setLoading(true);
     try {
-      await user.update({
-        unsafeMetadata: {
+      const token = await getToken();
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://fisiolink-backend.vercel.app';
+
+      const response = await fetch(`${apiUrl}/users/profile/paciente`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
+        body: JSON.stringify({
           cpf: formData.cpf,
           convenio: formData.convenio,
-          cuidados: formData.cuidados,
-        },
+          descricao: formData.cuidados,
+        }),
       });
-      // Navega para o dashboard após concluir
-      router.push('/dashboard');
+
+      if (!response.ok) {
+        throw new Error('Falha ao salvar dados no servidor');
+      }
+
+      // Navega para o próximo passo (Endereço)
+      router.push('/cadastro/endereco');
     } catch (err) {
       console.error(err);
-      alert('Erro ao salvar os dados. Tente novamente.');
+      alert('Erro ao salvar os dados no banco de dados. Tente novamente.');
     } finally {
       setLoading(false);
     }

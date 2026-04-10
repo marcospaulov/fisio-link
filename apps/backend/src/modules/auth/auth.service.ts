@@ -2,7 +2,7 @@ import { Injectable, UnauthorizedException, Logger } from '@nestjs/common';
 import { createClerkClient, verifyToken } from '@clerk/backend';
 import { PrismaService } from '../prisma/prisma.service';
 import { ConfigService } from '@nestjs/config';
-import { User } from '../../generated/client';
+import { Usuario } from '../../generated/client';
 
 interface DecodedToken {
   sub: string;
@@ -14,8 +14,6 @@ interface DecodedToken {
 export class AuthService {
   private clerkClient: ReturnType<typeof createClerkClient>;
   private readonly logger = new Logger(AuthService.name);
-
-  // teste
 
   constructor(
     private prisma: PrismaService,
@@ -92,6 +90,14 @@ export class AuthService {
       await this.clerkClient.users.updateUser(clerkUserId, {
         publicMetadata: { role },
       });
+
+      // Sincroniza o papel no banco local para evitar inconsistências
+      await this.prisma.usuario.update({
+        where: { clerkId: clerkUserId },
+        data: {
+          role: role === 'FISIOTERAPEUTA' ? 'FISIOTERAPEUTA' : 'PACIENTE',
+        },
+      });
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
       this.logger.error(`Erro ao atualizar role: ${message}`);
@@ -102,9 +108,14 @@ export class AuthService {
   /**
    * Permite buscar os dados do usuário logado diretamente do banco local.
    */
-  async getLoggedUser(id: string): Promise<User | null> {
-    return await this.prisma.user.findUnique({
-      where: { id },
+  async getLoggedUser(clerkId: string): Promise<Usuario | null> {
+    return await this.prisma.usuario.findUnique({
+      where: { clerkId },
+      include: {
+        fisioterapeuta: true,
+        paciente: true,
+        endereco: true,
+      },
     });
   }
 }

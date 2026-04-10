@@ -11,27 +11,57 @@ export default function EscolhaPerfil() {
   const router = useRouter();
   const [loading, setLoading] = useState<string | null>(null);
 
-  // Se o usuário já tiver um papel definido no metadado, redireciona para o passo correto
+  // Busca o status real no banco local para decidir redirecionamento
   useEffect(() => {
-    if (isLoaded && isSignedIn && user?.publicMetadata?.role) {
-      const role = user.publicMetadata.role as string;
-      const hasCrefito = !!user.unsafeMetadata?.crefito;
-      const hasServices = !!user.unsafeMetadata?.valorSessao;
+    async function checkOnboarding() {
+      if (isLoaded && isSignedIn && user?.publicMetadata?.role) {
+        try {
+          const token = await getToken();
+          const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://fisiolink-backend.vercel.app';
+          
+          const response = await fetch(`${apiUrl}/auth/session`, {
+            headers: {
+              'Authorization': `Bearer ${token}`,
+            },
+          });
 
-      if (role === 'FISIOTERAPEUTA') {
-        if (!hasCrefito) {
-          router.push('/cadastro/profissional/dados');
-        } else if (!hasServices) {
-          router.push('/cadastro/profissional/servicos');
-        } else {
-          router.push('/dashboard');
+          if (!response.ok) return;
+
+          const dbUser = await response.json();
+          const role = dbUser.role;
+          const hasEndereco = !!dbUser.idEndereco;
+          
+          if (role === 'FISIOTERAPEUTA') {
+            const hasCrefito = !!dbUser.fisioterapeuta?.crefito;
+            const hasServices = !!dbUser.fisioterapeuta?.valorAtendimento;
+
+            if (!hasCrefito) {
+              router.push('/cadastro/profissional/dados');
+            } else if (!hasEndereco) {
+              router.push('/cadastro/endereco');
+            } else if (!hasServices) {
+              router.push('/cadastro/profissional/servicos');
+            } else {
+              router.push('/dashboard');
+            }
+          } else if (role === 'PACIENTE') {
+            const hasCpf = !!dbUser.paciente?.cpf;
+            if (!hasCpf) {
+              router.push('/cadastro/paciente/dados');
+            } else if (!hasEndereco) {
+              router.push('/cadastro/endereco');
+            } else {
+              router.push('/dashboard');
+            }
+          }
+        } catch (err) {
+          console.error('Erro ao checar onboarding no backend:', err);
         }
-      } else if (role === 'PACIENTE') {
-        // Lógica similar para paciente se houver múltiplos passos
-        router.push('/cadastro/paciente/dados');
       }
     }
-  }, [isLoaded, isSignedIn, user, router]);
+    
+    checkOnboarding();
+  }, [isLoaded, isSignedIn, user, router, getToken]);
 
   const selectRole = async (role: 'PACIENTE' | 'FISIOTERAPEUTA') => {
     if (!isSignedIn) {

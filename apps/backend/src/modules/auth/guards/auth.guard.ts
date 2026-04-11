@@ -50,12 +50,14 @@ export class AuthGuard implements CanActivate {
       const dbUser = await this.authService.getLoggedUser(payload.sub);
 
       // Adiciona o usuário do banco ao request para uso em controllers subsequentes
-      request.user = {
+      const userPayload = {
         clerkId: payload.sub,
-        id: dbUser?.id ?? '',
+        id: dbUser?.idUsuario ? String(dbUser.idUsuario) : '',
         email: dbUser?.email ?? payload.email_address ?? null,
         role: dbUser?.role ?? 'PACIENTE',
       };
+
+      Object.assign(request, { user: userPayload });
 
       return true;
     } catch (err) {

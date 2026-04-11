@@ -13,27 +13,64 @@ enum UserRole {
   ADMIN
 }
 
-model User {
-  id             String    @id // Clerk User ID (e.g., user_2N...)
-  email          String    @unique
-  nome           String
-  dataNascimento DateTime? @map("data_nascimento")
-  telefone       String?
-  role           UserRole  @default(PACIENTE)
+model Usuario {
+  idUsuario  Int      @id @default(autoincrement()) @map("id_usuario")
+  clerkId    String   @unique @map("clerk_id")
+  email      String   @unique
+  nome       String
+  telefone   String?
+  idEndereco Int?     @map("id_endereco")
+  role       UserRole @default(PACIENTE)
 
-  // Campos para Fisioterapeutas
-  crefito         String?
-  especialidade   String?
-  raioAtendimento Int?     @map("raio_atendimento")
-  valorSessao     Decimal? @map("valor_sessao") @db.Decimal(10, 2)
-
-  // Campos para Pacientes
-  cpf               String?
-  convenio          String?
-  cuidadosEspeciais String? @map("cuidados_especiais")
+  endereco       Endereco?       @relation(fields: [idEndereco], references: [idEndereco])
+  fisioterapeuta Fisioterapeuta?
+  paciente       Paciente?
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("usuarios")
+}
+
+model Endereco {
+  idEndereco  Int     @id @default(autoincrement()) @map("id_endereco")
+  pais        String  @default("Brasil")
+  estado      String
+  cidade      String
+  rua         String
+  numero      String
+  bairro      String
+  cep         String
+  complemento String?
+  latitude    Float?
+  longitude   Float?
+
+  usuarios Usuario[]
+
+  @@map("enderecos")
+}
+
+model Fisioterapeuta {
+  idFisioterapeuta Int      @id @default(autoincrement()) @map("id_fisioterapeuta")
+  idUsuario        Int      @unique @map("id_usuario")
+  crefito          String   @unique
+  valorAtendimento Decimal? @map("valor_atendimento") @db.Decimal(10, 2)
+  raioAtendimento  Int?     @map("raio_atendimento")
+  especialidade    String?
+
+  usuario Usuario @relation(fields: [idUsuario], references: [idUsuario], onDelete: Cascade)
+
+  @@map("fisioterapeutas")
+}
+
+model Paciente {
+  idPaciente Int     @id @default(autoincrement()) @map("id_paciente")
+  idUsuario  Int     @unique @map("id_usuario")
+  cpf        String? @unique
+  convenio   String?
+  descricao  String?
+
+  usuario Usuario @relation(fields: [idUsuario], references: [idUsuario], onDelete: Cascade)
+
+  @@map("pacientes")
 }

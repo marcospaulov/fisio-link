@@ -31,9 +31,7 @@ export class AuthController {
   @UseGuards(AuthGuard)
   async getSession(@Request() req: AuthenticatedRequest): Promise<any> {
     // Retorna os dados do cliente do banco local.
-    const id = req.user.id;
-
-    return await this.authService.getLoggedUser(id);
+    return await this.authService.getLoggedUser(req.user.clerkId);
   }
 
   /**

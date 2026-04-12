@@ -6,6 +6,8 @@ Dockerfile
 .next
 .env
 .env.local
+.env.mock
+apps/frontend/.env*
 apps/backend/dist
 apps/backend/node_modules
 apps/frontend/.next

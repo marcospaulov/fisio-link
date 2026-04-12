@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Share2 } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -9,17 +10,17 @@ export default function Footer() {
             <span className="text-xl font-bold text-brand-primary mb-2">FisioLink</span>
             <p className="text-neutral-text-muted text-sm">© 2026 FisioLink. Todos os direitos reservados.</p>
           </div>
-          
+
           <div className="flex gap-8 text-sm font-medium text-neutral-text-strong">
             <Link href="/" className="hover:text-brand-primary transition-colors">Termos de Uso</Link>
             <Link href="/" className="hover:text-brand-primary transition-colors">Privacidade</Link>
             <Link href="/" className="hover:text-brand-primary transition-colors">Ajuda</Link>
             <Link href="/" className="hover:text-brand-primary transition-colors">Contato</Link>
           </div>
-          
+
           <div className="flex gap-4">
             <a href="#" className="w-10 h-10 rounded-full bg-neutral-canvas border border-neutral-border flex items-center justify-center text-neutral-text-muted hover:text-brand-primary hover:border-brand-primary transition-all shadow-sm">
-              <span className="material-symbols-outlined">share</span>
+              <Share2 size={20} />
             </a>
           </div>
         </div>

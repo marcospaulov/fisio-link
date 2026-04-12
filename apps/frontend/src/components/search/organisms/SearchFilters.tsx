@@ -1,4 +1,5 @@
 import { BUSCA_CONTENT } from "@/consts/search";
+import { SlidersHorizontal } from "lucide-react";
 import { CepFilter } from "../molecules/CepFilter";
 import { DistanceFilter } from "../molecules/DistanceFilter";
 import { PriceRangeFilter } from "../molecules/PriceRangeFilter";
@@ -10,6 +11,10 @@ type SearchFiltersProps = {
     onSpecialtyChange: (specialty: string) => void;
     cep: string;
     onCepChange: (cep: string) => void;
+    selectedDistance: string;
+    onDistanceChange: (distance: string) => void;
+    maxPrice: number;
+    onMaxPriceChange: (value: number) => void;
     onClear: () => void;
 };
 
@@ -18,6 +23,10 @@ export function SearchFilters({
     onSpecialtyChange,
     cep,
     onCepChange,
+    selectedDistance,
+    onDistanceChange,
+    maxPrice,
+    onMaxPriceChange,
     onClear,
 }: SearchFiltersProps) {
     const { filters, promo } = BUSCA_CONTENT;
@@ -26,7 +35,7 @@ export function SearchFilters({
         <aside className="w-full lg:w-72 shrink-0 space-y-8">
             <div>
                 <h3 className="font-bold text-neutral-text-strong mb-4 flex items-center gap-2">
-                    <span className="material-symbols-outlined text-brand-primary">{filters.icon}</span>
+                    <SlidersHorizontal className="size-4 text-brand-primary" aria-hidden="true" />
                     {filters.title}
                 </h3>
                 <CepFilter
@@ -45,10 +54,16 @@ export function SearchFilters({
                     label={filters.price.label}
                     minLabel={filters.price.min}
                     maxLabel={filters.price.max}
+                    minValue={80}
+                    maxValue={450}
+                    value={maxPrice}
+                    onChange={onMaxPriceChange}
                 />
                 <DistanceFilter
                     label={filters.distance.label}
                     options={filters.distance.options}
+                    value={selectedDistance}
+                    onChange={onDistanceChange}
                 />
                 <button
                     onClick={onClear}

@@ -1,6 +1,9 @@
 import { type Professional, BUSCA_CONTENT } from "@/consts/search";
+import { ArrowDown } from "lucide-react";
 import { ProfessionalCardSkeleton } from "../atoms/ProfessionalCardSkeleton";
 import { ProfessionalCard } from "./ProfessionalCard";
+
+type SortValue = "relevance" | "price" | "rating";
 
 type ProfessionalFeedProps = {
     professionals: Professional[];
@@ -8,6 +11,8 @@ type ProfessionalFeedProps = {
     isLoading: boolean;
     error: string | null;
     onRetry: () => void;
+    sortBy: SortValue;
+    onSortChange: (value: SortValue) => void;
 };
 
 export function ProfessionalFeed({
@@ -16,6 +21,8 @@ export function ProfessionalFeed({
     isLoading,
     error,
     onRetry,
+    sortBy,
+    onSortChange,
 }: ProfessionalFeedProps) {
     const { feed } = BUSCA_CONTENT;
 
@@ -30,10 +37,17 @@ export function ProfessionalFeed({
                 </h2>
                 <div className="flex items-center gap-2 text-sm text-neutral-text-muted">
                     <span>{feed.sortLabel}</span>
-                    <button className="font-bold text-neutral-text-strong flex items-center gap-1 hover:text-brand-primary transition-colors">
-                        {feed.sortValue}
-                        <span className="material-symbols-outlined text-sm">expand_more</span>
-                    </button>
+                    <select
+                        value={sortBy}
+                        onChange={(e) => onSortChange(e.target.value as SortValue)}
+                        className="font-bold text-neutral-text-strong bg-neutral-canvas border border-neutral-border rounded-lg px-2 py-1 focus:ring-2 focus:ring-brand-primary"
+                    >
+                        {feed.sortOptions.map((option) => (
+                            <option key={option.value} value={option.value}>
+                                {option.label}
+                            </option>
+                        ))}
+                    </select>
                 </div>
             </div>
 
@@ -67,7 +81,7 @@ export function ProfessionalFeed({
                     <div className="mt-12 text-center pb-8">
                         <button className="inline-flex items-center gap-2 text-brand-primary font-bold hover:gap-3 transition-all">
                             {feed.loadMore}
-                            <span className="material-symbols-outlined">arrow_downward</span>
+                            <ArrowDown className="size-4" aria-hidden="true" />
                         </button>
                     </div>
                 </>

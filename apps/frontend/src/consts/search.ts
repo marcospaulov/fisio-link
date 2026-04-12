@@ -15,10 +15,19 @@ export type Professional = {
   cep?: string;
 };
 
+export type DistanceOption = {
+  label: string;
+  value: string;
+};
+
+export type SortOption = {
+  label: string;
+  value: "relevance" | "price" | "rating";
+};
+
 export const BUSCA_CONTENT = {
   filters: {
     title: "Filtros",
-    icon: "tune",
     specialty: {
       label: "Especialidade",
       options: ["Traumato-Ortopedia", "Fisioterapia Esportiva", "RPG", "Geriatria"],
@@ -30,7 +39,12 @@ export const BUSCA_CONTENT = {
     },
     distance: {
       label: "Distância Máxima",
-      options: ["Até 5 km", "Até 10 km", "Até 20 km", "Qualquer distância"],
+      options: [
+        { label: "Até 5 km", value: "5" },
+        { label: "Até 10 km", value: "10" },
+        { label: "Até 20 km", value: "20" },
+        { label: "Qualquer distância", value: "any" },
+      ],
     },
     cep: {
       label: "CEP ou Endereço",
@@ -42,7 +56,6 @@ export const BUSCA_CONTENT = {
     title: "Seja FisioLink Premium",
     description: "Destaque seu perfil nas buscas e ganhe 2x mais visibilidade.",
     cta: "Saber Mais",
-    icon: "workspace_premium",
   },
   feed: {
     title: "Profissionais Disponíveis",
@@ -50,7 +63,11 @@ export const BUSCA_CONTENT = {
     errorMessage: "Erro ao carregar profissionais. Tente novamente.",
     retryLabel: "Tentar novamente",
     sortLabel: "Ordenar por:",
-    sortValue: "Relevância",
+    sortOptions: [
+      { label: "Relevância", value: "relevance" },
+      { label: "Menor valor", value: "price" },
+      { label: "Melhor avaliação", value: "rating" },
+    ],
     loadMore: "Carregar mais profissionais",
     sessionFrom: "Sessão a partir de",
     nextSlot: "Próximo horário",

@@ -1,4 +1,5 @@
 import { FilterLabel } from "../atoms/FilterLabel";
+import { formatCep } from "@/utils/cep";
 
 type CepFilterProps = {
   label: string;
@@ -17,8 +18,8 @@ export function CepFilter({ label, placeholder, value, onChange }: CepFilterProp
         maxLength={9}
         placeholder={placeholder}
         value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="w-full bg-neutral-canvas border border-neutral-border rounded-lg text-sm p-2 focus:ring-2 focus:ring-brand-primary placeholder:text-neutral-text-muted"
+        onChange={(e) => onChange(formatCep(e.target.value))}
+        className="w-full rounded-lg border border-neutral-border bg-neutral-canvas px-3 py-2 text-sm text-neutral-text-strong caret-brand-primary outline-none transition-colors placeholder:text-neutral-text-muted focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20"
       />
     </div>
   );

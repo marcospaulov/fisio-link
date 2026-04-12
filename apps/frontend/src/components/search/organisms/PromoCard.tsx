@@ -1,11 +1,12 @@
+import { BadgeCheck } from "lucide-react";
+
 type PromoCardProps = {
     title: string;
     description: string;
     cta: string;
-    icon: string;
 };
 
-export function PromoCard({ title, description, cta, icon }: PromoCardProps) {
+export function PromoCard({ title, description, cta }: PromoCardProps) {
     return (
         <div className="bg-linear-to-br from-brand-primary to-brand-accent rounded-2xl p-6 text-neutral-canvas overflow-hidden relative shadow-soft">
             <div className="relative z-10">
@@ -15,9 +16,7 @@ export function PromoCard({ title, description, cta, icon }: PromoCardProps) {
                     {cta}
                 </button>
             </div>
-            <span className="material-symbols-outlined absolute -bottom-4 -right-4 text-8xl opacity-20 rotate-12">
-                {icon}
-            </span>
+            <BadgeCheck className="absolute -bottom-4 -right-4 size-24 opacity-20 rotate-12" aria-hidden="true" />
         </div>
     );
 }

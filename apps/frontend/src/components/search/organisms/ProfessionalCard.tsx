@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 
 import { type Professional, BUSCA_CONTENT } from "@/consts/search";
@@ -24,6 +25,7 @@ export function ProfessionalCard({ professional }: ProfessionalCardProps) {
         nextSlot,
         nextSlotAvailable,
         serviceType,
+        id,
     } = professional;
 
     return (
@@ -57,9 +59,9 @@ export function ProfessionalCard({ professional }: ProfessionalCardProps) {
                         )}
                         {serviceType && <InfoBadge label={feed.serviceType} value={serviceType} />}
                     </div>
-                    <button className="bg-brand-primary hover:bg-brand-primary-hover text-neutral-text-strong px-6 py-2.5 rounded-xl font-bold text-sm transition-all shadow-soft min-w-full md:min-w-fit active:scale-95">
+                    <Link href={`/perfil/${id}`} className="bg-brand-primary hover:bg-brand-primary-hover text-neutral-text-strong px-6 py-2.5 rounded-xl font-bold text-sm transition-all shadow-soft min-w-full md:min-w-fit active:scale-95 inline-flex items-center justify-center">
                         {feed.viewProfile}
-                    </button>
+                    </Link>
                 </div>
             </div>
         </article>

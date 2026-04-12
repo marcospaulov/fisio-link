@@ -76,7 +76,6 @@ export function HeaderActions() {
                     <UserMenuDropdown
                         open={isUserMenuOpen}
                         onToggle={toggleUserMenu}
-                        onClose={() => setIsUserMenuOpen(false)}
                         onOpenSettings={handleOpenSettings}
                         onLogout={handleLogout}
                     />

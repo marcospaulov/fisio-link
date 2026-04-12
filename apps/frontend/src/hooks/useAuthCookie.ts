@@ -2,42 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 
+import type { AuthResponse, LoginPayload, RegisterPayload } from "@/dtos";
+export { UserRole, isUserRole } from "@/dtos";
+
 const AUTH_TOKEN_COOKIE = "fisiolink_auth_token";
 const AUTH_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
 const AUTH_TOKEN_CHANGED_EVENT = "fisiolink-auth-token-changed";
-
-type LoginPayload = {
-    email: string;
-    password: string;
-};
-
-type RegisterPayload = {
-    name: string;
-    email: string;
-    password: string;
-    role?: "PACIENTE" | "FISIOTERAPEUTA";
-    cpf?: string;
-    convenio?: string;
-    cuidados?: string;
-    crefito?: string;
-    especialidade?: string;
-    raioAtendimento?: number;
-    valorSessao?: string;
-    endereco?: {
-        cep: string;
-        rua: string;
-        numero: string;
-        bairro: string;
-        cidade: string;
-        estado: string;
-        complemento?: string;
-    };
-};
-
-type AuthResponse = {
-    token?: string;
-    [key: string]: unknown;
-};
 
 function parseCookie(name: string): string | null {
     if (typeof document === "undefined") {
@@ -58,7 +28,7 @@ function parseCookie(name: string): string | null {
 }
 
 function getApiBaseUrl(): string {
-    return process.env.NEXT_PUBLIC_API_URL || "https://fisiolink-backend.vercel.app";
+    return process.env.NEXT_PUBLIC_API_URL!;
 }
 
 export function useAuthCookie() {

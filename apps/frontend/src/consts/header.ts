@@ -57,11 +57,6 @@ export const HEADER_CONTENT = {
             back: "Voltar",
             create: "Concluir cadastro",
         },
-        mockCredentials: {
-            title: "Credenciais mock para teste",
-            pacienteLabel: "Paciente",
-            fisioterapeutaLabel: "Fisioterapeuta",
-        },
     },
 } as const;
 
@@ -82,7 +77,6 @@ export const HEADER_NAV_ITEMS = {
     ],
 } as const;
 
-export type UserRole = "FISIOTERAPEUTA" | "PACIENTE";
 export type HeaderNavItem =
     | (typeof HEADER_NAV_ITEMS.guest)[number]
     | (typeof HEADER_NAV_ITEMS.fisioterapeuta)[number]

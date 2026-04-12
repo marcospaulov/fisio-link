@@ -6,6 +6,7 @@ import { BadgeCheck, ClipboardList, House, UserRound } from "lucide-react";
 import Modal from "@/components/ui/Modal";
 import { HEADER_CONTENT } from "@/consts/header";
 import { useSettingsProfile } from "@/hooks/useSettingsProfile";
+import { UserRole } from "@/hooks/useAuthCookie";
 
 type DashboardSettingsModalProps = {
     open: boolean;
@@ -16,7 +17,7 @@ type FormState = {
     name: string;
     email: string;
     password: string;
-    role: "PACIENTE" | "FISIOTERAPEUTA";
+    role: UserRole;
     cpf: string;
     convenio: string;
     cuidados: string;
@@ -37,7 +38,7 @@ const INITIAL_FORM: FormState = {
     name: "",
     email: "",
     password: "",
-    role: "FISIOTERAPEUTA",
+    role: UserRole.FISIOTERAPEUTA,
     cpf: "",
     convenio: "",
     cuidados: "",
@@ -53,8 +54,6 @@ const INITIAL_FORM: FormState = {
     estado: "",
     complemento: "",
 };
-
-const STEP_COUNT = 4;
 
 export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModalProps) {
     const { profile, isLoading, error, isSaving, saveError, updateProfile } = useSettingsProfile();
@@ -79,6 +78,7 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
             return;
         }
 
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setForm({
             name: profile.name || "",
             email: profile.email || "",
@@ -105,7 +105,7 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
         hasInitializedForOpenRef.current = true;
     }, [open, profile]);
 
-    const isPaciente = useMemo(() => form.role === "PACIENTE", [form.role]);
+    const isPaciente = useMemo(() => form.role === UserRole.PACIENTE, [form.role]);
 
     const setField = <K extends keyof FormState>(field: K, value: FormState[K]) => {
         setForm((current) => ({ ...current, [field]: value }));

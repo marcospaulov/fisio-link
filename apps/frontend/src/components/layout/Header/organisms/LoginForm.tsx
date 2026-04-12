@@ -4,7 +4,6 @@ import { z } from "zod";
 
 import { AuthInput } from "@/components/layout/Header/atoms/AuthInput";
 import { useAuthCookie } from "@/hooks/useAuthCookie";
-import { AUTH_MOCK_CREDENTIALS } from "@/mocks/auth";
 import { HEADER_CONTENT } from "@/consts/header";
 
 const loginSchema = z.object({
@@ -60,17 +59,6 @@ export function LoginForm({ onSubmitSuccess, submitLabel }: LoginFormProps) {
             {errors.root?.message ? (
                 <p className="text-sm text-red-600">{errors.root.message}</p>
             ) : null}
-
-            <div className="rounded-xl border border-neutral-border bg-neutral-surface p-3 text-xs text-neutral-text-muted">
-                <p className="font-semibold text-neutral-text-strong">{HEADER_CONTENT.authModal.mockCredentials.title}</p>
-                <p>
-                    {HEADER_CONTENT.authModal.mockCredentials.pacienteLabel}: {AUTH_MOCK_CREDENTIALS.paciente.email} | {AUTH_MOCK_CREDENTIALS.paciente.password}
-                </p>
-                <p>
-                    {HEADER_CONTENT.authModal.mockCredentials.fisioterapeutaLabel}: {AUTH_MOCK_CREDENTIALS.fisioterapeuta.email} | {AUTH_MOCK_CREDENTIALS.fisioterapeuta.password}
-                </p>
-            </div>
-
             <button
                 type="submit"
                 disabled={isSubmitting}

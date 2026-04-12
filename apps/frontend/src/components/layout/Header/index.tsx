@@ -5,13 +5,10 @@ import { useEffect, useMemo, useState } from "react";
 import { BrandLogo } from "@/components/layout/Header/atoms/BrandLogo";
 import { MainNavigation } from "@/components/layout/Header/molecules/MainNavigation";
 import { HeaderActions } from "@/components/layout/Header/organisms/HeaderActions";
-import { HEADER_CONTENT, HEADER_NAV_ITEMS, UserRole } from "@/consts/header";
+import { UserRole, isUserRole } from "@/dtos";
+import { HEADER_CONTENT, HEADER_NAV_ITEMS } from "@/consts/header";
 import { useAuthCookie } from "@/hooks/useAuthCookie";
-import { getRoleFromMockToken } from "@/mocks/auth";
-
-function getApiBaseUrl() {
-  return process.env.NEXT_PUBLIC_API_URL || "https://fisiolink-backend.vercel.app";
-}
+import { getApiBaseUrl, getRoleFromJwtToken } from "@/utils/api";
 
 export default function Header() {
   const { token, hasToken, validateTokenInCookies } = useAuthCookie();
@@ -27,9 +24,9 @@ export default function Header() {
       return;
     }
 
-    const roleFromMockToken = getRoleFromMockToken(token);
-    if (roleFromMockToken) {
-      setUserRole(roleFromMockToken);
+    const roleFromToken = getRoleFromJwtToken(token);
+    if (roleFromToken) {
+      setUserRole(roleFromToken);
       return;
     }
 
@@ -48,7 +45,7 @@ export default function Header() {
         }
 
         const data = (await response.json()) as { role?: string };
-        const normalizedRole = data.role === "FISIOTERAPEUTA" || data.role === "PACIENTE" ? data.role : null;
+        const normalizedRole = isUserRole(data.role) ? data.role : null;
 
         if (!ignore) {
           setUserRole(normalizedRole);
@@ -67,26 +64,12 @@ export default function Header() {
     };
   }, [hasToken, token]);
 
-  useEffect(() => {
-    if (!userRole) {
-      return;
-    }
-
-    void fetch("/api/auth/role-log", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ role: userRole }),
-    });
-  }, [userRole]);
-
   const navItems = useMemo(() => {
-    if (userRole === "FISIOTERAPEUTA") {
+    if (userRole === UserRole.FISIOTERAPEUTA) {
       return HEADER_NAV_ITEMS.fisioterapeuta;
     }
 
-    if (userRole === "PACIENTE") {
+    if (userRole === UserRole.PACIENTE) {
       return HEADER_NAV_ITEMS.paciente;
     }
 

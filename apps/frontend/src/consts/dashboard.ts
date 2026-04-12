@@ -40,6 +40,13 @@ export type DashboardRouteInfo = {
     imageAlt: string;
 };
 
+export type DashboardSidebarNavItem = {
+    href: string;
+    label: string;
+    icon: string;
+    isActive?: boolean;
+};
+
 export type DashboardData = {
     user: DashboardUser;
     todayAppointmentsCount: number;
@@ -48,8 +55,13 @@ export type DashboardData = {
     pendingRequests: DashboardRequest[];
     stats: DashboardStat[];
     route: DashboardRouteInfo;
-    isMock?: boolean;
 };
+
+const DASHBOARD_SIDEBAR_NAV_ITEMS: readonly DashboardSidebarNavItem[] = [
+    { href: "/dashboard", label: "Agenda do dia", icon: "calendar_month", isActive: true },
+    { href: "#", label: "Pacientes", icon: "group" },
+    { href: "#", label: "Financeiro", icon: "payments" },
+];
 
 export const DASHBOARD_CONTENT = {
     sidebar: {
@@ -63,11 +75,7 @@ export const DASHBOARD_CONTENT = {
             settingsIcon: "settings",
             logoutIcon: "logout",
         },
-        navItems: [
-            { href: "/dashboard", label: "Agenda do dia", icon: "calendar_month", isActive: true },
-            { href: "#", label: "Pacientes", icon: "group" },
-            { href: "#", label: "Financeiro", icon: "payments" },
-        ],
+        navItems: DASHBOARD_SIDEBAR_NAV_ITEMS,
     },
     header: {
         title: "Sua agenda de hoje",

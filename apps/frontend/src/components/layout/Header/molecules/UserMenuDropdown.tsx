@@ -5,12 +5,11 @@ import { HEADER_CONTENT } from "@/consts/header";
 type UserMenuDropdownProps = {
     open: boolean;
     onToggle: () => void;
-    onClose: () => void;
     onOpenSettings: () => void;
     onLogout: () => void;
 };
 
-export function UserMenuDropdown({ open, onToggle, onClose, onOpenSettings, onLogout }: UserMenuDropdownProps) {
+export function UserMenuDropdown({ open, onToggle, onOpenSettings, onLogout }: UserMenuDropdownProps) {
     return (
         <div className="relative">
             <button
@@ -29,7 +28,7 @@ export function UserMenuDropdown({ open, onToggle, onClose, onOpenSettings, onLo
                     <button
                         type="button"
                         onClick={onOpenSettings}
-                        className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-neutral-text-strong transition-colors hover:bg-brand-primary/10"
+                        className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-neutral-text-strong transition-colors hover:bg-brand-primary/10"
                     >
                         <Settings size={16} aria-hidden="true" />
                         {HEADER_CONTENT.actions.userMenu.settingsLabel}

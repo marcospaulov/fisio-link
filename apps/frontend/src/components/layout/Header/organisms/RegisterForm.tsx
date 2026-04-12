@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { z } from "zod";
 
 import { AuthInput } from "@/components/layout/Header/atoms/AuthInput";
+import { UserRole } from "@/dtos";
 import { useAuthCookie } from "@/hooks/useAuthCookie";
 import { HEADER_CONTENT } from "@/consts/header";
 
@@ -9,7 +10,7 @@ const accountSchema = z.object({
     name: z.string().min(2, { message: "Mínimo de 2 caracteres" }),
     email: z.email({ message: "E-mail inválido" }),
     password: z.string().min(6, { message: "Mínimo de 6 caracteres" }),
-    role: z.enum(["PACIENTE", "FISIOTERAPEUTA"]),
+    role: z.nativeEnum(UserRole),
 });
 
 const pacienteSchema = z.object({
@@ -39,7 +40,7 @@ type RegisterFields = {
     name: string;
     email: string;
     password: string;
-    role: "PACIENTE" | "FISIOTERAPEUTA";
+    role: UserRole;
     cpf: string;
     convenio: string;
     cuidados: string;
@@ -62,7 +63,7 @@ const INITIAL_FORM: RegisterFields = {
     name: "",
     email: "",
     password: "",
-    role: "PACIENTE",
+    role: UserRole.PACIENTE,
     cpf: "",
     convenio: "",
     cuidados: "",
@@ -95,7 +96,7 @@ export function RegisterForm({ onSubmitSuccess, submitLabel }: RegisterFormProps
     const formFields = HEADER_CONTENT.authModal.fields;
     const roleLabels = HEADER_CONTENT.authModal.roles;
 
-    const isPaciente = formData.role === "PACIENTE";
+    const isPaciente = formData.role === UserRole.PACIENTE;
     const currentStepLabel = useMemo(() => {
         if (step === 1) return stepLabels.account;
         if (step === 2) return stepLabels.profile;
@@ -275,8 +276,8 @@ export function RegisterForm({ onSubmitSuccess, submitLabel }: RegisterFormProps
                             onChange={(event) => updateField("role", event.target.value as RegisterFields["role"])}
                             className="w-full rounded-xl border border-neutral-border bg-neutral-canvas px-4 py-3 text-neutral-text-strong outline-none transition-colors focus:border-brand-primary"
                         >
-                            <option value="PACIENTE">{roleLabels.paciente}</option>
-                            <option value="FISIOTERAPEUTA">{roleLabels.fisioterapeuta}</option>
+                            <option value={UserRole.PACIENTE}>{roleLabels.paciente}</option>
+                            <option value={UserRole.FISIOTERAPEUTA}>{roleLabels.fisioterapeuta}</option>
                         </select>
                     </label>
                 </>
@@ -435,7 +436,7 @@ export function RegisterForm({ onSubmitSuccess, submitLabel }: RegisterFormProps
                     <strong className="text-neutral-text-strong">{formFields.email}:</strong> {formData.email}
                 </p>
                 <p>
-                    <strong className="text-neutral-text-strong">{formFields.role}:</strong> {formData.role === "PACIENTE" ? roleLabels.paciente : roleLabels.fisioterapeuta}
+                    <strong className="text-neutral-text-strong">{formFields.role}:</strong> {formData.role === UserRole.PACIENTE ? roleLabels.paciente : roleLabels.fisioterapeuta}
                 </p>
                 <p>
                     <strong className="text-neutral-text-strong">{formFields.cidade}/{formFields.estado}:</strong> {formData.cidade} - {formData.estado}

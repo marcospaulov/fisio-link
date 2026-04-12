@@ -6,7 +6,7 @@ import type { DashboardData } from "@/consts/dashboard";
 import { useAuthCookie } from "@/hooks/useAuthCookie";
 
 function getApiBaseUrl(): string {
-    return process.env.NEXT_PUBLIC_API_URL || "https://fisiolink-backend.vercel.app";
+    return process.env.NEXT_PUBLIC_API_URL!;
 }
 
 type UseDashboardDataResult = {

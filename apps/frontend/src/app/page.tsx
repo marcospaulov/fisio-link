@@ -8,32 +8,8 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { SpecialtiesSection } from "@/components/home/SpecialtiesSection";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
-import { getRoleFromMockToken } from "@/mocks/auth";
-import { useAuthCookie } from "@/hooks/useAuthCookie";
-
-function getRoleFromJwtToken(token: string): string | null {
-  const parts = token.split(".");
-  if (parts.length !== 3) {
-    return null;
-  }
-
-  try {
-    const payload = JSON.parse(atob(parts[1].replace(/-/g, "+").replace(/_/g, "/"))) as {
-      role?: unknown;
-      user?: { role?: unknown };
-    };
-
-    const role = typeof payload.role === "string"
-      ? payload.role
-      : typeof payload.user?.role === "string"
-        ? payload.user.role
-        : null;
-
-    return role;
-  } catch {
-    return null;
-  }
-}
+import { useAuthCookie, UserRole } from "@/hooks/useAuthCookie";
+import { getRoleFromJwtToken } from "@/utils/api";
 
 export default function Home() {
   const router = useRouter();
@@ -44,10 +20,9 @@ export default function Home() {
       return;
     }
 
-    const mockRole = getRoleFromMockToken(token);
-    const role = mockRole ?? getRoleFromJwtToken(token);
+    const role = getRoleFromJwtToken(token);
 
-    if (role === "FISIOTERAPEUTA") {
+    if (role === UserRole.FISIOTERAPEUTA) {
       router.replace("/dashboard");
     }
   }, [router, token]);

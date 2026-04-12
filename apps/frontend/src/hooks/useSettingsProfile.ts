@@ -60,7 +60,7 @@ export function useSettingsProfile() {
         if (!hasToken || !token) {
             setProfile(null);
             setIsLoading(false);
-            setError("Voce precisa estar autenticado para editar configuracoes.");
+            setError("Você precisa estar autenticado para editar configurações.");
             return;
         }
 
@@ -77,15 +77,15 @@ export function useSettingsProfile() {
 
             const data = await parseJsonResponse<SettingsProfileResponseDto>(response);
             if (!response.ok) {
-                throw new Error(data?.message || "Nao foi possivel carregar seu perfil.");
+                throw new Error(data?.message || "Não foi possível carregar seu perfil.");
             }
 
             if (!data) {
-                throw new Error("Resposta invalida ao carregar configuracoes.");
+                throw new Error("Resposta inválida ao carregar configurações.");
             }
 
             if (!isUserRole(data.role)) {
-                throw new Error("Tipo de usuario invalido no retorno da API.");
+                throw new Error("Tipo de usuário inválido no retorno da API.");
             }
 
             setProfile(normalizeProfile(data));
@@ -108,7 +108,7 @@ export function useSettingsProfile() {
     const updateProfile = useCallback(
         async (payload: SettingsProfileUpdatePayload) => {
             if (!hasToken || !token) {
-                throw new Error("Voce precisa estar autenticado para atualizar configuracoes.");
+                throw new Error("Você precisa estar autenticado para atualizar configurações.");
             }
 
             setIsSaving(true);
@@ -124,15 +124,15 @@ export function useSettingsProfile() {
 
                 const sessionData = await parseJsonResponse<SettingsProfileResponseDto>(sessionResponse);
                 if (!sessionResponse.ok) {
-                    throw new Error(sessionData?.message || "Nao foi possivel validar sessao no backend.");
+                    throw new Error(sessionData?.message || "Não foi possível validar sessão no backend.");
                 }
 
                 if (!sessionData) {
-                    throw new Error("Resposta invalida ao validar sessao.");
+                    throw new Error("Resposta inválida ao validar sessão.");
                 }
 
                 if (!isUserRole(sessionData.role)) {
-                    throw new Error("Tipo de usuario invalido no retorno da API.");
+                    throw new Error("Tipo de usuário inválido no retorno da API.");
                 }
 
                 const profileEndpoint = sessionData.role === "PACIENTE"
@@ -163,7 +163,7 @@ export function useSettingsProfile() {
 
                 const updatedData = await parseJsonResponse<SettingsProfileResponseDto>(updateResponse);
                 if (!updateResponse.ok) {
-                    throw new Error(updatedData?.message || "Falha ao atualizar configuracoes.");
+                    throw new Error(updatedData?.message || "Falha ao atualizar configurações.");
                 }
 
                 const addressResponse = await fetch(`${getApiBaseUrl()}${ADDRESS_PROFILE_ENDPOINT}`, {
@@ -177,7 +177,7 @@ export function useSettingsProfile() {
 
                 const addressData = await parseJsonResponse<SettingsProfileResponseDto>(addressResponse);
                 if (!addressResponse.ok) {
-                    throw new Error(addressData?.message || "Falha ao atualizar configuracoes.");
+                    throw new Error(addressData?.message || "Falha ao atualizar configurações.");
                 }
 
                 const refreshedSessionResponse = await fetch(`${getApiBaseUrl()}${SESSION_ENDPOINT}`, {
@@ -189,15 +189,15 @@ export function useSettingsProfile() {
 
                 const refreshedSessionData = await parseJsonResponse<SettingsProfileResponseDto>(refreshedSessionResponse);
                 if (!refreshedSessionResponse.ok) {
-                    throw new Error(refreshedSessionData?.message || "Dados salvos, mas nao foi possivel recarregar perfil.");
+                    throw new Error(refreshedSessionData?.message || "Dados salvos, mas não foi possível recarregar perfil.");
                 }
 
                 if (!refreshedSessionData) {
-                    throw new Error("Resposta invalida ao recarregar perfil.");
+                    throw new Error("Resposta inválida ao recarregar perfil.");
                 }
 
                 if (!isUserRole(refreshedSessionData.role)) {
-                    throw new Error("Tipo de usuario invalido no retorno da API.");
+                    throw new Error("Tipo de usuário inválido no retorno da API.");
                 }
 
                 const normalized = normalizeProfile(refreshedSessionData);

@@ -66,11 +66,11 @@ const DASHBOARD_SIDEBAR_NAV_ITEMS: readonly DashboardSidebarNavItem[] = [
 export const DASHBOARD_CONTENT = {
     sidebar: {
         brand: "FisioLink Pro",
-        subtitle: "Visao geral da sua rotina",
+        subtitle: "Visão geral da sua rotina",
         actions: {
             newSchedule: "Novo Agendamento",
-            settings: "Configuracoes",
-            logout: "Encerrar sessao",
+            settings: "Configurações",
+            logout: "Encerrar sessão",
             addIcon: "add",
             settingsIcon: "settings",
             logoutIcon: "logout",
@@ -80,7 +80,7 @@ export const DASHBOARD_CONTENT = {
     header: {
         title: "Sua agenda de hoje",
         greetingPrefix: "Bom dia",
-        appointmentMiddle: "voce tem",
+        appointmentMiddle: "você tem",
         appointmentSuffix: "atendimentos confirmados para hoje.",
     },
     timeline: {
@@ -90,23 +90,23 @@ export const DASHBOARD_CONTENT = {
         whatsappButton: "Contato",
     },
     map: {
-        eyebrow: "Proxima visita",
+        eyebrow: "Próxima visita",
     },
     requests: {
-        title: "Novas solicitacoes",
+        title: "Novas solicitações",
         distanceIcon: "distance",
         reject: "Dispensar",
         accept: "Confirmar",
-        history: "Abrir historico de solicitacoes",
+        history: "Abrir histórico de solicitações",
     },
     stats: {
         defaultLabel: "Sem dados",
     },
     states: {
         loading: "Carregando seu painel...",
-        error: "Nao foi possivel carregar seu painel agora.",
+        error: "Não foi possível carregar seu painel agora.",
         retry: "Tentar novamente",
         emptyTimeline: "Nenhum atendimento agendado para hoje.",
-        emptyRequests: "Nenhuma solicitacao pendente no momento.",
+        emptyRequests: "Nenhuma solicitação pendente no momento.",
     },
 } as const;

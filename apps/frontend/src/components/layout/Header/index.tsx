@@ -41,7 +41,7 @@ export default function Header() {
         });
 
         if (!response.ok) {
-          throw new Error("Falha ao buscar sessao do usuario.");
+          throw new Error("Falha ao buscar sessão do usuário.");
         }
 
         const data = (await response.json()) as { role?: string };

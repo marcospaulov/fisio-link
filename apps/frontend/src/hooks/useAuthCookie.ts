@@ -108,7 +108,7 @@ export function useAuthCookie() {
 
             if (!response.ok) {
                 const errorText = await response.text();
-                throw new Error(errorText || "Nao foi possivel fazer login.");
+                throw new Error(errorText || "Não foi possível fazer login.");
             }
 
             const data = (await response.json()) as AuthResponse;
@@ -134,7 +134,7 @@ export function useAuthCookie() {
 
             if (!response.ok) {
                 const errorText = await response.text();
-                throw new Error(errorText || "Nao foi possivel concluir cadastro.");
+                throw new Error(errorText || "Não foi possível concluir cadastro.");
             }
 
             const data = (await response.json()) as AuthResponse;

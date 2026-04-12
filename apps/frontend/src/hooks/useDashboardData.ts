@@ -55,7 +55,7 @@ export function useDashboardData(): UseDashboardDataResult {
                     return;
                 }
 
-                setError("Nao foi possivel carregar o dashboard.");
+                setError("Não foi possível carregar o dashboard.");
             } finally {
                 setIsLoading(false);
             }

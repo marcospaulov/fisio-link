@@ -76,7 +76,7 @@ export const PROFILE_CONTENT = {
         icon: "person",
     },
     services: {
-        title: "Servicos",
+        title: "Serviços",
         icon: "list_alt",
     },
     booking: {
@@ -85,21 +85,21 @@ export const PROFILE_CONTENT = {
         previousMonthIcon: "chevron_left",
         nextMonthIcon: "chevron_right",
         requestIcon: "chat",
-        previousMonthLabel: "Mes anterior",
-        nextMonthLabel: "Proximo mes",
-        availableTimesLabel: "Horarios disponiveis",
+        previousMonthLabel: "Mês anterior",
+        nextMonthLabel: "Próximo mês",
+        availableTimesLabel: "Horários disponíveis",
         whatsappLabel: "Solicitar Agendamento via WhatsApp",
         whatsappHelper:
-            "Ao clicar, voce sera redirecionado para o chat direto com o profissional.",
+            "Ao clicar, você será redirecionado para o chat direto com o profissional.",
     },
     whatsapp: {
         iconLabel: "WhatsApp",
     },
     states: {
         loading: "Carregando perfil...",
-        error: "Nao foi possivel carregar o perfil agora.",
+        error: "Não foi possível carregar o perfil agora.",
         retry: "Tentar novamente",
-        notFound: "Perfil nao encontrado.",
+        notFound: "Perfil não encontrado.",
         backToSearch: "Voltar para busca",
     },
 } as const;

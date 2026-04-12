@@ -121,7 +121,7 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
             }
 
             if (!form.email.includes("@")) {
-                setStepError("Informe um email valido.");
+                setStepError("Informe um e-mail válido.");
                 return false;
             }
         }
@@ -129,7 +129,7 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
         if (targetStep === 2) {
             if (isPaciente) {
                 if (form.cpf.replace(/\D/g, "").length < 11) {
-                    setStepError("CPF invalido.");
+                    setStepError("CPF inválido.");
                     return false;
                 }
             } else {
@@ -149,7 +149,7 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
                 }
 
                 if (form.valorSessao.trim().length < 1) {
-                    setStepError("Informe o valor da sessao.");
+                    setStepError("Informe o valor da sessão.");
                     return false;
                 }
             }
@@ -157,12 +157,12 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
 
         if (targetStep === 3) {
             if (form.cep.replace(/\D/g, "").length < 8) {
-                setStepError("CEP invalido.");
+                setStepError("CEP inválido.");
                 return false;
             }
 
             if (!form.rua.trim() || !form.numero.trim() || !form.bairro.trim() || !form.cidade.trim() || !form.estado.trim()) {
-                setStepError("Preencha todos os campos obrigatorios de endereco.");
+                setStepError("Preencha todos os campos obrigatórios de endereço.");
                 return false;
             }
         }
@@ -223,7 +223,7 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
             });
 
             setForm((current) => ({ ...current, password: "" }));
-            setSuccessMessage("Configuracoes atualizadas com sucesso.");
+            setSuccessMessage("Configurações atualizadas com sucesso.");
         } catch {
             setSuccessMessage(null);
         }
@@ -405,18 +405,18 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
                 {isPaciente ? (
                     <>
                         <p><span className="font-semibold">CPF:</span> {form.cpf}</p>
-                        <p><span className="font-semibold">Convenio:</span> {form.convenio || "-"}</p>
+                        <p><span className="font-semibold">Convênio:</span> {form.convenio || "-"}</p>
                     </>
                 ) : (
                     <>
                         <p><span className="font-semibold">CREFITO:</span> {form.crefito}</p>
                         <p><span className="font-semibold">Especialidade:</span> {form.especialidade}</p>
                         <p><span className="font-semibold">Raio:</span> {form.raioAtendimento} km</p>
-                        <p><span className="font-semibold">Valor da sessao:</span> {form.valorSessao}</p>
+                        <p><span className="font-semibold">Valor da sessão:</span> {form.valorSessao}</p>
                     </>
                 )}
                 <p>
-                    <span className="font-semibold">Endereco:</span> {form.rua}, {form.numero} - {form.bairro}, {form.cidade}/{form.estado}
+                    <span className="font-semibold">Endereço:</span> {form.rua}, {form.numero} - {form.bairro}, {form.cidade}/{form.estado}
                 </p>
             </div>
         );
@@ -426,7 +426,7 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
         <Modal
             open={open}
             onClose={onClose}
-            title="Configuracoes"
+            title="Configurações"
             description="Atualize os dados do seu perfil sem sair do dashboard."
             size="xl"
             closeOnOverlayClick={false}
@@ -434,7 +434,7 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
             contentClassName="bg-slate-50"
         >
             {isLoading ? (
-                <p className="text-sm text-neutral-text-muted">Carregando configuracoes...</p>
+                <p className="text-sm text-neutral-text-muted">Carregando configurações...</p>
             ) : error ? (
                 <p className="rounded-lg border border-status-error/30 bg-status-error/10 p-3 text-sm text-status-error">{error}</p>
             ) : (

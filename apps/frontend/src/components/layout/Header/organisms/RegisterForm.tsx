@@ -14,7 +14,7 @@ const accountSchema = z.object({
 });
 
 const pacienteSchema = z.object({
-    cpf: z.string().min(11, { message: "CPF invalido" }),
+    cpf: z.string().min(11, { message: "CPF inválido" }),
     convenio: z.string().optional(),
     cuidados: z.string().optional(),
 });
@@ -22,14 +22,14 @@ const pacienteSchema = z.object({
 const fisioterapeutaSchema = z.object({
     crefito: z.string().min(3, { message: "Informe o CREFITO" }),
     especialidade: z.string().min(2, { message: "Selecione uma especialidade" }),
-    raioAtendimento: z.number().min(1, { message: "Raio minimo de 1 km" }),
-    valorSessao: z.string().min(1, { message: "Informe o valor da sessao" }),
+    raioAtendimento: z.number().min(1, { message: "Raio mínimo de 1 km" }),
+    valorSessao: z.string().min(1, { message: "Informe o valor da sessão" }),
 });
 
 const enderecoSchema = z.object({
-    cep: z.string().min(8, { message: "CEP invalido" }),
+    cep: z.string().min(8, { message: "CEP inválido" }),
     rua: z.string().min(2, { message: "Informe a rua" }),
-    numero: z.string().min(1, { message: "Informe o numero" }),
+    numero: z.string().min(1, { message: "Informe o número" }),
     bairro: z.string().min(2, { message: "Informe o bairro" }),
     cidade: z.string().min(2, { message: "Informe a cidade" }),
     estado: z.string().min(2, { message: "Informe o estado" }),
@@ -118,7 +118,7 @@ export function RegisterForm({ onSubmitSuccess, submitLabel }: RegisterFormProps
             });
 
             if (!parsed.success) {
-                setErrorMessage(parsed.error.issues[0]?.message || "Dados invalidos na etapa de conta.");
+                setErrorMessage(parsed.error.issues[0]?.message || "Dados inválidos na etapa de conta.");
                 return false;
             }
         }
@@ -132,7 +132,7 @@ export function RegisterForm({ onSubmitSuccess, submitLabel }: RegisterFormProps
                 });
 
                 if (!parsed.success) {
-                    setErrorMessage(parsed.error.issues[0]?.message || "Dados invalidos do paciente.");
+                    setErrorMessage(parsed.error.issues[0]?.message || "Dados inválidos do paciente.");
                     return false;
                 }
             } else {
@@ -144,7 +144,7 @@ export function RegisterForm({ onSubmitSuccess, submitLabel }: RegisterFormProps
                 });
 
                 if (!parsed.success) {
-                    setErrorMessage(parsed.error.issues[0]?.message || "Dados invalidos do profissional.");
+                    setErrorMessage(parsed.error.issues[0]?.message || "Dados inválidos do profissional.");
                     return false;
                 }
             }
@@ -153,7 +153,7 @@ export function RegisterForm({ onSubmitSuccess, submitLabel }: RegisterFormProps
         if (step === 3) {
             const parsed = enderecoSchema.safeParse(formData);
             if (!parsed.success) {
-                setErrorMessage(parsed.error.issues[0]?.message || "Endereco invalido.");
+                setErrorMessage(parsed.error.issues[0]?.message || "Endereço inválido.");
                 return false;
             }
         }
@@ -201,7 +201,7 @@ export function RegisterForm({ onSubmitSuccess, submitLabel }: RegisterFormProps
                 }));
             }
         } catch {
-            setErrorMessage("Nao foi possivel consultar o CEP.");
+            setErrorMessage("Não foi possível consultar o CEP.");
         }
     };
 
@@ -337,7 +337,7 @@ export function RegisterForm({ onSubmitSuccess, submitLabel }: RegisterFormProps
                             <option value="">Selecione</option>
                             <option value="traumato-ortopedia">Traumato-Ortopedia</option>
                             <option value="neurofuncional">Neurofuncional</option>
-                            <option value="respiratoria">Respiratoria</option>
+                            <option value="respiratoria">Respiratória</option>
                             <option value="geriatria">Geriatria</option>
                             <option value="pediatria">Pediatria</option>
                             <option value="esportiva">Esportiva</option>

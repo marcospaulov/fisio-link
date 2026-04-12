@@ -1,12 +1,12 @@
 export const HEADER_CONTENT = {
     brandName: "FisioLink",
     actions: {
-        notificationsLabel: "Notificacoes",
+        notificationsLabel: "Notificações",
         openAuthLabel: "Entrar",
         userMenu: {
-            settingsLabel: "Configuracoes",
+            settingsLabel: "Configurações",
             logoutLabel: "Sair",
-            triggerAriaLabel: "Abrir menu do usuario",
+            triggerAriaLabel: "Abrir menu do usuário",
         },
     },
     authModal: {
@@ -14,7 +14,7 @@ export const HEADER_CONTENT = {
             title: "Entrar na sua conta",
             description: "Acesse sua agenda, mensagens e perfil em poucos segundos.",
             submitLabel: "Entrar",
-            switchPrompt: "Ainda nao tem conta?",
+            switchPrompt: "Ainda não tem conta?",
             switchLabel: "Criar conta",
         },
         register: {
@@ -30,15 +30,15 @@ export const HEADER_CONTENT = {
             password: "Senha",
             role: "Perfil",
             cpf: "CPF",
-            convenio: "Convenio medico (opcional)",
+            convenio: "Convênio médico (opcional)",
             cuidados: "Cuidados especiais",
-            crefito: "Numero do CREFITO",
+            crefito: "Número do CREFITO",
             especialidade: "Especialidade principal",
             raioAtendimento: "Raio de atendimento (km)",
-            valorSessao: "Valor da sessao",
+            valorSessao: "Valor da sessão",
             cep: "CEP",
             rua: "Rua",
-            numero: "Numero",
+            numero: "Número",
             bairro: "Bairro",
             cidade: "Cidade",
             estado: "Estado",
@@ -51,9 +51,9 @@ export const HEADER_CONTENT = {
         stepper: {
             account: "Conta",
             profile: "Perfil",
-            address: "Endereco",
-            review: "Revisao",
-            next: "Proximo",
+            address: "Endereço",
+            review: "Revisão",
+            next: "Próximo",
             back: "Voltar",
             create: "Concluir cadastro",
         },
@@ -62,18 +62,18 @@ export const HEADER_CONTENT = {
 
 export const HEADER_NAV_ITEMS = {
     guest: [
-        { href: "/", label: "Inicio" },
+        { href: "/", label: "Início" },
         { href: "/search", label: "Busca" },
     ],
     fisioterapeuta: [
-        { href: "/", label: "Inicio" },
+        { href: "/", label: "Início" },
         { href: "/dashboard", label: "Agenda" },
         { href: "/dashboard", label: "Dashboard" },
     ],
     paciente: [
-        { href: "/", label: "Inicio" },
+        { href: "/", label: "Início" },
         { href: "/search", label: "Busca" },
-        { href: "/dashboard", label: "Historico" },
+        { href: "/dashboard", label: "Histórico" },
     ],
 } as const;
 

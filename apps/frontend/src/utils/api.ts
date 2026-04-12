@@ -92,7 +92,7 @@ function joinSpecialties(value: unknown): string {
         }
     }
 
-    return asString(value) ?? "Especialidade nao informada";
+    return asString(value) ?? "Especialidade não informada";
 }
 
 function resolveName(record: UnknownRecord): string {
@@ -113,7 +113,7 @@ function resolveLocation(record: UnknownRecord): string {
         return `${city}, ${state}`;
     }
 
-    return city ?? state ?? asString(record.location) ?? "Localizacao nao informada";
+    return city ?? state ?? asString(record.location) ?? "Localização não informada";
 }
 
 export function getApiBaseUrl(): string {

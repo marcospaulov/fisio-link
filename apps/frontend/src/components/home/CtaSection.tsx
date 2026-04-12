@@ -17,7 +17,7 @@ export function CtaSection() {
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
           <Link
-            href="/cadastro"
+            href="/"
             className="group sticky inline-flex items-center gap-3 bg-brand-primary text-neutral-text-strong font-black px-10 py-5 rounded-2xl hover:bg-brand-primary-hover transition-all shadow-premium hover:shadow-hover hover:-translate-y-1"
           >
             {cta.buttonLabel}

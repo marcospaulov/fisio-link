@@ -8,11 +8,11 @@ export function HeroSection() {
   const { hero } = HOME_CONTENT;
 
   return (
-    <section className="relative min-h-[500px] flex items-center justify-center overflow-hidden bg-neutral-surface">
+    <section className="relative min-h-125 flex items-center justify-center overflow-hidden bg-neutral-surface">
       <div className="absolute inset-0 z-0 opacity-20">
         <Image src={hero.backgroundImage} alt={hero.imageAlt} fill className="object-cover" priority />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-b from-brand-primary/20 to-neutral-canvas z-0" />
+      <div className="absolute inset-0 bg-linear-to-b from-brand-primary/20 to-neutral-canvas z-0" />
 
       <div className="container mx-auto px-6 relative z-10 text-center">
         <h1 className="text-4xl md:text-6xl font-black text-neutral-text-strong mb-6 tracking-tight leading-tight font-sans">
@@ -30,7 +30,7 @@ export function HeroSection() {
             />
           </div>
           <Link
-            href="/busca"
+            href="/search"
             className="bg-brand-primary hover:bg-brand-primary-hover text-neutral-text-strong font-bold px-8 py-4 rounded-xl transition-all flex items-center justify-center gap-2 shadow-hover"
           >
             <MaterialIcon name="search" />

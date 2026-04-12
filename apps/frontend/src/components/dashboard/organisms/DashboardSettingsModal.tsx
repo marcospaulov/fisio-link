@@ -1,0 +1,499 @@
+"use client";
+
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { BadgeCheck, ClipboardList, House, UserRound } from "lucide-react";
+
+import Modal from "@/components/ui/Modal";
+import { HEADER_CONTENT } from "@/consts/header";
+import { useSettingsProfile } from "@/hooks/useSettingsProfile";
+
+type DashboardSettingsModalProps = {
+    open: boolean;
+    onClose: () => void;
+};
+
+type FormState = {
+    name: string;
+    email: string;
+    password: string;
+    role: "PACIENTE" | "FISIOTERAPEUTA";
+    cpf: string;
+    convenio: string;
+    cuidados: string;
+    crefito: string;
+    especialidade: string;
+    raioAtendimento: number;
+    valorSessao: string;
+    cep: string;
+    rua: string;
+    numero: string;
+    bairro: string;
+    cidade: string;
+    estado: string;
+    complemento: string;
+};
+
+const INITIAL_FORM: FormState = {
+    name: "",
+    email: "",
+    password: "",
+    role: "FISIOTERAPEUTA",
+    cpf: "",
+    convenio: "",
+    cuidados: "",
+    crefito: "",
+    especialidade: "",
+    raioAtendimento: 10,
+    valorSessao: "",
+    cep: "",
+    rua: "",
+    numero: "",
+    bairro: "",
+    cidade: "",
+    estado: "",
+    complemento: "",
+};
+
+const STEP_COUNT = 4;
+
+export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModalProps) {
+    const { profile, isLoading, error, isSaving, saveError, updateProfile } = useSettingsProfile();
+    const [form, setForm] = useState<FormState>(INITIAL_FORM);
+    const [successMessage, setSuccessMessage] = useState<string | null>(null);
+    const [step, setStep] = useState(1);
+    const [stepError, setStepError] = useState<string | null>(null);
+    const hasInitializedForOpenRef = useRef(false);
+
+    const labels = HEADER_CONTENT.authModal.fields;
+    const stepper = HEADER_CONTENT.authModal.stepper;
+    const roles = HEADER_CONTENT.authModal.roles;
+
+    useEffect(() => {
+        if (!open) {
+            hasInitializedForOpenRef.current = false;
+        }
+    }, [open]);
+
+    useEffect(() => {
+        if (!open || !profile || hasInitializedForOpenRef.current) {
+            return;
+        }
+
+        setForm({
+            name: profile.name || "",
+            email: profile.email || "",
+            password: "",
+            role: profile.role,
+            cpf: profile.cpf || "",
+            convenio: profile.convenio || "",
+            cuidados: profile.cuidados || "",
+            crefito: profile.crefito || "",
+            especialidade: profile.especialidade || "",
+            raioAtendimento: profile.raioAtendimento || INITIAL_FORM.raioAtendimento,
+            valorSessao: profile.valorSessao || "",
+            cep: profile.endereco?.cep || "",
+            rua: profile.endereco?.rua || "",
+            numero: profile.endereco?.numero || "",
+            bairro: profile.endereco?.bairro || "",
+            cidade: profile.endereco?.cidade || "",
+            estado: profile.endereco?.estado || "",
+            complemento: profile.endereco?.complemento || "",
+        });
+        setStep(1);
+        setStepError(null);
+        setSuccessMessage(null);
+        hasInitializedForOpenRef.current = true;
+    }, [open, profile]);
+
+    const isPaciente = useMemo(() => form.role === "PACIENTE", [form.role]);
+
+    const setField = <K extends keyof FormState>(field: K, value: FormState[K]) => {
+        setForm((current) => ({ ...current, [field]: value }));
+        setStepError(null);
+        setSuccessMessage(null);
+    };
+
+    const validateStep = (targetStep: number) => {
+        if (targetStep === 1) {
+            if (form.name.trim().length < 2) {
+                setStepError("Nome deve ter ao menos 2 caracteres.");
+                return false;
+            }
+
+            if (!form.email.includes("@")) {
+                setStepError("Informe um email valido.");
+                return false;
+            }
+        }
+
+        if (targetStep === 2) {
+            if (isPaciente) {
+                if (form.cpf.replace(/\D/g, "").length < 11) {
+                    setStepError("CPF invalido.");
+                    return false;
+                }
+            } else {
+                if (form.crefito.trim().length < 3) {
+                    setStepError("Informe o CREFITO.");
+                    return false;
+                }
+
+                if (form.especialidade.trim().length < 2) {
+                    setStepError("Informe a especialidade.");
+                    return false;
+                }
+
+                if (!Number.isFinite(form.raioAtendimento) || form.raioAtendimento < 1) {
+                    setStepError("Raio de atendimento deve ser maior que zero.");
+                    return false;
+                }
+
+                if (form.valorSessao.trim().length < 1) {
+                    setStepError("Informe o valor da sessao.");
+                    return false;
+                }
+            }
+        }
+
+        if (targetStep === 3) {
+            if (form.cep.replace(/\D/g, "").length < 8) {
+                setStepError("CEP invalido.");
+                return false;
+            }
+
+            if (!form.rua.trim() || !form.numero.trim() || !form.bairro.trim() || !form.cidade.trim() || !form.estado.trim()) {
+                setStepError("Preencha todos os campos obrigatorios de endereco.");
+                return false;
+            }
+        }
+
+        setStepError(null);
+        return true;
+    };
+
+    const handleStepChange = (targetStep: number) => {
+        if (targetStep === step) {
+            return;
+        }
+
+        if (targetStep < step) {
+            setStepError(null);
+            setStep(targetStep);
+            return;
+        }
+
+        for (let currentStep = 1; currentStep < targetStep; currentStep += 1) {
+            if (!validateStep(currentStep)) {
+                return;
+            }
+        }
+
+        setStep(targetStep);
+    };
+
+    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+
+        if (!validateStep(1) || !validateStep(2) || !validateStep(3)) {
+            return;
+        }
+
+        try {
+            await updateProfile({
+                name: form.name,
+                email: form.email,
+                password: form.password || undefined,
+                role: form.role,
+                cpf: form.cpf || undefined,
+                convenio: form.convenio || undefined,
+                cuidados: form.cuidados || undefined,
+                crefito: form.crefito || undefined,
+                especialidade: form.especialidade || undefined,
+                raioAtendimento: isPaciente ? undefined : form.raioAtendimento,
+                valorSessao: form.valorSessao || undefined,
+                endereco: {
+                    cep: form.cep || undefined,
+                    rua: form.rua || undefined,
+                    numero: form.numero || undefined,
+                    bairro: form.bairro || undefined,
+                    cidade: form.cidade || undefined,
+                    estado: form.estado || undefined,
+                    complemento: form.complemento || undefined,
+                },
+            });
+
+            setForm((current) => ({ ...current, password: "" }));
+            setSuccessMessage("Configuracoes atualizadas com sucesso.");
+        } catch {
+            setSuccessMessage(null);
+        }
+    };
+
+    const renderStep = () => {
+        if (step === 1) {
+            return (
+                <div className="grid gap-4 sm:grid-cols-2">
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong sm:col-span-2">
+                        <span>{labels.name}</span>
+                        <input
+                            value={form.name}
+                            onChange={(event) => setField("name", event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+                        />
+                    </label>
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong sm:col-span-2">
+                        <span>{labels.email}</span>
+                        <input
+                            type="email"
+                            value={form.email}
+                            onChange={(event) => setField("email", event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+                        />
+                    </label>
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong sm:col-span-2">
+                        <span>Nova senha (opcional)</span>
+                        <input
+                            type="password"
+                            value={form.password}
+                            onChange={(event) => setField("password", event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+                        />
+                    </label>
+                    <p className="text-xs text-neutral-text-muted sm:col-span-2">
+                        Perfil: {isPaciente ? roles.paciente : roles.fisioterapeuta}
+                    </p>
+                </div>
+            );
+        }
+
+        if (step === 2) {
+            return isPaciente ? (
+                <div className="grid gap-4">
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong">
+                        <span>{labels.cpf}</span>
+                        <input
+                            value={form.cpf}
+                            onChange={(event) => setField("cpf", event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+                        />
+                    </label>
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong">
+                        <span>{labels.convenio}</span>
+                        <input
+                            value={form.convenio}
+                            onChange={(event) => setField("convenio", event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+                        />
+                    </label>
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong">
+                        <span>{labels.cuidados}</span>
+                        <textarea
+                            value={form.cuidados}
+                            onChange={(event) => setField("cuidados", event.target.value)}
+                            className="min-h-24 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+                        />
+                    </label>
+                </div>
+            ) : (
+                <div className="grid gap-4 sm:grid-cols-2">
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong">
+                        <span>{labels.crefito}</span>
+                        <input
+                            value={form.crefito}
+                            onChange={(event) => setField("crefito", event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+                        />
+                    </label>
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong">
+                        <span>{labels.especialidade}</span>
+                        <input
+                            value={form.especialidade}
+                            onChange={(event) => setField("especialidade", event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+                        />
+                    </label>
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong">
+                        <span>{labels.raioAtendimento}</span>
+                        <input
+                            type="number"
+                            min={1}
+                            value={form.raioAtendimento}
+                            onChange={(event) => setField("raioAtendimento", Number(event.target.value) || 0)}
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+                        />
+                    </label>
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong">
+                        <span>{labels.valorSessao}</span>
+                        <input
+                            value={form.valorSessao}
+                            onChange={(event) => setField("valorSessao", event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+                        />
+                    </label>
+                </div>
+            );
+        }
+
+        if (step === 3) {
+            return (
+                <div className="grid gap-4 sm:grid-cols-2">
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong">
+                        <span>{labels.cep}</span>
+                        <input
+                            value={form.cep}
+                            onChange={(event) => setField("cep", event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+                        />
+                    </label>
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong">
+                        <span>{labels.rua}</span>
+                        <input
+                            value={form.rua}
+                            onChange={(event) => setField("rua", event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+                        />
+                    </label>
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong">
+                        <span>{labels.numero}</span>
+                        <input
+                            value={form.numero}
+                            onChange={(event) => setField("numero", event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+                        />
+                    </label>
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong">
+                        <span>{labels.bairro}</span>
+                        <input
+                            value={form.bairro}
+                            onChange={(event) => setField("bairro", event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+                        />
+                    </label>
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong">
+                        <span>{labels.cidade}</span>
+                        <input
+                            value={form.cidade}
+                            onChange={(event) => setField("cidade", event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+                        />
+                    </label>
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong">
+                        <span>{labels.estado}</span>
+                        <input
+                            value={form.estado}
+                            onChange={(event) => setField("estado", event.target.value)}
+                            className="w-full rounded-lg border border-neutral-border bg-white px-3 py-2"
+                        />
+                    </label>
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong sm:col-span-2">
+                        <span>{labels.complemento}</span>
+                        <input
+                            value={form.complemento}
+                            onChange={(event) => setField("complemento", event.target.value)}
+                            className="w-full rounded-lg border border-neutral-border bg-white px-3 py-2"
+                        />
+                    </label>
+                </div>
+            );
+        }
+
+        return (
+            <div className="space-y-3 text-sm text-neutral-text-strong">
+                <p><span className="font-semibold">Nome:</span> {form.name}</p>
+                <p><span className="font-semibold">Email:</span> {form.email}</p>
+                <p><span className="font-semibold">Perfil:</span> {isPaciente ? roles.paciente : roles.fisioterapeuta}</p>
+                {isPaciente ? (
+                    <>
+                        <p><span className="font-semibold">CPF:</span> {form.cpf}</p>
+                        <p><span className="font-semibold">Convenio:</span> {form.convenio || "-"}</p>
+                    </>
+                ) : (
+                    <>
+                        <p><span className="font-semibold">CREFITO:</span> {form.crefito}</p>
+                        <p><span className="font-semibold">Especialidade:</span> {form.especialidade}</p>
+                        <p><span className="font-semibold">Raio:</span> {form.raioAtendimento} km</p>
+                        <p><span className="font-semibold">Valor da sessao:</span> {form.valorSessao}</p>
+                    </>
+                )}
+                <p>
+                    <span className="font-semibold">Endereco:</span> {form.rua}, {form.numero} - {form.bairro}, {form.cidade}/{form.estado}
+                </p>
+            </div>
+        );
+    };
+
+    return (
+        <Modal
+            open={open}
+            onClose={onClose}
+            title="Configuracoes"
+            description="Atualize os dados do seu perfil sem sair do dashboard."
+            size="xl"
+            closeOnOverlayClick={false}
+            panelClassName="border border-slate-200"
+            contentClassName="bg-slate-50"
+        >
+            {isLoading ? (
+                <p className="text-sm text-neutral-text-muted">Carregando configuracoes...</p>
+            ) : error ? (
+                <p className="rounded-lg border border-status-error/30 bg-status-error/10 p-3 text-sm text-status-error">{error}</p>
+            ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                    <div className="grid grid-cols-2 gap-2 rounded-xl bg-white p-2 shadow-sm ring-1 ring-slate-200 sm:grid-cols-4">
+                        {[
+                            { label: stepper.account, icon: UserRound },
+                            { label: stepper.profile, icon: BadgeCheck },
+                            { label: stepper.address, icon: House },
+                            { label: stepper.review, icon: ClipboardList },
+                        ].map((item, index) => (
+                            <button
+                                key={item.label}
+                                type="button"
+                                onClick={() => handleStepChange(index + 1)}
+                                className={[
+                                    "flex items-center justify-center gap-2 rounded-lg border px-3 py-2 text-center text-xs font-semibold transition-colors",
+                                    step === index + 1
+                                        ? "border-brand-primary bg-brand-primary/10 text-brand-primary shadow-sm"
+                                        : "border-neutral-border bg-white text-neutral-text-muted hover:border-brand-primary/30 hover:text-brand-primary",
+                                ].join(" ")}
+                            >
+                                <item.icon className="h-4 w-4" aria-hidden="true" />
+                                {item.label}
+                            </button>
+                        ))}
+                    </div>
+
+                    <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+                        {renderStep()}
+                    </section>
+
+                    {stepError && (
+                        <p className="rounded-lg border border-status-error/30 bg-status-error/10 p-3 text-sm text-status-error">
+                            {stepError}
+                        </p>
+                    )}
+                    {saveError && (
+                        <p className="rounded-lg border border-status-error/30 bg-status-error/10 p-3 text-sm text-status-error">
+                            {saveError}
+                        </p>
+                    )}
+                    {successMessage && (
+                        <p className="rounded-lg border border-status-success/30 bg-status-success/10 p-3 text-sm text-status-success">
+                            {successMessage}
+                        </p>
+                    )}
+
+                    <div className="flex justify-end">
+                        <button
+                            type="submit"
+                            disabled={isSaving}
+                            className="rounded-lg bg-brand-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-primary-hover disabled:opacity-60"
+                        >
+                            {isSaving ? "Salvando..." : "Salvar"}
+                        </button>
+                    </div>
+                </form>
+            )}
+        </Modal>
+    );
+}

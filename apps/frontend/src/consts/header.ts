@@ -1,14 +1,13 @@
 export const HEADER_CONTENT = {
     brandName: "FisioLink",
-    navItems: [
-        { href: "/", label: "Inicio", isActive: true },
-        { href: "/dashboard", label: "Agenda" },
-        { href: "/dashboard", label: "Mensagens" },
-        { href: "/perfil", label: "Perfil" },
-    ],
     actions: {
         notificationsLabel: "Notificacoes",
         openAuthLabel: "Entrar",
+        userMenu: {
+            settingsLabel: "Configuracoes",
+            logoutLabel: "Sair",
+            triggerAriaLabel: "Abrir menu do usuario",
+        },
     },
     authModal: {
         login: {
@@ -29,8 +28,62 @@ export const HEADER_CONTENT = {
             name: "Nome completo",
             email: "Email",
             password: "Senha",
+            role: "Perfil",
+            cpf: "CPF",
+            convenio: "Convenio medico (opcional)",
+            cuidados: "Cuidados especiais",
+            crefito: "Numero do CREFITO",
+            especialidade: "Especialidade principal",
+            raioAtendimento: "Raio de atendimento (km)",
+            valorSessao: "Valor da sessao",
+            cep: "CEP",
+            rua: "Rua",
+            numero: "Numero",
+            bairro: "Bairro",
+            cidade: "Cidade",
+            estado: "Estado",
+            complemento: "Complemento (opcional)",
+        },
+        roles: {
+            paciente: "Paciente",
+            fisioterapeuta: "Fisioterapeuta",
+        },
+        stepper: {
+            account: "Conta",
+            profile: "Perfil",
+            address: "Endereco",
+            review: "Revisao",
+            next: "Proximo",
+            back: "Voltar",
+            create: "Concluir cadastro",
+        },
+        mockCredentials: {
+            title: "Credenciais mock para teste",
+            pacienteLabel: "Paciente",
+            fisioterapeutaLabel: "Fisioterapeuta",
         },
     },
 } as const;
 
-export type HeaderNavItem = (typeof HEADER_CONTENT.navItems)[number];
+export const HEADER_NAV_ITEMS = {
+    guest: [
+        { href: "/", label: "Inicio" },
+        { href: "/search", label: "Busca" },
+    ],
+    fisioterapeuta: [
+        { href: "/", label: "Inicio" },
+        { href: "/dashboard", label: "Agenda" },
+        { href: "/dashboard", label: "Dashboard" },
+    ],
+    paciente: [
+        { href: "/", label: "Inicio" },
+        { href: "/search", label: "Busca" },
+        { href: "/dashboard", label: "Historico" },
+    ],
+} as const;
+
+export type UserRole = "FISIOTERAPEUTA" | "PACIENTE";
+export type HeaderNavItem =
+    | (typeof HEADER_NAV_ITEMS.guest)[number]
+    | (typeof HEADER_NAV_ITEMS.fisioterapeuta)[number]
+    | (typeof HEADER_NAV_ITEMS.paciente)[number];

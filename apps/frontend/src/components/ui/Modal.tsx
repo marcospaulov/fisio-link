@@ -4,7 +4,6 @@ import {
     useEffect,
     useId,
     useRef,
-    useState,
     type MouseEvent,
     type ReactNode,
     type RefObject,
@@ -55,17 +54,13 @@ export default function Modal({
     contentClassName,
     initialFocusRef,
 }: ModalProps) {
-    const [mounted, setMounted] = useState(false);
     const dialogRef = useRef<HTMLDivElement | null>(null);
     const titleId = useId();
     const descriptionId = useId();
+    const isClient = typeof window !== 'undefined';
 
     useEffect(() => {
-        setMounted(true);
-    }, []);
-
-    useEffect(() => {
-        if (!open || !mounted) {
+        if (!open || !isClient) {
             return;
         }
 
@@ -90,7 +85,7 @@ export default function Modal({
             document.body.style.paddingRight = originalPaddingRight;
             previousActiveElement?.focus();
         };
-    }, [initialFocusRef, mounted, open]);
+    }, [initialFocusRef, isClient, open]);
 
     useEffect(() => {
         if (!open || !closeOnEscape) {
@@ -110,7 +105,7 @@ export default function Modal({
         };
     }, [closeOnEscape, onClose, open]);
 
-    if (!mounted || !open) {
+    if (!isClient || !open) {
         return null;
     }
 
@@ -125,7 +120,7 @@ export default function Modal({
     return createPortal(
         <div
             aria-hidden={false}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-sm sm:p-6"
+            className="fixed inset-0 z-100 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-sm sm:p-6"
             onClick={handleOverlayClick}
         >
             <div
@@ -136,7 +131,7 @@ export default function Modal({
                 aria-labelledby={title ? titleId : undefined}
                 aria-describedby={description ? descriptionId : undefined}
                 className={joinClasses(
-                    'relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-[2rem] border border-white/60 bg-neutral-canvas shadow-[0_30px_80px_rgba(15,23,42,0.18)]',
+                    'relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-4xl border border-white/60 bg-neutral-canvas shadow-[0_30px_80px_rgba(15,23,42,0.18)]',
                     sizeClasses[size],
                     panelClassName,
                 )}

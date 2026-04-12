@@ -1,6 +1,7 @@
-import { type FormEvent, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
-import { AuthInput } from "@/components/layout/Header/atoms/AuthInput";
+import { LoginForm } from "./LoginForm";
+import { RegisterForm } from "./RegisterForm";
 import Modal from "@/components/ui/Modal";
 import { HEADER_CONTENT } from "@/consts/header";
 
@@ -20,12 +21,12 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
 
   const isRegisterMode = mode === "register";
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-  };
-
   const handleToggleMode = () => {
     setMode((currentMode) => (currentMode === "login" ? "register" : "login"));
+  };
+
+  const handleSubmitSuccess = () => {
+    onClose();
   };
 
   return (
@@ -37,21 +38,11 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
       size="sm"
       contentClassName="space-y-6"
     >
-      <form className="space-y-4" onSubmit={handleSubmit}>
-        {isRegisterMode && (
-          <AuthInput id="name" label={HEADER_CONTENT.authModal.fields.name} type="text" />
-        )}
-
-        <AuthInput id="email" label={HEADER_CONTENT.authModal.fields.email} type="email" />
-        <AuthInput id="password" label={HEADER_CONTENT.authModal.fields.password} type="password" />
-
-        <button
-          type="submit"
-          className="w-full rounded-xl bg-brand-primary px-5 py-3 text-sm font-bold text-neutral-text-strong transition-colors hover:bg-brand-primary-hover"
-        >
-          {modalContent.submitLabel}
-        </button>
-      </form>
+      {isRegisterMode ? (
+        <RegisterForm onSubmitSuccess={handleSubmitSuccess} submitLabel={modalContent.submitLabel} />
+      ) : (
+        <LoginForm onSubmitSuccess={handleSubmitSuccess} submitLabel={modalContent.submitLabel} />
+      )}
 
       <p className="text-center text-sm text-neutral-text-muted">
         {modalContent.switchPrompt}{" "}

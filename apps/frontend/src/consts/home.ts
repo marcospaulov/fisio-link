@@ -9,6 +9,13 @@ export const HOME_CONTENT = {
     },
     subtitle:
       "Conectamos voce aos fisioterapeutas mais qualificados da sua regiao para um atendimento personalizado e eficiente.",
+    infoCard: {
+      title: "Atendimento confiavel, com foco em resultado real.",
+      descriptionLine1:
+        "Na FisioLink, cada jornada de recuperacao e acompanhada com criterios tecnicos, cuidado humano e transparencia em cada etapa do tratamento.",
+      descriptionLine2:
+        "Se voce e profissional, organize sua rotina e fortalezca sua presenca digital. Se voce e paciente, encontre o suporte ideal para evoluir com seguranca.",
+    },
     searchPlaceholder: "CEP ou Endereco para atendimento",
     searchButtonLabel: "Buscar Fisioterapeuta",
   },

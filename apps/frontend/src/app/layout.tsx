@@ -1,9 +1,7 @@
-import { ClerkProvider } from "@clerk/nextjs";
-import { ptBR } from "@clerk/localizations";
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
-import OnboardingCheck from "@/components/auth/OnboardingCheck";
+
 
 const inter = Inter({
   variable: "--font-inter",
@@ -26,36 +24,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider 
-      localization={ptBR}
-      appearance={{
-        variables: {
-          colorPrimary: "#00E5D1",
-          colorBackground: "#FFFFFF",
-          colorText: "#1E293B",
-          colorInputBackground: "#F8FAFC",
-          colorInputText: "#1E293B",
-          borderRadius: "12px",
-          fontFamily: "var(--font-sans)",
-        },
-        elements: {
-          card: "shadow-premium border-none",
-          navbar: "hidden",
-          headerTitle: "text-brand-primary font-bold",
-          formButtonPrimary: "bg-brand-primary hover:bg-brand-primary-hover transition-all shadow-soft",
-          footerActionLink: "text-brand-primary hover:text-brand-primary-hover",
-        }
-      }}
+    <html
+      lang="pt-BR"
+      className={`${inter.variable} ${outfit.variable} h-full antialiased`}
     >
-      <html
-        lang="pt-BR"
-        className={`${inter.variable} ${outfit.variable} h-full antialiased`}
-      >
-        <body className="min-h-full flex flex-col font-sans bg-background text-foreground">
-          <OnboardingCheck />
-          {children}
-        </body>
-      </html>
-    </ClerkProvider>
+      <body className="min-h-full flex flex-col font-sans bg-background text-foreground">
+
+        {children}
+      </body>
+    </html>
   );
 }

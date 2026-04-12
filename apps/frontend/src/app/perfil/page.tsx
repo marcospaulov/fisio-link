@@ -9,13 +9,13 @@ export default function Perfil() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
         {/* Profile Header Section */}
         <div className="relative mb-8 bg-neutral-canvas rounded-xl overflow-hidden shadow-sm border border-neutral-border">
-          <div 
+          <div
             className="h-48 w-full bg-gradient-to-r from-brand-primary to-brand-accent bg-cover bg-center"
             style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuDaBzhOon2b2_rP9-YARfnu5X9C8QSMicjw_wREifnjngVnYMmgbb1qAhEj3v2ODghe-ktYU7fMdGRkcOfoNpD-NYD14xRKpqbfHn57-nSdrbSYZb-Fm1X9mrovSG5gXc70t3Yx6QoC0zhyTR4DMHOJ0CzaRuzZjgX0A8mCZ-JbkowJZ-OwoxxH-W1VpTt1WPMGkV9UC7Og6lRAJv7QRQSyTqmv_XVDlOynd6Vnu9aqTSmJ6tJ_2VwFCMjMR68mjwyBne4YxCSOytvw')" }}
           ></div>
           <div className="px-8 pb-8 flex flex-col md:flex-row items-end -mt-12 gap-6 relative">
             <div className="relative w-40 h-40">
-              <Image 
+              <Image
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvtHGMTpzmOAirxuk1KOjmt5bgWPDeNRYV5rZ8BXhs4IJUmdcwJavpYjjqM7sZDrwHcdriafByUOk_dcQ63GrOhZiH9d5qJO9Wzz8c0g0B5xVPEXsFFZ2NJP5Uqe1TNXmSzWNd_lAYVtfknj_A36kfbTOB1-ZEV2dEC_7muJpj3nFclqRRIWgA9O945OQjbQ31FnvgN-3MrEb9YCkUIsbMhxF65L-49osl75ObFJUnoMiz_drUdZyEHA5B2n9kwWh9gS9ZAwF6a_O5"
                 alt="Avatar do fisioterapeuta"
                 fill
@@ -26,7 +26,7 @@ export default function Perfil() {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-text-strong">CREFITO Verificado</span>
               </div>
             </div>
-            
+
             <div className="flex-1 pb-2 w-full text-center md:text-left mt-16 md:mt-0">
               <h1 className="text-3xl font-extrabold text-neutral-text-strong font-sans">Dr. Ricardo Menezes</h1>
               <p className="text-brand-primary font-medium">Fisioterapeuta Esportivo & Reabilitação</p>
@@ -39,7 +39,7 @@ export default function Perfil() {
                 </span>
               </div>
             </div>
-            
+
             <div className="flex gap-3 mb-2 w-full md:w-auto">
               <button className="w-full md:w-auto px-6 py-2.5 bg-brand-primary hover:bg-brand-primary-hover text-neutral-text-strong rounded-lg font-bold transition-all shadow-md flex items-center justify-center gap-2">
                 <span className="material-symbols-outlined">chat</span> Mensagem
@@ -50,7 +50,7 @@ export default function Perfil() {
 
         {/* Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
+
           {/* Left Column: Bio & Info */}
           <div className="lg:col-span-7 space-y-6">
             <section className="bg-neutral-canvas p-8 rounded-xl shadow-sm border border-neutral-border">
@@ -61,7 +61,7 @@ export default function Perfil() {
               <p className="text-neutral-text-muted leading-relaxed">
                 Especialista em Fisioterapia Esportiva com mais de 10 anos de experiência no tratamento de atletas de alto rendimento e reabilitação pós-operatória. Focado em terapias manuais avançadas e técnicas de recovery personalizadas para cada paciente.
               </p>
-              
+
               <div className="grid grid-cols-2 gap-4 mt-6">
                 <div className="p-4 bg-neutral-surface rounded-lg">
                   <span className="text-xs font-bold text-neutral-text-muted uppercase">Especialidade</span>
@@ -73,7 +73,7 @@ export default function Perfil() {
                 </div>
               </div>
             </section>
-            
+
             <section className="bg-neutral-canvas p-8 rounded-xl shadow-sm border border-neutral-border">
               <h2 className="text-xl font-bold mb-4 flex items-center gap-2 text-neutral-text-strong">
                 <span className="material-symbols-outlined text-brand-primary">list_alt</span>
@@ -95,7 +95,7 @@ export default function Perfil() {
               </ul>
             </section>
           </div>
-          
+
           {/* Right Column: Booking Widget */}
           <div className="lg:col-span-5">
             <div className="sticky top-24 bg-neutral-canvas rounded-xl shadow-premium border-t-4 border-brand-primary p-6 overflow-hidden">
@@ -103,7 +103,7 @@ export default function Perfil() {
                 <span className="material-symbols-outlined text-brand-primary">calendar_today</span>
                 Agendar Atendimento
               </h2>
-              
+
               {/* Calendar Selector Placeholder */}
               <div className="mb-6">
                 <div className="flex items-center justify-between mb-4">
@@ -134,7 +134,7 @@ export default function Perfil() {
                   <button className="h-9 w-full flex items-center justify-center rounded-lg text-sm text-neutral-border cursor-not-allowed" disabled>30</button>
                 </div>
               </div>
-              
+
               {/* Time Slots Chips */}
               <div className="mb-8">
                 <label className="block text-xs font-bold text-neutral-text-muted uppercase mb-3">Horários disponíveis</label>
@@ -147,7 +147,7 @@ export default function Perfil() {
                   <button className="py-2 px-3 text-sm font-medium bg-neutral-surface text-neutral-border rounded-lg cursor-not-allowed" disabled>18:30</button>
                 </div>
               </div>
-              
+
               {/* WhatsApp CTA */}
               <button className="w-full bg-[#25D366] hover:bg-[#20bd5c] text-white py-4 rounded-xl font-bold flex items-center justify-center gap-3 shadow-lg hover:shadow-xl transition-all active:scale-95">
                 <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">

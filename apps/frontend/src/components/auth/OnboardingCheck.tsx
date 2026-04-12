@@ -1,6 +1,5 @@
 'use client';
 
-import { useUser, useAuth } from "@clerk/nextjs";
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect } from "react";
 
@@ -9,8 +8,7 @@ import { useEffect } from "react";
  * Se não possuir, e não estiver em uma rota permitida, redireciona para /cadastro.
  */
 export default function OnboardingCheck() {
-  const { user, isLoaded, isSignedIn } = useUser();
-  const { getToken } = useAuth();
+
   const router = useRouter();
   const pathname = usePathname();
 

@@ -9,7 +9,7 @@ export default function Busca() {
       <main className="flex-1 bg-neutral-surface min-h-screen">
         <div className="p-8 max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-8">
-            
+
             {/* Filters Sidebar (Left Column) */}
             <aside className="w-full lg:w-72 flex-shrink-0 space-y-8">
               <div>
@@ -17,7 +17,7 @@ export default function Busca() {
                   <span className="material-symbols-outlined text-brand-primary">tune</span>
                   Filtros
                 </h3>
-                
+
                 {/* Especialidade */}
                 <div className="mb-6">
                   <label className="block text-xs font-bold text-neutral-text-muted uppercase tracking-wider mb-3">Especialidade</label>
@@ -30,7 +30,7 @@ export default function Busca() {
                     ))}
                   </div>
                 </div>
-                
+
                 {/* Preço */}
                 <div className="mb-6">
                   <label className="block text-xs font-bold text-neutral-text-muted uppercase tracking-wider mb-3">Preço por Sessão</label>
@@ -86,7 +86,7 @@ export default function Busca() {
                 {/* Professional Card 1 */}
                 <article className="bg-neutral-canvas rounded-2xl border border-neutral-border p-5 flex flex-col sm:flex-row gap-6 hover:shadow-premium hover:border-brand-primary/30 transition-all group">
                   <div className="relative w-full sm:w-32 h-48 sm:h-32 flex-shrink-0">
-                    <Image 
+                    <Image
                       src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR0ZXP2IXFPJ3SaTSMJY9Lpq41j7vruWRt-oQGIIBQs6YIdHHD4aDpKSFKOGXFYwcQLBrf1nVUM6TTMKtU8BdeggDt50_drAKK8ULXAAqCFClu4lh0fLGI_UWHrZV2ebST5e0j_jEvF2KO5eLBSe7V8sa2wKKp56X9m159WckMzUZmC_50rVtQatMTH6hf2eZ3znIT6p1GH4DK8LFV0B-yIPMfy9V6kJnBvXz9DvIJhbovdQs9lg99efTBE0Xadpj10E-i-ggCOnmE"
                       alt="Foto da Dr. Juliana"
                       fill
@@ -109,7 +109,7 @@ export default function Busca() {
                         <p className="text-xs text-neutral-text-muted">8.2 km de distância</p>
                       </div>
                     </div>
-                    
+
                     <div className="mt-4 flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
                       <div className="flex flex-wrap gap-4">
                         <div className="bg-neutral-surface px-3 py-1.5 rounded-lg text-xs">
@@ -131,7 +131,7 @@ export default function Busca() {
                 {/* Professional Card 2 */}
                 <article className="bg-neutral-canvas rounded-2xl border border-neutral-border p-5 flex flex-col sm:flex-row gap-6 hover:shadow-premium hover:border-brand-primary/30 transition-all group">
                   <div className="relative w-full sm:w-32 h-48 sm:h-32 flex-shrink-0">
-                    <Image 
+                    <Image
                       src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp6rirp39WvZIR8Tla5NujmpdF4uNA94tpYjOfa8jGJnOZ6D2k2TxKhx2b4GoUXi5X8QUTTh7jeb_2e0JwXcWITaDGiH-0H3X4w4ieJO-q1soglC6N0_SFTpHVw_pJq1LK58M6LswKLmSGhnpTZTG99DKufxz0D7X9-BusYAjryQayjEWcIwyveE_QdQt6iz1pISw1WfmXnMyEDtVTQVMQXMvI6Z-xyXM8PAWAlQ0uvdzoJirySYPKgqIOSpYBi2nLnCT7sjFVwhEQ"
                       alt="Foto do Dr. Roberto"
                       fill
@@ -153,7 +153,7 @@ export default function Busca() {
                         <p className="text-xs text-neutral-text-muted">12.5 km de distância</p>
                       </div>
                     </div>
-                    
+
                     <div className="mt-4 flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
                       <div className="flex flex-wrap gap-4">
                         <div className="bg-neutral-surface px-3 py-1.5 rounded-lg text-xs">

@@ -8,7 +8,7 @@ import { HEADER_CONTENT } from "@/consts/header";
 
 const loginSchema = z.object({
     email: z.email({ message: "E-mail inválido" }),
-    password: z.string().min(6, { message: "Mínimo de 6 caracteres" }),
+    password: z.string().min(6, { message: "A senha deve ter no mínimo 6 caracteres" }),
 });
 
 type LoginFields = z.infer<typeof loginSchema>;
@@ -24,9 +24,12 @@ export function LoginForm({ onSubmitSuccess, submitLabel }: LoginFormProps) {
         register,
         handleSubmit,
         setError,
+        clearErrors,
         formState: { errors, isSubmitting },
     } = useForm<LoginFields>({
         resolver: zodResolver(loginSchema),
+        mode: "onTouched",
+        reValidateMode: "onChange",
     });
 
     const onSubmit = async (data: LoginFields) => {
@@ -46,14 +49,26 @@ export function LoginForm({ onSubmitSuccess, submitLabel }: LoginFormProps) {
                 label={HEADER_CONTENT.authModal.fields.email}
                 type="email"
                 error={errors.email?.message}
-                {...register("email")}
+                {...register("email", {
+                    onChange: () => {
+                        if (errors.root?.message) {
+                            clearErrors("root");
+                        }
+                    },
+                })}
             />
             <AuthInput
                 id="password"
                 label={HEADER_CONTENT.authModal.fields.password}
                 type="password"
                 error={errors.password?.message}
-                {...register("password")}
+                {...register("password", {
+                    onChange: () => {
+                        if (errors.root?.message) {
+                            clearErrors("root");
+                        }
+                    },
+                })}
             />
 
             {errors.root?.message ? (

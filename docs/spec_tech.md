@@ -114,103 +114,53 @@ Ao utilizar IA para auxiliar na geração de código para este projeto, as segui
 1. **Contexto de Arquitetura**: "Você é um desenvolvedor Node.js Sênior trabalhando em um Monolito Modular utilizando NestJS e TypeScript."
 2. **Padrão de Código**: Exija o uso estrito de tipagem, classes DTO com decorators do `class-validator`, e injeção de dependências limpa através de construtores.
 3. **Tratamento de Erros**: Instrua a IA a criar e utilizar Custom Exception Filters do NestJS (`@Catch()`) para tratamento padronizado de exceções HTTP.
-4. **Persistência**: Peça para gerar o schema do Prisma (ou Entidades do TypeORM) considerando os relacionamentos e índices corretos para geolocalização.
-5. **Segurança e Testes**: Todo serviço gerado deve incluir arquivos de teste `*.spec.ts` utilizando o Jest e as ferramentas de teste do `@nestjs/testing`.
+4. **Persistência**: Peça para gerar o schema do Prisma (ou Entidades do TypeORM) considerando os relacionamentos e índices corretos para geolocalizaç�## Modelo de Banco de Dados (Atualizado V2)
 
+A arquitetura de dados utiliza o Supabase como fonte da verdade para dados transacionais e de negócio, enquanto o Clerk atua apenas como Identity Provider.
 
-## Modelo de Banco de Dados (Atualizado)
+### Entidades Principais
 
+#### USUARIO
+- `id_usuario`: PK (Int, Autoincrement)
+- `clerk_id`: Unique (Varchar) - Referência ao ID do Clerk
+- `email`: Unique (Varchar)
+- `nome`: (Varchar)
+- `telefone`: (Varchar, opcional)
+- `id_endereco`: FK -> ENDERECO.id_endereco (opcional)
+- `role`: Enum (PACIENTE, FISIOTERAPEUTA, ADMIN)
+- `created_at`, `updated_at`
 
-PROPOSTA DE BANCO (RELACIONAL)
+#### ENDERECO
+- `id_endereco`: PK (Int, Autoincrement)
+- `pais`, `estado`, `cidade`, `rua`, `numero`, `bairro`, `cep`
+- `complemento`, `latitude`, `longitude`
 
-USUARIO {
-	id (pk, varchar) // Clerk User ID
-	email (unique, not null)
-	nome (not null)
-	data_nascimento (date)
-	telefone
-	role (enum: PACIENTE, FISIOTERAPEUTA, ADMIN)
-	created_at
-	updated_at
-}
+#### FISIOTERAPEUTA
+- `id_fisioterapeuta`: PK (Int, Autoincrement)
+- `id_usuario`: FK -> USUARIO.id_usuario (Unique)
+- `crefito`: Unique (Varchar)
+- `valor_atendimento`: Decimal(10,2)
+- `raio_atendimento`: Int
+- `especialidade`: (Varchar)
 
-// Nota: Detalhes sensíveis e específicos de perfil como CPF, CREFITO e valor do atendimento
-// são gerenciados primeiramente pelo Identity Provider (Clerk) utilizando a propriedade unsafeMetadata.
+#### PACIENTE
+- `id_paciente`: PK (Int, Autoincrement)
+- `id_usuario`: FK -> USUARIO.id_usuario (Unique)
+- `cpf`: Unique (Varchar)
+- `convenio`: (Varchar)
+- `descricao`: (Text)
 
-FISIOTERAPEUTA_CERTIFICACAO {
-	id (pk, uuid)
-	usuario_id (fk -> USUARIO.id, not null) // Refere-se apenas a usuários com role FISIOTERAPEUTA
-	nome (not null)
-	instituicao
-	data_emissao
-}
+### Regras de Negócio e Constraints
+1. **Unicidade**: O `clerk_id` garante o vínculo seguro entre a autenticação externa e o banco local.
+2. **Separação de Preocupações**: O Clerk armazena apenas `nome`, `email` e `role` (para performance de rotas no front). Todos os dados profissionais e de saúde residem exclusivamente no Supabase.
+3. **Relacionamentos**: `Usuario` possui um relacionamento 1:1 opcional com `Fisioterapeuta` ou `Paciente`.
+4. **Endereçamento**: Um `Usuario` possui um `id_endereco` que aponta para a tabela central de endereços.
 
-FISIOTERAPEUTA_DISPONIBILIDADE {
-	id (pk, uuid)
-	usuario_id (fk -> USUARIO.id, not null) // Refere-se apenas a usuários com role FISIOTERAPEUTA
-	dia_semana (0-6)
-	hora_inicio
-	hora_fim
-}
-
-ENDERECO {
-	id (pk, uuid)
-	pais
-	estado
-	cidade
-	rua
-	numero
-	bairro
-	cep
-	complemento
-	latitude
-	longitude
-}
-
-AGENDA {
-	id (pk, uuid)
-	paciente_id (fk -> USUARIO.id, not null) // User com role PACIENTE
-	fisioterapeuta_id (fk -> USUARIO.id, not null) // User com role FISIOTERAPEUTA
-	endereco_id (fk -> ENDERECO.id)
-	descricao_atendimento
-	data_hora_inicio (not null)
-	data_hora_fim (not null)
-	status (SOLICITADO | CONFIRMADO | CONCLUIDO | CANCELADO)
-	origem_endereco_snapshot (json, opcional)
-	created_at
-	updated_at
-}
-
-ATENDIMENTO {
-	id (pk, uuid)
-	agenda_id (fk -> AGENDA.id, unique, not null)
-	valor (not null)
-	aprovado (boolean)
-	status_pagamento (PENDENTE | APROVADO | ESTORNADO)
-	observacoes
-	realizado_em
-	created_at
-	updated_at
-}
-
-AVALIACAO {
-	id (pk, uuid)
-	atendimento_id (fk -> ATENDIMENTO.id, unique, not null)
-	paciente_id (fk -> USUARIO.id, not null)
-	fisioterapeuta_id (fk -> USUARIO.id, not null)
-	nota (1..5, not null)
-	descricao
-	created_at
-}
-
-REGRAS E CONSTRAINTS
-1) Relacao N:N entre Pacientes e Fisioterapeutas ocorre por AGENDA usando o ID do USUARIO.
-2) UNIQUE: USUARIO.email. O IdP (Clerk) lida com a unicidade de CPF e CREFITO através do metadata validation ou hooks prévios.
-3) CHECK: AVALIACAO.nota between 1 and 5.
-4) CHECK: AGENDA.data_hora_fim > AGENDA.data_hora_inicio.
-5) CHECK: ATENDIMENTO.valor >= 0. (Raio e valor do fisio são referenciados primariamente no metadado do Clerk).
-6) Indices sugeridos:
-	 - AGENDA(fisioterapeuta_id, data_hora_inicio)
+### Fluxo de Onboarding
+1. **Webhook**: No `user.created` do Clerk, o backend cria o registro em `USUARIO`.
+2. **Seleção de Perfil**: O usuário escolhe o papel, o backend atualiza a `role` em `USUARIO` e (redundantemente) no Clerk.
+3. **Dados Adicionais**: O frontend envia dados de perfil e endereço via API REST, que são salvos nas tabelas correspondentes e vinculados ao `id_usuario`.
+ora_inicio)
 	 - AGENDA(paciente_id, data_hora_inicio)
 	 - AGENDA(status, data_hora_inicio)
 7) Regra de negocio: impedir sobreposicao de horarios para o mesmo fisioterapeuta.

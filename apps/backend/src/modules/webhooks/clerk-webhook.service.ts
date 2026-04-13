@@ -35,14 +35,8 @@ export class ClerkWebhookService {
 
   async handleUserEvent(eventType: string, payload: ClerkUserPayload) {
     if (eventType === 'user.created' || eventType === 'user.updated') {
-      const {
-        id,
-        email_addresses,
-        first_name,
-        last_name,
-        public_metadata,
-        unsafe_metadata,
-      } = payload;
+      const { id, email_addresses, first_name, last_name, public_metadata } =
+        payload;
 
       const email =
         email_addresses && email_addresses.length > 0
@@ -66,61 +60,23 @@ export class ClerkWebhookService {
         }
       }
 
-      // Extrai dados profissionais do unsafe_metadata
-      const crefito = unsafe_metadata?.crefito || null;
-      const especialidade = unsafe_metadata?.especialidade || null;
-      const raioAtendimento = unsafe_metadata?.raioAtendimento
-        ? Number(unsafe_metadata.raioAtendimento)
-        : null;
-
-      // Extrai dados de paciente do unsafe_metadata
-      const cpf = unsafe_metadata?.cpf || null;
-      const convenio = unsafe_metadata?.convenio || null;
-      const cuidadosEspeciais = unsafe_metadata?.cuidados || null;
-
-      // Converte valorSessao para number para o Prisma Decimal de forma robusta
-      let valorSessao = null;
-      if (unsafe_metadata?.valorSessao) {
-        const valueStr = String(unsafe_metadata.valorSessao)
-          .replace(',', '.')
-          .trim();
-        const parsed = parseFloat(valueStr);
-        if (!isNaN(parsed)) {
-          valorSessao = parsed;
-        }
-      }
-
-      await this.prisma.user.upsert({
-        where: { id },
+      await this.prisma.usuario.upsert({
+        where: { clerkId: id },
         update: {
           email,
           nome,
           role,
-          crefito,
-          especialidade,
-          raioAtendimento,
-          valorSessao,
-          cpf,
-          convenio,
-          cuidadosEspeciais,
         },
         create: {
-          id,
+          clerkId: id,
           email,
           nome,
           role,
-          crefito,
-          especialidade,
-          raioAtendimento,
-          valorSessao,
-          cpf,
-          convenio,
-          cuidadosEspeciais,
         },
       });
 
       this.logger.log(
-        `User ${id} (${email}) upserted successfully with role ${role}`,
+        `User ${id} (${email}) synced successfully with role ${role}`,
       );
     } else {
       this.logger.log(`Event type ${eventType} ignored`);

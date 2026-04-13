@@ -120,22 +120,47 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
-exports.Prisma.UserScalarFieldEnum = {
-  id: 'id',
+exports.Prisma.UsuarioScalarFieldEnum = {
+  idUsuario: 'idUsuario',
+  clerkId: 'clerkId',
   email: 'email',
   nome: 'nome',
-  dataNascimento: 'dataNascimento',
   telefone: 'telefone',
+  idEndereco: 'idEndereco',
   role: 'role',
-  crefito: 'crefito',
-  especialidade: 'especialidade',
-  raioAtendimento: 'raioAtendimento',
-  valorSessao: 'valorSessao',
-  cpf: 'cpf',
-  convenio: 'convenio',
-  cuidadosEspeciais: 'cuidadosEspeciais',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.EnderecoScalarFieldEnum = {
+  idEndereco: 'idEndereco',
+  pais: 'pais',
+  estado: 'estado',
+  cidade: 'cidade',
+  rua: 'rua',
+  numero: 'numero',
+  bairro: 'bairro',
+  cep: 'cep',
+  complemento: 'complemento',
+  latitude: 'latitude',
+  longitude: 'longitude'
+};
+
+exports.Prisma.FisioterapeutaScalarFieldEnum = {
+  idFisioterapeuta: 'idFisioterapeuta',
+  idUsuario: 'idUsuario',
+  crefito: 'crefito',
+  valorAtendimento: 'valorAtendimento',
+  raioAtendimento: 'raioAtendimento',
+  especialidade: 'especialidade'
+};
+
+exports.Prisma.PacienteScalarFieldEnum = {
+  idPaciente: 'idPaciente',
+  idUsuario: 'idUsuario',
+  cpf: 'cpf',
+  convenio: 'convenio',
+  descricao: 'descricao'
 };
 
 exports.Prisma.SortOrder = {
@@ -159,7 +184,10 @@ exports.UserRole = exports.$Enums.UserRole = {
 };
 
 exports.Prisma.ModelName = {
-  User: 'User'
+  Usuario: 'Usuario',
+  Endereco: 'Endereco',
+  Fisioterapeuta: 'Fisioterapeuta',
+  Paciente: 'Paciente'
 };
 
 /**

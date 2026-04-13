@@ -6,6 +6,7 @@ import { HealthModule } from './modules/health/health.module';
 import { PrismaModule } from './modules/prisma/prisma.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { WebhooksModule } from './modules/webhooks/webhooks.module';
+import { UsersModule } from './modules/users/users.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { WebhooksModule } from './modules/webhooks/webhooks.module';
     AuthModule,
     HealthModule,
     WebhooksModule,
+    UsersModule,
   ],
   controllers: [AppController],
   providers: [AppService],

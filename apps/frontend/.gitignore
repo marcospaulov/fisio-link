@@ -43,5 +43,8 @@ next-env.d.ts
 .vercel
 .env*.local
 
+api
+mocks
+
 # clerk configuration (can include secrets)
 /.clerk/

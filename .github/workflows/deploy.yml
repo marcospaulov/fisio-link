@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - develop
 
 # Define variáveis de ambiente globais para o workflow
 env:

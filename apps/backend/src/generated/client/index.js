@@ -39,11 +39,11 @@ exports.Prisma = Prisma
 exports.$Enums = {}
 
 /**
- * Prisma Client JS version: 7.6.0
+ * Prisma Client JS version: 7.7.0
  * Query Engine version: 75cbdc1eb7150937890ad5465d861175c6624711
  */
 Prisma.prismaVersion = {
-  client: "7.6.0",
+  client: "7.7.0",
   engine: "75cbdc1eb7150937890ad5465d861175c6624711"
 }
 
@@ -167,7 +167,7 @@ exports.Prisma.ModelName = {
  */
 const config = {
   "previewFeatures": [],
-  "clientVersion": "7.6.0",
+  "clientVersion": "7.7.0",
   "engineVersion": "75cbdc1eb7150937890ad5465d861175c6624711",
   "activeProvider": "postgresql",
   "inlineSchema": "generator client {\n  provider = \"prisma-client-js\"\n  output   = \"../src/generated/client\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nenum UserRole {\n  PACIENTE\n  FISIOTERAPEUTA\n  ADMIN\n}\n\nmodel Usuario {\n  idUsuario  Int      @id @default(autoincrement()) @map(\"id_usuario\")\n  clerkId    String   @unique @map(\"clerk_id\")\n  email      String   @unique\n  nome       String\n  telefone   String?\n  idEndereco Int?     @map(\"id_endereco\")\n  role       UserRole @default(PACIENTE)\n\n  endereco       Endereco?       @relation(fields: [idEndereco], references: [idEndereco])\n  fisioterapeuta Fisioterapeuta?\n  paciente       Paciente?\n\n  createdAt DateTime @default(now()) @map(\"created_at\")\n  updatedAt DateTime @updatedAt @map(\"updated_at\")\n\n  @@map(\"usuarios\")\n}\n\nmodel Endereco {\n  idEndereco  Int     @id @default(autoincrement()) @map(\"id_endereco\")\n  pais        String  @default(\"Brasil\")\n  estado      String\n  cidade      String\n  rua         String\n  numero      String\n  bairro      String\n  cep         String\n  complemento String?\n  latitude    Float?\n  longitude   Float?\n\n  usuarios Usuario[]\n\n  @@map(\"enderecos\")\n}\n\nmodel Fisioterapeuta {\n  idFisioterapeuta Int      @id @default(autoincrement()) @map(\"id_fisioterapeuta\")\n  idUsuario        Int      @unique @map(\"id_usuario\")\n  crefito          String   @unique\n  valorAtendimento Decimal? @map(\"valor_atendimento\") @db.Decimal(10, 2)\n  raioAtendimento  Int?     @map(\"raio_atendimento\")\n  especialidade    String?\n\n  usuario Usuario @relation(fields: [idUsuario], references: [idUsuario], onDelete: Cascade)\n\n  @@map(\"fisioterapeutas\")\n}\n\nmodel Paciente {\n  idPaciente Int     @id @default(autoincrement()) @map(\"id_paciente\")\n  idUsuario  Int     @unique @map(\"id_usuario\")\n  cpf        String? @unique\n  convenio   String?\n  descricao  String?\n\n  usuario Usuario @relation(fields: [idUsuario], references: [idUsuario], onDelete: Cascade)\n\n  @@map(\"pacientes\")\n}\n"

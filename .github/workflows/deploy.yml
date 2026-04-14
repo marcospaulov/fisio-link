@@ -15,7 +15,63 @@ env:
   VERCEL_PROJECT_ID_FRONT: ${{ secrets.VERCEL_PROJECT_ID_FRONT }}
 
 jobs:
+  # ============================================================
+  # Etapa de Infraestrutura: Terraform
+  # Valida, planeja e aplica a infraestrutura como código
+  # ============================================================
+  terraform:
+    name: Terraform IaC
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/terraform
+    env:
+      TF_VAR_vercel_api_token: ${{ secrets.TF_VAR_VERCEL_API_TOKEN }}
+      TF_VAR_vercel_team_id: ${{ secrets.TF_VAR_VERCEL_TEAM_ID }}
+      TF_VAR_supabase_access_token: ${{ secrets.TF_VAR_SUPABASE_ACCESS_TOKEN }}
+      TF_VAR_supabase_organization_id: ${{ secrets.TF_VAR_SUPABASE_ORGANIZATION_ID }}
+      TF_VAR_supabase_db_password: ${{ secrets.TF_VAR_SUPABASE_DB_PASSWORD }}
+      TF_VAR_clerk_publishable_key: ${{ secrets.TF_VAR_CLERK_PUBLISHABLE_KEY }}
+      TF_VAR_clerk_secret_key: ${{ secrets.TF_VAR_CLERK_SECRET_KEY }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '~1.9'
+
+      - name: Terraform Init
+        run: terraform init
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive
+        continue-on-error: true # Não bloqueia, apenas reporta
+
+      - name: Terraform Validate
+        run: terraform validate
+
+      - name: Terraform Plan
+        id: plan
+        run: terraform plan -out=tfplan -no-color
+        continue-on-error: false
+
+      - name: Upload Terraform Plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: tfplan
+          path: infra/terraform/tfplan
+          retention-days: 5
+
+      # Apply somente na branch main
+      - name: Terraform Apply
+        if: github.ref == 'refs/heads/main'
+        run: terraform apply -auto-approve tfplan
+
+  # ============================================================
   # Etapa de Qualidade: Linting e Testes
+  # ============================================================
   quality:
     name: Lint & Test
     runs-on: ubuntu-latest
@@ -52,7 +108,7 @@ jobs:
   # Deploy do Backend para Vercel
   deploy-backend:
     name: Deploy Backend
-    needs: quality
+    needs: [quality, terraform]
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -75,7 +131,7 @@ jobs:
   # Deploy do Frontend para Vercel
   deploy-frontend:
     name: Deploy Frontend
-    needs: quality
+    needs: [quality, terraform]
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -98,7 +154,7 @@ jobs:
   # Notificação de status final
   notification:
     name: Notify Status
-    needs: [quality, deploy-backend, deploy-frontend]
+    needs: [terraform, quality, deploy-backend, deploy-frontend]
     runs-on: ubuntu-latest
     if: always() # Executa independente de sucesso ou falha dos deploys
     steps:
@@ -107,11 +163,12 @@ jobs:
           echo "### :clipboard: CI/CD Status Summary" >> $GITHUB_STEP_SUMMARY
           echo "| Step | Result |" >> $GITHUB_STEP_SUMMARY
           echo "| :--- | :--- |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Terraform IaC** | ${{ needs.terraform.result }} |" >> $GITHUB_STEP_SUMMARY
           echo "| **Quality Check** | ${{ needs.quality.result }} |" >> $GITHUB_STEP_SUMMARY
           echo "| **Backend Deploy** | ${{ needs.deploy-backend.result }} |" >> $GITHUB_STEP_SUMMARY
           echo "| **Frontend Deploy** | ${{ needs.deploy-frontend.result }} |" >> $GITHUB_STEP_SUMMARY
-          
-          if [[ "${{ needs.deploy-backend.result }}" == "success" && "${{ needs.deploy-frontend.result }}" == "success" ]]; then
+
+          if [[ "${{ needs.terraform.result }}" == "success" && "${{ needs.deploy-backend.result }}" == "success" && "${{ needs.deploy-frontend.result }}" == "success" ]]; then
             echo "#### :rocket: Success! All deployments completed successfully." >> $GITHUB_STEP_SUMMARY
           else
             echo "#### :warning: Failure! Please check the logs." >> $GITHUB_STEP_SUMMARY

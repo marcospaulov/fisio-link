@@ -1,0 +1,27 @@
+# ============================================================
+# Exemplo de valores para terraform.tfvars
+# NUNCA commite o arquivo terraform.tfvars com valores reais!
+# Este arquivo (.tfvars.example) é seguro para commitar.
+# ============================================================
+
+# --- Vercel ---
+vercel_api_token = "your_vercel_api_token_here"
+vercel_team_id   = ""  # Deixe vazio para conta pessoal
+
+# --- Supabase ---
+supabase_access_token    = "your_supabase_access_token_here"
+supabase_organization_id = "your_supabase_org_id_here"
+supabase_db_password     = ""  # Deixe vazio para gerar senha automaticamente
+supabase_region          = "sa-east-1"
+
+# --- Aplicação ---
+project_name = "fisiolink"
+environment  = "production"
+
+# --- Auth (Clerk) ---
+clerk_publishable_key = "pk_live_..."
+clerk_secret_key      = "sk_live_..."
+
+# --- URLs (opcional, preenchido após primeiro deploy) ---
+frontend_url = "https://fisiolink.vercel.app"
+backend_url  = "https://fisiolink-backend.vercel.app"

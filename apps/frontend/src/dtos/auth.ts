@@ -21,6 +21,7 @@ export type RegisterAddressDto = {
 export type RegisterPayload = {
     name: string;
     email: string;
+    telefone?: string;
     password: string;
     role?: UserRole;
     cpf?: string;

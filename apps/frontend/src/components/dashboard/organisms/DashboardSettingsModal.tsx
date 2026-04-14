@@ -16,6 +16,7 @@ type DashboardSettingsModalProps = {
 type FormState = {
     name: string;
     email: string;
+    telefone: string;
     password: string;
     role: UserRole;
     cpf: string;
@@ -37,6 +38,7 @@ type FormState = {
 const INITIAL_FORM: FormState = {
     name: "",
     email: "",
+    telefone: "",
     password: "",
     role: UserRole.FISIOTERAPEUTA,
     cpf: "",
@@ -67,6 +69,15 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
     const stepper = HEADER_CONTENT.authModal.stepper;
     const roles = HEADER_CONTENT.authModal.roles;
 
+    const formatPhone = (value: string) => {
+        const digits = value.replace(/\D/g, "").slice(0, 11);
+
+        if (digits.length <= 2) return digits;
+        if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+        if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+        return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+    };
+
     useEffect(() => {
         if (!open) {
             hasInitializedForOpenRef.current = false;
@@ -82,6 +93,7 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
         setForm({
             name: profile.name || "",
             email: profile.email || "",
+            telefone: profile.telefone || "",
             password: "",
             role: profile.role,
             cpf: profile.cpf || "",
@@ -122,6 +134,11 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
 
             if (!form.email.includes("@")) {
                 setStepError("Informe um e-mail válido.");
+                return false;
+            }
+
+            if (form.telefone.replace(/\D/g, "").length < 10) {
+                setStepError("Informe um telefone válido.");
                 return false;
             }
         }
@@ -202,6 +219,7 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
             await updateProfile({
                 name: form.name,
                 email: form.email,
+                telefone: form.telefone || undefined,
                 password: form.password || undefined,
                 role: form.role,
                 cpf: form.cpf || undefined,
@@ -247,6 +265,15 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
                             type="email"
                             value={form.email}
                             onChange={(event) => setField("email", event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+                        />
+                    </label>
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong sm:col-span-2">
+                        <span>{labels.telefone}</span>
+                        <input
+                            type="text"
+                            value={form.telefone}
+                            onChange={(event) => setField("telefone", formatPhone(event.target.value))}
                             className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
                         />
                     </label>
@@ -401,6 +428,7 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
             <div className="space-y-3 text-sm text-neutral-text-strong">
                 <p><span className="font-semibold">Nome:</span> {form.name}</p>
                 <p><span className="font-semibold">Email:</span> {form.email}</p>
+                <p><span className="font-semibold">Telefone:</span> {form.telefone}</p>
                 <p><span className="font-semibold">Perfil:</span> {isPaciente ? roles.paciente : roles.fisioterapeuta}</p>
                 {isPaciente ? (
                     <>

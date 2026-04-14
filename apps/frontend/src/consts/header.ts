@@ -27,6 +27,7 @@ export const HEADER_CONTENT = {
         fields: {
             name: "Nome completo",
             email: "Email",
+            telefone: "Telefone",
             password: "Senha",
             role: "Perfil",
             cpf: "CPF",

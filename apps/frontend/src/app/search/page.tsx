@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { Suspense, useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import Footer from "@/components/layout/Footer";
@@ -27,7 +27,7 @@ function parseDistance(distance: string): number {
   return Number.isFinite(value) ? value : Number.POSITIVE_INFINITY;
 }
 
-export default function Busca() {
+function BuscaContent() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -181,5 +181,13 @@ export default function Busca() {
       </main>
       <Footer />
     </>
+  );
+}
+
+export default function Busca() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-neutral-surface" />}>
+      <BuscaContent />
+    </Suspense>
   );
 }

@@ -1,6 +1,7 @@
 import { Controller, Patch, Body, UseGuards, Request } from '@nestjs/common';
 import { AuthGuard } from '../auth/guards/auth.guard';
-import { UsersService, EnderecoData } from './users.service';
+import { UsersService } from './users.service';
+import type { EnderecoData } from './users.service';
 
 @Controller('users')
 export class UsersController {

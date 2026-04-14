@@ -18,8 +18,8 @@ services:
 
   backend:
     build:
-      context: .
-      dockerfile: apps/backend/Dockerfile
+      context: ./apps/backend
+      dockerfile: Dockerfile
     container_name: fisiolink_backend
     env_file:
       - .env
@@ -29,21 +29,21 @@ services:
       db:
         condition: service_healthy
     volumes:
-      - ./apps/backend/src:/app/apps/backend/src
+      - ./apps/backend/src:/app/src
 
   frontend:
     build:
-      context: .
-      dockerfile: apps/frontend/Dockerfile
+      context: ./apps/frontend
+      dockerfile: Dockerfile
     container_name: fisiolink_frontend
     env_file:
       - .env
     ports:
-      - "${PORT}:${PORT}"
+      - "${FRONTEND_PORT}:${FRONTEND_PORT}"
     depends_on:
       - backend
     volumes:
-      - ./apps/frontend/src:/app/apps/frontend/src
+      - ./apps/frontend/src:/app/src
 
 volumes:
   pgdata:

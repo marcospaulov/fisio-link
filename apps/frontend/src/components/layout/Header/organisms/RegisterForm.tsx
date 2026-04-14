@@ -11,6 +11,9 @@ import { formatCpf } from "@/utils/cpf";
 const accountSchema = z.object({
     name: z.string().min(2, { message: "O nome deve ter no mínimo 2 caracteres" }),
     email: z.email({ message: "E-mail inválido" }),
+    telefone: z.string().refine((value) => value.replace(/\D/g, "").length >= 10, {
+        message: "Telefone inválido",
+    }),
     password: z.string().min(6, { message: "A senha deve ter no mínimo 6 caracteres" }),
     role: z.enum(UserRole),
 });
@@ -41,6 +44,7 @@ const enderecoSchema = z.object({
 type RegisterFields = {
     name: string;
     email: string;
+    telefone: string;
     password: string;
     role: UserRole;
     cpf: string;
@@ -66,6 +70,7 @@ const STEP_COUNT = 4;
 const INITIAL_FORM: RegisterFields = {
     name: "",
     email: "",
+    telefone: "",
     password: "",
     role: UserRole.PACIENTE,
     cpf: "",
@@ -107,6 +112,15 @@ export function RegisterForm({ onSubmitSuccess, submitLabel }: RegisterFormProps
     const formFields = HEADER_CONTENT.authModal.fields;
     const roleLabels = HEADER_CONTENT.authModal.roles;
 
+    const formatPhone = (value: string) => {
+        const digits = value.replace(/\D/g, "").slice(0, 11);
+
+        if (digits.length <= 2) return digits;
+        if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+        if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+        return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+    };
+
     const isPaciente = formData.role === UserRole.PACIENTE;
     const currentStepLabel = useMemo(() => {
         if (step === 1) return stepLabels.account;
@@ -130,7 +144,7 @@ export function RegisterForm({ onSubmitSuccess, submitLabel }: RegisterFormProps
 
     const getStepFields = (): RegisterFieldName[] => {
         if (step === 1) {
-            return ["name", "email", "password", "role"];
+            return ["name", "email", "telefone", "password", "role"];
         }
 
         if (step === 2) {
@@ -149,6 +163,7 @@ export function RegisterForm({ onSubmitSuccess, submitLabel }: RegisterFormProps
             const parsed = accountSchema.safeParse({
                 name: data.name,
                 email: data.email,
+                telefone: data.telefone,
                 password: data.password,
                 role: data.role,
             });
@@ -334,6 +349,7 @@ export function RegisterForm({ onSubmitSuccess, submitLabel }: RegisterFormProps
             await registerUser({
                 name: formData.name,
                 email: formData.email,
+                telefone: formData.telefone,
                 password: formData.password,
                 role: formData.role,
                 cpf: isPaciente ? formData.cpf : undefined,
@@ -382,6 +398,15 @@ export function RegisterForm({ onSubmitSuccess, submitLabel }: RegisterFormProps
                         error={fieldErrors.email}
                         onChange={(event) => updateField("email", event.target.value)}
                         onBlur={() => handleFieldBlur("email")}
+                    />
+                    <AuthInput
+                        id="telefone"
+                        label={formFields.telefone}
+                        type="text"
+                        value={formData.telefone}
+                        error={fieldErrors.telefone}
+                        onChange={(event) => updateField("telefone", formatPhone(event.target.value))}
+                        onBlur={() => handleFieldBlur("telefone")}
                     />
                     <AuthInput
                         id="password"
@@ -618,6 +643,9 @@ export function RegisterForm({ onSubmitSuccess, submitLabel }: RegisterFormProps
                 </p>
                 <p>
                     <strong className="text-neutral-text-strong">{formFields.email}:</strong> {formData.email}
+                </p>
+                <p>
+                    <strong className="text-neutral-text-strong">{formFields.telefone}:</strong> {formData.telefone}
                 </p>
                 <p>
                     <strong className="text-neutral-text-strong">{formFields.role}:</strong> {formData.role === UserRole.PACIENTE ? roleLabels.paciente : roleLabels.fisioterapeuta}

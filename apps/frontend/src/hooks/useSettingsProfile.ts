@@ -37,6 +37,7 @@ function normalizeProfile(data: SettingsProfileResponseDto): SettingsProfile {
         role: data.role,
         name: data.name || "",
         email: data.email || "",
+        telefone: data.telefone,
         cpf: data.cpf,
         convenio: data.convenio,
         cuidados: data.cuidados,
@@ -141,11 +142,13 @@ export function useSettingsProfile() {
 
                 const rolePayload = sessionData.role === "PACIENTE"
                     ? {
+                        telefone: payload.telefone,
                         cpf: payload.cpf,
                         convenio: payload.convenio,
                         cuidados: payload.cuidados,
                     }
                     : {
+                        telefone: payload.telefone,
                         crefito: payload.crefito,
                         especialidade: payload.especialidade,
                         raioAtendimento: payload.raioAtendimento,

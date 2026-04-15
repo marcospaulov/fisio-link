@@ -13,7 +13,7 @@ import { DashboardModule } from './modules/dashboard/dashboard.module';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true, // Torna o ConfigModule disponível para todos sem precisar importar novamente
-      envFilePath: ['.env', '.env.local', '../.env', '../.env.local'],
+      envFilePath: ['.env.local', '.env', '../.env.local', '../.env'],
       expandVariables: true,
     }),
     PrismaModule,

@@ -1,9 +1,8 @@
 import { Injectable, UnauthorizedException, Logger } from '@nestjs/common';
-import { createClerkClient, verifyToken } from '@clerk/backend';
+import { createClerkClient, verifyToken, type Session, type Token, type User } from '@clerk/backend';
 import { PrismaService } from '../prisma/prisma.service';
 import { ConfigService } from '@nestjs/config';
 import type { Usuario } from '../../generated/client';
-import { UserRole } from '../../generated/client';
 import type {
   AuthLoginDto,
   AuthRegisterDto,
@@ -54,7 +53,7 @@ export class AuthService {
     const email = payload.email.trim().toLowerCase();
     const name = payload.name.trim();
 
-    const clerkUser = await this.clerkClient.users.createUser({
+    const clerkUser: User = await this.clerkClient.users.createUser({
       emailAddress: [email],
       password: payload.password,
       firstName: name,
@@ -63,14 +62,12 @@ export class AuthService {
 
     await this.createLocalUserFromRegisterPayload(clerkUser.id, payload);
 
-    const session = await this.clerkClient.sessions.createSession({
+    const session: Session = await this.clerkClient.sessions.createSession({
       userId: clerkUser.id,
     });
 
-    const tokenResponse = await this.clerkClient.sessions.getToken(
-      (session as any).id,
-    );
-    const token = (tokenResponse as any)?.jwt;
+    const tokenResponse: Token = await this.clerkClient.sessions.getToken(session.id);
+    const token = tokenResponse.jwt;
 
     if (!token) {
       throw new Error('Não foi possível gerar o token de sessão.');
@@ -90,14 +87,9 @@ export class AuthService {
 
     const usersResponse = await this.clerkClient.users.getUserList({
       emailAddress: [email],
-    } as any);
-    const clerkUsers = Array.isArray(usersResponse)
-      ? usersResponse
-      : (usersResponse as any).data;
-
-    const clerkUser = Array.isArray(clerkUsers) && clerkUsers.length > 0
-      ? clerkUsers[0]
-      : null;
+    });
+    const clerkUsers = usersResponse.data;
+    const clerkUser = clerkUsers.length > 0 ? clerkUsers[0] : null;
 
     if (!clerkUser || !clerkUser.id) {
       throw new UnauthorizedException('Credenciais inválidas.');
@@ -108,14 +100,12 @@ export class AuthService {
       password: payload.password,
     });
 
-    const session = await this.clerkClient.sessions.createSession({
+    const session: Session = await this.clerkClient.sessions.createSession({
       userId: clerkUser.id,
     });
 
-    const tokenResponse = await this.clerkClient.sessions.getToken(
-      (session as any).id,
-    );
-    const token = (tokenResponse as any)?.jwt;
+    const tokenResponse: Token = await this.clerkClient.sessions.getToken(session.id);
+    const token = tokenResponse.jwt;
 
     if (!token) {
       throw new Error('Não foi possível gerar o token de sessão.');
@@ -266,7 +256,10 @@ export class AuthService {
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
       this.logger.error(`Erro ao atualizar role: ${message}`);
-      throw err;
+      if (err instanceof Error) {
+        throw err;
+      }
+      throw new Error(message);
     }
   }
 

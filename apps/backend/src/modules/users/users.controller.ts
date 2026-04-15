@@ -3,6 +3,19 @@ import { AuthGuard } from '../auth/guards/auth.guard';
 import { UsersService } from './users.service';
 import type { EnderecoData } from './users.service';
 
+type UpdateFisioterapeutaDto = {
+  crefito: string;
+  especialidade?: string;
+  valorAtendimento?: number;
+  raioAtendimento?: number;
+};
+
+type UpdatePacienteDto = {
+  cpf?: string;
+  convenio?: string;
+  descricao?: string;
+};
+
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
@@ -11,7 +24,7 @@ export class UsersController {
   @UseGuards(AuthGuard)
   async updateFisioterapeuta(
     @Request() req: { user: { clerkId: string } },
-    @Body() body: any,
+    @Body() body: UpdateFisioterapeutaDto,
   ) {
     return await this.usersService.updateFisioterapeutaDetail(
       req.user.clerkId,
@@ -23,7 +36,7 @@ export class UsersController {
   @UseGuards(AuthGuard)
   async updatePaciente(
     @Request() req: { user: { clerkId: string } },
-    @Body() body: any,
+    @Body() body: UpdatePacienteDto,
   ) {
     return await this.usersService.updatePacienteDetail(req.user.clerkId, body);
   }

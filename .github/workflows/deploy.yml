@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - develop
+
 # Define variáveis de ambiente globais para o workflow
 env:
   NODE_VERSION: '22' # Versão LTS atual compatível com Prisma 7.6.0+

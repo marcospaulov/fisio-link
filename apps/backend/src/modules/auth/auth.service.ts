@@ -2,7 +2,14 @@ import { Injectable, UnauthorizedException, Logger } from '@nestjs/common';
 import { createClerkClient, verifyToken } from '@clerk/backend';
 import { PrismaService } from '../prisma/prisma.service';
 import { ConfigService } from '@nestjs/config';
-import { Usuario } from '../../generated/client';
+import type { Usuario } from '../../generated/client';
+import { UserRole } from '../../generated/client';
+import type {
+  AuthLoginDto,
+  AuthRegisterDto,
+  AuthResponseDto,
+} from './dto/auth.dto';
+import { getLatLonFromCep } from '../geo/geo.services';
 
 interface DecodedToken {
   sub: string;
@@ -41,6 +48,164 @@ export class AuthService {
       secretKey,
       publishableKey,
     });
+  }
+
+  async registerUser(payload: AuthRegisterDto): Promise<AuthResponseDto> {
+    const email = payload.email.trim().toLowerCase();
+    const name = payload.name.trim();
+
+    const clerkUser = await this.clerkClient.users.createUser({
+      emailAddress: [email],
+      password: payload.password,
+      firstName: name,
+      publicMetadata: { role: payload.role },
+    });
+
+    await this.createLocalUserFromRegisterPayload(clerkUser.id, payload);
+
+    const session = await this.clerkClient.sessions.createSession({
+      userId: clerkUser.id,
+    });
+
+    const tokenResponse = await this.clerkClient.sessions.getToken(
+      (session as any).id,
+    );
+    const token = (tokenResponse as any)?.jwt;
+
+    if (!token) {
+      throw new Error('Não foi possível gerar o token de sessão.');
+    }
+
+    return {
+      token,
+      role: payload.role,
+      clerkId: clerkUser.id,
+      email,
+      name,
+    };
+  }
+
+  async loginUser(payload: AuthLoginDto): Promise<AuthResponseDto> {
+    const email = payload.email.trim().toLowerCase();
+
+    const usersResponse = await this.clerkClient.users.getUserList({
+      emailAddress: [email],
+    } as any);
+    const clerkUsers = Array.isArray(usersResponse)
+      ? usersResponse
+      : (usersResponse as any).data;
+
+    const clerkUser = Array.isArray(clerkUsers) && clerkUsers.length > 0
+      ? clerkUsers[0]
+      : null;
+
+    if (!clerkUser || !clerkUser.id) {
+      throw new UnauthorizedException('Credenciais inválidas.');
+    }
+
+    await this.clerkClient.users.verifyPassword({
+      userId: clerkUser.id,
+      password: payload.password,
+    });
+
+    const session = await this.clerkClient.sessions.createSession({
+      userId: clerkUser.id,
+    });
+
+    const tokenResponse = await this.clerkClient.sessions.getToken(
+      (session as any).id,
+    );
+    const token = (tokenResponse as any)?.jwt;
+
+    if (!token) {
+      throw new Error('Não foi possível gerar o token de sessão.');
+    }
+
+    const role =
+      (clerkUser.publicMetadata?.role as 'PACIENTE' | 'FISIOTERAPEUTA' | 'ADMIN') ||
+      'PACIENTE';
+
+    const firstName = clerkUser.firstName || email;
+
+    return {
+      token,
+      role,
+      clerkId: clerkUser.id,
+      email,
+      name: String(firstName),
+    };
+  }
+
+  private async createLocalUserFromRegisterPayload(
+    clerkId: string,
+    payload: AuthRegisterDto,
+  ) {
+    const enderecoData = payload.endereco;
+
+    let geoCoords: { latitude: number; longitude: number } | null = null;
+    try {
+      geoCoords = await getLatLonFromCep(enderecoData);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : String(error);
+      this.logger.warn(
+        `Falha ao obter lat/lon para CEP ${enderecoData.cep}: ${message}`,
+      );
+    }
+
+    const createData: any = {
+      clerkId,
+      email: payload.email.trim().toLowerCase(),
+      nome: payload.name.trim(),
+      role: payload.role,
+      telefone: payload.telefone || null,
+      endereco: {
+        create: {
+          cep: enderecoData.cep,
+          rua: enderecoData.rua,
+          numero: enderecoData.numero,
+          bairro: enderecoData.bairro,
+          cidade: enderecoData.cidade,
+          estado: enderecoData.estado,
+          complemento: enderecoData.complemento || null,
+          latitude: geoCoords?.latitude ?? null,
+          longitude: geoCoords?.longitude ?? null,
+        },
+      },
+    };
+
+    if (payload.role === 'PACIENTE') {
+      createData.paciente = {
+        create: {
+          cpf: payload.cpf || null,
+          convenio: payload.convenio || null,
+          descricao: payload.cuidados || null,
+        },
+      };
+    }
+
+    if (payload.role === 'FISIOTERAPEUTA') {
+      createData.fisioterapeuta = {
+        create: {
+          crefito: payload.crefito || '',
+          especialidade: payload.especialidade || null,
+          valorAtendimento: this.parseDecimal(payload.valorSessao),
+          raioAtendimento: payload.raioAtendimento || null,
+        },
+      };
+    }
+
+    await this.prisma.usuario.create({
+      data: createData,
+    });
+  }
+
+  private parseDecimal(value?: string): string | undefined {
+    if (!value) {
+      return undefined;
+    }
+
+    const normalized = value.replace(',', '.').replace(/[^0-9.]/g, '');
+    return normalized || undefined;
   }
 
   /**

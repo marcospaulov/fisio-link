@@ -2,12 +2,14 @@ import {
   Controller,
   Get,
   Patch,
+  Post,
   Body,
   UseGuards,
   Request,
 } from '@nestjs/common';
 import { AuthGuard } from './guards/auth.guard';
 import { AuthService } from './auth.service';
+import type { AuthLoginDto, AuthRegisterDto, AuthResponseDto } from './dto/auth.dto';
 import { Request as ExpressRequest } from 'express';
 
 interface AuthenticatedRequest extends ExpressRequest {
@@ -27,6 +29,18 @@ export class AuthController {
    * Endpoint consumido pelo frontend para validar a sessão e retornar
    * os dados do cliente logado diretamente do banco local.
    */
+  @Post('register')
+  async register(
+    @Body() payload: AuthRegisterDto,
+  ): Promise<AuthResponseDto> {
+    return await this.authService.registerUser(payload);
+  }
+
+  @Post('login')
+  async login(@Body() payload: AuthLoginDto): Promise<AuthResponseDto> {
+    return await this.authService.loginUser(payload);
+  }
+
   @Get('session')
   @UseGuards(AuthGuard)
   async getSession(@Request() req: AuthenticatedRequest): Promise<any> {

@@ -1,4 +1,3 @@
-import fetch from "node-fetch"; // Node 18+ tem fetch nativo
 import { AuthRegisterDto } from "../auth/dto/auth.dto";
 
 const NOMINATIM_USER_AGENT ="fisiolink/1.0 (+https://fisiolink.app; contato@fisiolink.app)";

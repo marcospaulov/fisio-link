@@ -9,7 +9,11 @@ import {
 } from '@nestjs/common';
 import { AuthGuard } from './guards/auth.guard';
 import { AuthService } from './auth.service';
-import type { AuthLoginDto, AuthRegisterDto, AuthResponseDto } from './dto/auth.dto';
+import type {
+  AuthLoginDto,
+  AuthRegisterDto,
+  AuthResponseDto,
+} from './dto/auth.dto';
 import { Request as ExpressRequest } from 'express';
 
 interface AuthenticatedRequest extends ExpressRequest {
@@ -30,9 +34,7 @@ export class AuthController {
    * os dados do cliente logado diretamente do banco local.
    */
   @Post('register')
-  async register(
-    @Body() payload: AuthRegisterDto,
-  ): Promise<AuthResponseDto> {
+  async register(@Body() payload: AuthRegisterDto): Promise<AuthResponseDto> {
     return await this.authService.registerUser(payload);
   }
 

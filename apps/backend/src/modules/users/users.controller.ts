@@ -1,4 +1,11 @@
-import { Controller, Get, Patch, Body, UseGuards, Request } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Patch,
+  Body,
+  UseGuards,
+  Request,
+} from '@nestjs/common';
 import { AuthGuard } from '../auth/guards/auth.guard';
 import { UsersService } from './users.service';
 import type { EnderecoData } from './users.service';
@@ -55,5 +62,4 @@ export class UsersController {
   async getMe(@Request() req: { user: { clerkId: string } }) {
     return await this.usersService.getProfile(req.user.clerkId);
   }
-
 }

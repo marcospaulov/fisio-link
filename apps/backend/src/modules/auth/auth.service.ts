@@ -1,5 +1,16 @@
-import { Injectable, UnauthorizedException, BadRequestException, Logger } from '@nestjs/common';
-import { createClerkClient, verifyToken, type Session, type Token, type User } from '@clerk/backend';
+import {
+  Injectable,
+  UnauthorizedException,
+  BadRequestException,
+  Logger,
+} from '@nestjs/common';
+import {
+  createClerkClient,
+  verifyToken,
+  type Session,
+  type Token,
+  type User,
+} from '@clerk/backend';
 import { PrismaService } from '../prisma/prisma.service';
 import { ConfigService } from '@nestjs/config';
 import type { Prisma, Usuario } from '../../generated/client';
@@ -66,7 +77,10 @@ export class AuthService {
         publicMetadata: { role: payload.role },
       });
     } catch (error: unknown) {
-      const message = this.formatClerkError(error, 'Falha ao criar usuário no Clerk.');
+      const message = this.formatClerkError(
+        error,
+        'Falha ao criar usuário no Clerk.',
+      );
       throw new BadRequestException(message);
     }
 
@@ -80,7 +94,10 @@ export class AuthService {
       try {
         await this.clerkClient.users.deleteUser(clerkUser.id);
       } catch (cleanupError: unknown) {
-        const cleanupMessage = cleanupError instanceof Error ? cleanupError.message : String(cleanupError);
+        const cleanupMessage =
+          cleanupError instanceof Error
+            ? cleanupError.message
+            : String(cleanupError);
         this.logger.error(
           `Falha ao remover usuário Clerk órfão ${clerkUser.id}: ${cleanupMessage}`,
         );
@@ -92,7 +109,9 @@ export class AuthService {
       userId: clerkUser.id,
     });
 
-    const tokenResponse: Token = await this.clerkClient.sessions.getToken(session.id);
+    const tokenResponse: Token = await this.clerkClient.sessions.getToken(
+      session.id,
+    );
     const token = tokenResponse.jwt;
 
     if (!token) {
@@ -130,7 +149,9 @@ export class AuthService {
       userId: clerkUser.id,
     });
 
-    const tokenResponse: Token = await this.clerkClient.sessions.getToken(session.id);
+    const tokenResponse: Token = await this.clerkClient.sessions.getToken(
+      session.id,
+    );
     const token = tokenResponse.jwt;
 
     if (!token) {
@@ -138,8 +159,10 @@ export class AuthService {
     }
 
     const role =
-      (clerkUser.publicMetadata?.role as 'PACIENTE' | 'FISIOTERAPEUTA' | 'ADMIN') ||
-      'PACIENTE';
+      (clerkUser.publicMetadata?.role as
+        | 'PACIENTE'
+        | 'FISIOTERAPEUTA'
+        | 'ADMIN') || 'PACIENTE';
 
     const firstName = clerkUser.firstName || email;
 
@@ -225,7 +248,11 @@ export class AuthService {
   }
 
   private formatClerkError(error: unknown, fallbackMessage: string): string {
-    const clerkError = error as { errors?: Array<{ code?: string; message?: string }>; code?: string; message?: string };
+    const clerkError = error as {
+      errors?: Array<{ code?: string; message?: string }>;
+      code?: string;
+      message?: string;
+    };
     const detail = clerkError.errors?.[0];
     const code = detail?.code || clerkError.code;
     const message = detail?.message || clerkError.message;

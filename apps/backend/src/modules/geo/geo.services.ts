@@ -1,13 +1,15 @@
-import { AuthRegisterDto } from "../auth/dto/auth.dto";
+import { AuthRegisterDto } from '../auth/dto/auth.dto';
 
-const NOMINATIM_USER_AGENT ="fisiolink/1.0 (+https://fisiolink.app; contato@fisiolink.app)";
-const NOMINATIM_REFERER = "https://fisiolink.app";
+const NOMINATIM_USER_AGENT =
+  'fisiolink/1.0 (+https://fisiolink.app; contato@fisiolink.app)';
+const NOMINATIM_REFERER = 'https://fisiolink.app';
 
 // Nominatim public API exige cabeçalhos que identifiquem a aplicação.
 // A política também recomenda manter o uso leve e abaixo de 1 requisição por segundo.
-export async function getLatLonFromCep(cepData: AuthRegisterDto["endereco"]): Promise<{ latitude: number; longitude: number }> {
-  cepData.cep = cepData.cep.replace(/\D/g, "");
-
+export async function getLatLonFromCep(
+  cepData: AuthRegisterDto['endereco'],
+): Promise<{ latitude: number; longitude: number }> {
+  cepData.cep = cepData.cep.replace(/\D/g, '');
 
   const address = `${cepData.rua}, ${cepData.bairro}, ${cepData.cidade} - ${cepData.estado}, Brasil`;
 
@@ -17,7 +19,7 @@ export async function getLatLonFromCep(cepData: AuthRegisterDto["endereco"]): Pr
     )}`,
     {
       headers: {
-        "User-Agent": NOMINATIM_USER_AGENT,
+        'User-Agent': NOMINATIM_USER_AGENT,
         Referer: NOMINATIM_REFERER,
       },
     },
@@ -32,7 +34,7 @@ export async function getLatLonFromCep(cepData: AuthRegisterDto["endereco"]): Pr
   const geoData = (await geoRes.json()) as Array<{ lat: string; lon: string }>;
 
   if (!Array.isArray(geoData) || geoData.length === 0) {
-    throw new Error("Não foi possível geocodificar o endereço");
+    throw new Error('Não foi possível geocodificar o endereço');
   }
 
   return {

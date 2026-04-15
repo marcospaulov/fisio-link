@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException, Logger } from '@nestjs/common';
+import { Injectable, UnauthorizedException, BadRequestException, Logger } from '@nestjs/common';
 import { createClerkClient, verifyToken, type Session, type Token, type User } from '@clerk/backend';
 import { PrismaService } from '../prisma/prisma.service';
 import { ConfigService } from '@nestjs/config';
@@ -50,17 +50,43 @@ export class AuthService {
   }
 
   async registerUser(payload: AuthRegisterDto): Promise<AuthResponseDto> {
+    if (payload.password.length < 8) {
+      throw new BadRequestException('A senha deve ter no mínimo 8 caracteres.');
+    }
+
     const email = payload.email.trim().toLowerCase();
     const name = payload.name.trim();
 
-    const clerkUser: User = await this.clerkClient.users.createUser({
-      emailAddress: [email],
-      password: payload.password,
-      firstName: name,
-      publicMetadata: { role: payload.role },
-    });
+    let clerkUser: User;
+    try {
+      clerkUser = await this.clerkClient.users.createUser({
+        emailAddress: [email],
+        password: payload.password,
+        firstName: name,
+        publicMetadata: { role: payload.role },
+      });
+    } catch (error: unknown) {
+      const message = this.formatClerkError(error, 'Falha ao criar usuário no Clerk.');
+      throw new BadRequestException(message);
+    }
 
-    await this.createLocalUserFromRegisterPayload(clerkUser.id, payload);
+    try {
+      await this.createLocalUserFromRegisterPayload(clerkUser.id, payload);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : String(error);
+      this.logger.error(
+        `Falha ao criar usuário local para Clerk user ${clerkUser.id}: ${message}`,
+      );
+      try {
+        await this.clerkClient.users.deleteUser(clerkUser.id);
+      } catch (cleanupError: unknown) {
+        const cleanupMessage = cleanupError instanceof Error ? cleanupError.message : String(cleanupError);
+        this.logger.error(
+          `Falha ao remover usuário Clerk órfão ${clerkUser.id}: ${cleanupMessage}`,
+        );
+      }
+      throw error;
+    }
 
     const session: Session = await this.clerkClient.sessions.createSession({
       userId: clerkUser.id,
@@ -196,6 +222,31 @@ export class AuthService {
 
     const normalized = value.replace(',', '.').replace(/[^0-9.]/g, '');
     return normalized || undefined;
+  }
+
+  private formatClerkError(error: unknown, fallbackMessage: string): string {
+    const clerkError = error as { errors?: Array<{ code?: string; message?: string }>; code?: string; message?: string };
+    const detail = clerkError.errors?.[0];
+    const code = detail?.code || clerkError.code;
+    const message = detail?.message || clerkError.message;
+
+    if (code === 'form_password_length_too_short') {
+      return 'A senha deve ter no mínimo 8 caracteres.';
+    }
+
+    if (code === 'form_password_pwned') {
+      return 'Senha comprometida. Use uma senha diferente e mais segura.';
+    }
+
+    if (typeof message === 'string' && message.trim()) {
+      return message.trim();
+    }
+
+    if (error instanceof Error && error.message.trim()) {
+      return error.message.trim();
+    }
+
+    return fallbackMessage;
   }
 
   /**

@@ -7,17 +7,21 @@ import { PrismaModule } from './modules/prisma/prisma.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { WebhooksModule } from './modules/webhooks/webhooks.module';
 import { UsersModule } from './modules/users/users.module';
+import { DashboardModule } from './modules/dashboard/dashboard.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true, // Torna o ConfigModule disponível para todos sem precisar importar novamente
+      envFilePath: ['.env', '.env.local', '../.env', '../.env.local'],
+      expandVariables: true,
     }),
     PrismaModule,
     AuthModule,
     HealthModule,
     WebhooksModule,
     UsersModule,
+    DashboardModule,
   ],
   controllers: [AppController],
   providers: [AppService],

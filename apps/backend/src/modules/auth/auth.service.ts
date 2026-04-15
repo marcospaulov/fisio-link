@@ -2,7 +2,7 @@ import { Injectable, UnauthorizedException, Logger } from '@nestjs/common';
 import { createClerkClient, verifyToken, type Session, type Token, type User } from '@clerk/backend';
 import { PrismaService } from '../prisma/prisma.service';
 import { ConfigService } from '@nestjs/config';
-import type { Usuario } from '../../generated/client';
+import type { Prisma, Usuario } from '../../generated/client';
 import type {
   AuthLoginDto,
   AuthRegisterDto,
@@ -142,7 +142,7 @@ export class AuthService {
       );
     }
 
-    const createData: any = {
+    const createData: Prisma.UsuarioCreateInput = {
       clerkId,
       email: payload.email.trim().toLowerCase(),
       nome: payload.name.trim(),

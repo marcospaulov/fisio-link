@@ -17,6 +17,7 @@ export type AuthRegisterDto = {
   name: string;
   email: string;
   password: string;
+  telefone?: string;
   role: 'PACIENTE' | 'FISIOTERAPEUTA';
   cpf?: string;
   convenio?: string;

@@ -14,7 +14,7 @@ const accountSchema = z.object({
     telefone: z.string().refine((value) => value.replace(/\D/g, "").length >= 10, {
         message: "Telefone inválido",
     }),
-    password: z.string().min(6, { message: "A senha deve ter no mínimo 6 caracteres" }),
+    password: z.string().min(8, { message: "A senha deve ter no mínimo 8 caracteres" }),
     role: z.enum(UserRole),
 });
 

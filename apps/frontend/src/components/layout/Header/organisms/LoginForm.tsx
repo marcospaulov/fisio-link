@@ -8,7 +8,7 @@ import { HEADER_CONTENT } from "@/consts/header";
 
 const loginSchema = z.object({
     email: z.email({ message: "E-mail inválido" }),
-    password: z.string().min(6, { message: "A senha deve ter no mínimo 6 caracteres" }),
+    password: z.string().min(8, { message: "A senha deve ter no mínimo 8 caracteres" }),
 });
 
 type LoginFields = z.infer<typeof loginSchema>;

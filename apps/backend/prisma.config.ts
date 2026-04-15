@@ -1,5 +1,9 @@
-import 'dotenv/config';
+import { config } from 'dotenv';
 import { defineConfig } from '@prisma/config';
+
+// Carrega .env primeiro, depois .env.local sobrescreve (local tem prioridade)
+config({ path: '.env' });
+config({ path: '.env.local', override: true });
 
 export default defineConfig({
   schema: './prisma/schema.prisma',

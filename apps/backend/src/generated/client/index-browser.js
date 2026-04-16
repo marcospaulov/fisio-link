@@ -150,9 +150,15 @@ exports.Prisma.FisioterapeutaScalarFieldEnum = {
   idFisioterapeuta: 'idFisioterapeuta',
   idUsuario: 'idUsuario',
   crefito: 'crefito',
+  especialidade: 'especialidade',
+  bio: 'bio',
+  fotoPerfil: 'fotoPerfil',
+  fotoDocumentoCrefito: 'fotoDocumentoCrefito',
   valorAtendimento: 'valorAtendimento',
   raioAtendimento: 'raioAtendimento',
-  especialidade: 'especialidade'
+  statusVerificacao: 'statusVerificacao',
+  mediaAvaliacao: 'mediaAvaliacao',
+  totalAvaliacoes: 'totalAvaliacoes'
 };
 
 exports.Prisma.PacienteScalarFieldEnum = {
@@ -161,6 +167,35 @@ exports.Prisma.PacienteScalarFieldEnum = {
   cpf: 'cpf',
   convenio: 'convenio',
   descricao: 'descricao'
+};
+
+exports.Prisma.DisponibilidadeScalarFieldEnum = {
+  idDisponibilidade: 'idDisponibilidade',
+  idFisioterapeuta: 'idFisioterapeuta',
+  diaSemana: 'diaSemana',
+  horaInicio: 'horaInicio',
+  horaFim: 'horaFim'
+};
+
+exports.Prisma.AgendamentoScalarFieldEnum = {
+  idAgendamento: 'idAgendamento',
+  idPaciente: 'idPaciente',
+  idFisioterapeuta: 'idFisioterapeuta',
+  dataHora: 'dataHora',
+  status: 'status',
+  observacoes: 'observacoes',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.AvaliacaoScalarFieldEnum = {
+  idAvaliacao: 'idAvaliacao',
+  idAgendamento: 'idAgendamento',
+  idFisioterapeuta: 'idFisioterapeuta',
+  nota: 'nota',
+  comentario: 'comentario',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.SortOrder = {
@@ -183,11 +218,38 @@ exports.UserRole = exports.$Enums.UserRole = {
   ADMIN: 'ADMIN'
 };
 
+exports.StatusVerificacao = exports.$Enums.StatusVerificacao = {
+  PENDENTE: 'PENDENTE',
+  APROVADO: 'APROVADO',
+  REJEITADO: 'REJEITADO'
+};
+
+exports.DiaSemana = exports.$Enums.DiaSemana = {
+  SEGUNDA: 'SEGUNDA',
+  TERCA: 'TERCA',
+  QUARTA: 'QUARTA',
+  QUINTA: 'QUINTA',
+  SEXTA: 'SEXTA',
+  SABADO: 'SABADO',
+  DOMINGO: 'DOMINGO'
+};
+
+exports.StatusAgendamento = exports.$Enums.StatusAgendamento = {
+  PENDENTE: 'PENDENTE',
+  CONFIRMADO: 'CONFIRMADO',
+  CANCELADO: 'CANCELADO',
+  CONCLUIDO: 'CONCLUIDO',
+  EXPIRADO: 'EXPIRADO'
+};
+
 exports.Prisma.ModelName = {
   Usuario: 'Usuario',
   Endereco: 'Endereco',
   Fisioterapeuta: 'Fisioterapeuta',
-  Paciente: 'Paciente'
+  Paciente: 'Paciente',
+  Disponibilidade: 'Disponibilidade',
+  Agendamento: 'Agendamento',
+  Avaliacao: 'Avaliacao'
 };
 
 /**

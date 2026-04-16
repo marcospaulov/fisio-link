@@ -162,6 +162,7 @@ export function normalizeProfessionalsResponse(payload: unknown): {
                 return null;
             }
 
+            const therapist = asRecord(record.fisioterapeuta) ?? asRecord(record.provider);
             const name = resolveName(record);
             const id =
                 asString(record.id) ??
@@ -172,7 +173,12 @@ export function normalizeProfessionalsResponse(payload: unknown): {
             const professional: Professional = {
                 id,
                 name,
-                specialties: joinSpecialties(record.specialties ?? record.especialidade ?? record.especialidades),
+                specialties: joinSpecialties(
+                    record.specialties ??
+                    record.especialidade ??
+                    record.especialidades ??
+                    therapist?.especialidade,
+                ),
                 image:
                     asString(record.image) ??
                     asString(record.imageUrl) ??
@@ -180,12 +186,28 @@ export function normalizeProfessionalsResponse(payload: unknown): {
                     asString(record.photoUrl) ??
                     DEFAULT_PROFILE_AVATAR,
                 imageAlt: asString(record.imageAlt) ?? `Foto de ${name}`,
-                rating: formatRating(record.rating ?? record.nota),
-                reviews: formatReviews(record.reviews ?? record.totalReviews ?? record.avaliacoes),
-                distance: formatDistance(record.distance ?? record.distanceKm ?? record.distancia),
+                rating: formatRating(record.rating ?? record.nota ?? therapist?.mediaAvaliacao),
+                reviews: formatReviews(
+                    record.reviews ??
+                    record.totalReviews ??
+                    record.avaliacoes ??
+                    therapist?.totalAvaliacoes,
+                ),
+                distance: formatDistance(
+                    record.distance ??
+                    record.distanceKm ??
+                    record.distancia ??
+                    therapist?.distance ??
+                    therapist?.distancia,
+                ),
                 isAvailable:
                     asBoolean(record.isAvailable ?? record.available ?? record.disponivel) ?? false,
-                sessionPrice: formatPrice(record.sessionPrice ?? record.valorSessao ?? record.price),
+                sessionPrice: formatPrice(
+                    record.sessionPrice ??
+                    record.valorSessao ??
+                    record.price ??
+                    therapist?.valorAtendimento,
+                ),
                 nextSlot:
                     asString(record.nextSlot) ??
                     asString(record.nextAvailableSlot) ??

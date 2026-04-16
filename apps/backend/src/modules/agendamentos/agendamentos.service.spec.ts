@@ -136,7 +136,10 @@ describe('AgendamentosService', () => {
         { idAgendamento: 2, status: 'PENDENTE' },
       ]);
 
-      const result = await service.findByPaciente('clerkId_123');
+      const result = await service.findByPaciente('clerkId_123') as Array<{
+        idAgendamento: number;
+        status: string;
+      }>;
 
       expect(result).toHaveLength(2);
       expect(prisma.agendamento.findMany).toHaveBeenCalledWith(

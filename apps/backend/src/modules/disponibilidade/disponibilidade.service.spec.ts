@@ -43,7 +43,13 @@ describe('DisponibilidadeService', () => {
         diaSemana: 'SEGUNDA',
         horaInicio: '08:00',
         horaFim: '17:00',
-      });
+      }) as {
+        idDisponibilidade: number;
+        idFisioterapeuta: number;
+        diaSemana: string;
+        horaInicio: string;
+        horaFim: string;
+      };
 
       expect(result.diaSemana).toBe('SEGUNDA');
       expect(result.horaInicio).toBe('08:00');

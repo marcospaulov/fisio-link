@@ -33,6 +33,21 @@ export type Fisioterapeuta = $Result.DefaultSelection<Prisma.$FisioterapeutaPayl
  * 
  */
 export type Paciente = $Result.DefaultSelection<Prisma.$PacientePayload>
+/**
+ * Model Disponibilidade
+ * 
+ */
+export type Disponibilidade = $Result.DefaultSelection<Prisma.$DisponibilidadePayload>
+/**
+ * Model Agendamento
+ * 
+ */
+export type Agendamento = $Result.DefaultSelection<Prisma.$AgendamentoPayload>
+/**
+ * Model Avaliacao
+ * 
+ */
+export type Avaliacao = $Result.DefaultSelection<Prisma.$AvaliacaoPayload>
 
 /**
  * Enums
@@ -46,11 +61,56 @@ export namespace $Enums {
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
 
+
+export const StatusVerificacao: {
+  PENDENTE: 'PENDENTE',
+  APROVADO: 'APROVADO',
+  REJEITADO: 'REJEITADO'
+};
+
+export type StatusVerificacao = (typeof StatusVerificacao)[keyof typeof StatusVerificacao]
+
+
+export const DiaSemana: {
+  SEGUNDA: 'SEGUNDA',
+  TERCA: 'TERCA',
+  QUARTA: 'QUARTA',
+  QUINTA: 'QUINTA',
+  SEXTA: 'SEXTA',
+  SABADO: 'SABADO',
+  DOMINGO: 'DOMINGO'
+};
+
+export type DiaSemana = (typeof DiaSemana)[keyof typeof DiaSemana]
+
+
+export const StatusAgendamento: {
+  PENDENTE: 'PENDENTE',
+  CONFIRMADO: 'CONFIRMADO',
+  CANCELADO: 'CANCELADO',
+  CONCLUIDO: 'CONCLUIDO',
+  EXPIRADO: 'EXPIRADO'
+};
+
+export type StatusAgendamento = (typeof StatusAgendamento)[keyof typeof StatusAgendamento]
+
 }
 
 export type UserRole = $Enums.UserRole
 
 export const UserRole: typeof $Enums.UserRole
+
+export type StatusVerificacao = $Enums.StatusVerificacao
+
+export const StatusVerificacao: typeof $Enums.StatusVerificacao
+
+export type DiaSemana = $Enums.DiaSemana
+
+export const DiaSemana: typeof $Enums.DiaSemana
+
+export type StatusAgendamento = $Enums.StatusAgendamento
+
+export const StatusAgendamento: typeof $Enums.StatusAgendamento
 
 /**
  * ##  Prisma Client ʲˢ
@@ -212,6 +272,36 @@ export class PrismaClient<
     * ```
     */
   get paciente(): Prisma.PacienteDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.disponibilidade`: Exposes CRUD operations for the **Disponibilidade** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Disponibilidades
+    * const disponibilidades = await prisma.disponibilidade.findMany()
+    * ```
+    */
+  get disponibilidade(): Prisma.DisponibilidadeDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.agendamento`: Exposes CRUD operations for the **Agendamento** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Agendamentos
+    * const agendamentos = await prisma.agendamento.findMany()
+    * ```
+    */
+  get agendamento(): Prisma.AgendamentoDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.avaliacao`: Exposes CRUD operations for the **Avaliacao** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Avaliacaos
+    * const avaliacaos = await prisma.avaliacao.findMany()
+    * ```
+    */
+  get avaliacao(): Prisma.AvaliacaoDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -649,7 +739,10 @@ export namespace Prisma {
     Usuario: 'Usuario',
     Endereco: 'Endereco',
     Fisioterapeuta: 'Fisioterapeuta',
-    Paciente: 'Paciente'
+    Paciente: 'Paciente',
+    Disponibilidade: 'Disponibilidade',
+    Agendamento: 'Agendamento',
+    Avaliacao: 'Avaliacao'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -665,7 +758,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "usuario" | "endereco" | "fisioterapeuta" | "paciente"
+      modelProps: "usuario" | "endereco" | "fisioterapeuta" | "paciente" | "disponibilidade" | "agendamento" | "avaliacao"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -965,6 +1058,228 @@ export namespace Prisma {
           }
         }
       }
+      Disponibilidade: {
+        payload: Prisma.$DisponibilidadePayload<ExtArgs>
+        fields: Prisma.DisponibilidadeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DisponibilidadeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DisponibilidadePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DisponibilidadeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DisponibilidadePayload>
+          }
+          findFirst: {
+            args: Prisma.DisponibilidadeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DisponibilidadePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DisponibilidadeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DisponibilidadePayload>
+          }
+          findMany: {
+            args: Prisma.DisponibilidadeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DisponibilidadePayload>[]
+          }
+          create: {
+            args: Prisma.DisponibilidadeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DisponibilidadePayload>
+          }
+          createMany: {
+            args: Prisma.DisponibilidadeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DisponibilidadeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DisponibilidadePayload>[]
+          }
+          delete: {
+            args: Prisma.DisponibilidadeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DisponibilidadePayload>
+          }
+          update: {
+            args: Prisma.DisponibilidadeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DisponibilidadePayload>
+          }
+          deleteMany: {
+            args: Prisma.DisponibilidadeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DisponibilidadeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DisponibilidadeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DisponibilidadePayload>[]
+          }
+          upsert: {
+            args: Prisma.DisponibilidadeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DisponibilidadePayload>
+          }
+          aggregate: {
+            args: Prisma.DisponibilidadeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDisponibilidade>
+          }
+          groupBy: {
+            args: Prisma.DisponibilidadeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DisponibilidadeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DisponibilidadeCountArgs<ExtArgs>
+            result: $Utils.Optional<DisponibilidadeCountAggregateOutputType> | number
+          }
+        }
+      }
+      Agendamento: {
+        payload: Prisma.$AgendamentoPayload<ExtArgs>
+        fields: Prisma.AgendamentoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AgendamentoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgendamentoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AgendamentoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgendamentoPayload>
+          }
+          findFirst: {
+            args: Prisma.AgendamentoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgendamentoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AgendamentoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgendamentoPayload>
+          }
+          findMany: {
+            args: Prisma.AgendamentoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgendamentoPayload>[]
+          }
+          create: {
+            args: Prisma.AgendamentoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgendamentoPayload>
+          }
+          createMany: {
+            args: Prisma.AgendamentoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AgendamentoCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgendamentoPayload>[]
+          }
+          delete: {
+            args: Prisma.AgendamentoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgendamentoPayload>
+          }
+          update: {
+            args: Prisma.AgendamentoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgendamentoPayload>
+          }
+          deleteMany: {
+            args: Prisma.AgendamentoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AgendamentoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AgendamentoUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgendamentoPayload>[]
+          }
+          upsert: {
+            args: Prisma.AgendamentoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgendamentoPayload>
+          }
+          aggregate: {
+            args: Prisma.AgendamentoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAgendamento>
+          }
+          groupBy: {
+            args: Prisma.AgendamentoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AgendamentoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AgendamentoCountArgs<ExtArgs>
+            result: $Utils.Optional<AgendamentoCountAggregateOutputType> | number
+          }
+        }
+      }
+      Avaliacao: {
+        payload: Prisma.$AvaliacaoPayload<ExtArgs>
+        fields: Prisma.AvaliacaoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AvaliacaoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvaliacaoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AvaliacaoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvaliacaoPayload>
+          }
+          findFirst: {
+            args: Prisma.AvaliacaoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvaliacaoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AvaliacaoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvaliacaoPayload>
+          }
+          findMany: {
+            args: Prisma.AvaliacaoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvaliacaoPayload>[]
+          }
+          create: {
+            args: Prisma.AvaliacaoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvaliacaoPayload>
+          }
+          createMany: {
+            args: Prisma.AvaliacaoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AvaliacaoCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvaliacaoPayload>[]
+          }
+          delete: {
+            args: Prisma.AvaliacaoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvaliacaoPayload>
+          }
+          update: {
+            args: Prisma.AvaliacaoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvaliacaoPayload>
+          }
+          deleteMany: {
+            args: Prisma.AvaliacaoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AvaliacaoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AvaliacaoUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvaliacaoPayload>[]
+          }
+          upsert: {
+            args: Prisma.AvaliacaoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AvaliacaoPayload>
+          }
+          aggregate: {
+            args: Prisma.AvaliacaoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAvaliacao>
+          }
+          groupBy: {
+            args: Prisma.AvaliacaoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AvaliacaoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AvaliacaoCountArgs<ExtArgs>
+            result: $Utils.Optional<AvaliacaoCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1077,6 +1392,9 @@ export namespace Prisma {
     endereco?: EnderecoOmit
     fisioterapeuta?: FisioterapeutaOmit
     paciente?: PacienteOmit
+    disponibilidade?: DisponibilidadeOmit
+    agendamento?: AgendamentoOmit
+    avaliacao?: AvaliacaoOmit
   }
 
   /* Types for Logging */
@@ -1180,6 +1498,86 @@ export namespace Prisma {
    */
   export type EnderecoCountOutputTypeCountUsuariosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: UsuarioWhereInput
+  }
+
+
+  /**
+   * Count Type FisioterapeutaCountOutputType
+   */
+
+  export type FisioterapeutaCountOutputType = {
+    disponibilidades: number
+    agendamentos: number
+    avaliacoes: number
+  }
+
+  export type FisioterapeutaCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    disponibilidades?: boolean | FisioterapeutaCountOutputTypeCountDisponibilidadesArgs
+    agendamentos?: boolean | FisioterapeutaCountOutputTypeCountAgendamentosArgs
+    avaliacoes?: boolean | FisioterapeutaCountOutputTypeCountAvaliacoesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * FisioterapeutaCountOutputType without action
+   */
+  export type FisioterapeutaCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FisioterapeutaCountOutputType
+     */
+    select?: FisioterapeutaCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * FisioterapeutaCountOutputType without action
+   */
+  export type FisioterapeutaCountOutputTypeCountDisponibilidadesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DisponibilidadeWhereInput
+  }
+
+  /**
+   * FisioterapeutaCountOutputType without action
+   */
+  export type FisioterapeutaCountOutputTypeCountAgendamentosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AgendamentoWhereInput
+  }
+
+  /**
+   * FisioterapeutaCountOutputType without action
+   */
+  export type FisioterapeutaCountOutputTypeCountAvaliacoesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AvaliacaoWhereInput
+  }
+
+
+  /**
+   * Count Type PacienteCountOutputType
+   */
+
+  export type PacienteCountOutputType = {
+    agendamentos: number
+  }
+
+  export type PacienteCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    agendamentos?: boolean | PacienteCountOutputTypeCountAgendamentosArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PacienteCountOutputType without action
+   */
+  export type PacienteCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PacienteCountOutputType
+     */
+    select?: PacienteCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PacienteCountOutputType without action
+   */
+  export type PacienteCountOutputTypeCountAgendamentosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AgendamentoWhereInput
   }
 
 
@@ -3617,6 +4015,8 @@ export namespace Prisma {
     idUsuario: number | null
     valorAtendimento: Decimal | null
     raioAtendimento: number | null
+    mediaAvaliacao: number | null
+    totalAvaliacoes: number | null
   }
 
   export type FisioterapeutaSumAggregateOutputType = {
@@ -3624,33 +4024,53 @@ export namespace Prisma {
     idUsuario: number | null
     valorAtendimento: Decimal | null
     raioAtendimento: number | null
+    mediaAvaliacao: number | null
+    totalAvaliacoes: number | null
   }
 
   export type FisioterapeutaMinAggregateOutputType = {
     idFisioterapeuta: number | null
     idUsuario: number | null
     crefito: string | null
+    especialidade: string | null
+    bio: string | null
+    fotoPerfil: string | null
+    fotoDocumentoCrefito: string | null
     valorAtendimento: Decimal | null
     raioAtendimento: number | null
-    especialidade: string | null
+    statusVerificacao: $Enums.StatusVerificacao | null
+    mediaAvaliacao: number | null
+    totalAvaliacoes: number | null
   }
 
   export type FisioterapeutaMaxAggregateOutputType = {
     idFisioterapeuta: number | null
     idUsuario: number | null
     crefito: string | null
+    especialidade: string | null
+    bio: string | null
+    fotoPerfil: string | null
+    fotoDocumentoCrefito: string | null
     valorAtendimento: Decimal | null
     raioAtendimento: number | null
-    especialidade: string | null
+    statusVerificacao: $Enums.StatusVerificacao | null
+    mediaAvaliacao: number | null
+    totalAvaliacoes: number | null
   }
 
   export type FisioterapeutaCountAggregateOutputType = {
     idFisioterapeuta: number
     idUsuario: number
     crefito: number
+    especialidade: number
+    bio: number
+    fotoPerfil: number
+    fotoDocumentoCrefito: number
     valorAtendimento: number
     raioAtendimento: number
-    especialidade: number
+    statusVerificacao: number
+    mediaAvaliacao: number
+    totalAvaliacoes: number
     _all: number
   }
 
@@ -3660,6 +4080,8 @@ export namespace Prisma {
     idUsuario?: true
     valorAtendimento?: true
     raioAtendimento?: true
+    mediaAvaliacao?: true
+    totalAvaliacoes?: true
   }
 
   export type FisioterapeutaSumAggregateInputType = {
@@ -3667,33 +4089,53 @@ export namespace Prisma {
     idUsuario?: true
     valorAtendimento?: true
     raioAtendimento?: true
+    mediaAvaliacao?: true
+    totalAvaliacoes?: true
   }
 
   export type FisioterapeutaMinAggregateInputType = {
     idFisioterapeuta?: true
     idUsuario?: true
     crefito?: true
+    especialidade?: true
+    bio?: true
+    fotoPerfil?: true
+    fotoDocumentoCrefito?: true
     valorAtendimento?: true
     raioAtendimento?: true
-    especialidade?: true
+    statusVerificacao?: true
+    mediaAvaliacao?: true
+    totalAvaliacoes?: true
   }
 
   export type FisioterapeutaMaxAggregateInputType = {
     idFisioterapeuta?: true
     idUsuario?: true
     crefito?: true
+    especialidade?: true
+    bio?: true
+    fotoPerfil?: true
+    fotoDocumentoCrefito?: true
     valorAtendimento?: true
     raioAtendimento?: true
-    especialidade?: true
+    statusVerificacao?: true
+    mediaAvaliacao?: true
+    totalAvaliacoes?: true
   }
 
   export type FisioterapeutaCountAggregateInputType = {
     idFisioterapeuta?: true
     idUsuario?: true
     crefito?: true
+    especialidade?: true
+    bio?: true
+    fotoPerfil?: true
+    fotoDocumentoCrefito?: true
     valorAtendimento?: true
     raioAtendimento?: true
-    especialidade?: true
+    statusVerificacao?: true
+    mediaAvaliacao?: true
+    totalAvaliacoes?: true
     _all?: true
   }
 
@@ -3787,9 +4229,15 @@ export namespace Prisma {
     idFisioterapeuta: number
     idUsuario: number
     crefito: string
+    especialidade: string | null
+    bio: string | null
+    fotoPerfil: string | null
+    fotoDocumentoCrefito: string | null
     valorAtendimento: Decimal | null
     raioAtendimento: number | null
-    especialidade: string | null
+    statusVerificacao: $Enums.StatusVerificacao
+    mediaAvaliacao: number
+    totalAvaliacoes: number
     _count: FisioterapeutaCountAggregateOutputType | null
     _avg: FisioterapeutaAvgAggregateOutputType | null
     _sum: FisioterapeutaSumAggregateOutputType | null
@@ -3815,19 +4263,35 @@ export namespace Prisma {
     idFisioterapeuta?: boolean
     idUsuario?: boolean
     crefito?: boolean
+    especialidade?: boolean
+    bio?: boolean
+    fotoPerfil?: boolean
+    fotoDocumentoCrefito?: boolean
     valorAtendimento?: boolean
     raioAtendimento?: boolean
-    especialidade?: boolean
+    statusVerificacao?: boolean
+    mediaAvaliacao?: boolean
+    totalAvaliacoes?: boolean
     usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
+    disponibilidades?: boolean | Fisioterapeuta$disponibilidadesArgs<ExtArgs>
+    agendamentos?: boolean | Fisioterapeuta$agendamentosArgs<ExtArgs>
+    avaliacoes?: boolean | Fisioterapeuta$avaliacoesArgs<ExtArgs>
+    _count?: boolean | FisioterapeutaCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["fisioterapeuta"]>
 
   export type FisioterapeutaSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     idFisioterapeuta?: boolean
     idUsuario?: boolean
     crefito?: boolean
+    especialidade?: boolean
+    bio?: boolean
+    fotoPerfil?: boolean
+    fotoDocumentoCrefito?: boolean
     valorAtendimento?: boolean
     raioAtendimento?: boolean
-    especialidade?: boolean
+    statusVerificacao?: boolean
+    mediaAvaliacao?: boolean
+    totalAvaliacoes?: boolean
     usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["fisioterapeuta"]>
 
@@ -3835,9 +4299,15 @@ export namespace Prisma {
     idFisioterapeuta?: boolean
     idUsuario?: boolean
     crefito?: boolean
+    especialidade?: boolean
+    bio?: boolean
+    fotoPerfil?: boolean
+    fotoDocumentoCrefito?: boolean
     valorAtendimento?: boolean
     raioAtendimento?: boolean
-    especialidade?: boolean
+    statusVerificacao?: boolean
+    mediaAvaliacao?: boolean
+    totalAvaliacoes?: boolean
     usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["fisioterapeuta"]>
 
@@ -3845,14 +4315,24 @@ export namespace Prisma {
     idFisioterapeuta?: boolean
     idUsuario?: boolean
     crefito?: boolean
+    especialidade?: boolean
+    bio?: boolean
+    fotoPerfil?: boolean
+    fotoDocumentoCrefito?: boolean
     valorAtendimento?: boolean
     raioAtendimento?: boolean
-    especialidade?: boolean
+    statusVerificacao?: boolean
+    mediaAvaliacao?: boolean
+    totalAvaliacoes?: boolean
   }
 
-  export type FisioterapeutaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idFisioterapeuta" | "idUsuario" | "crefito" | "valorAtendimento" | "raioAtendimento" | "especialidade", ExtArgs["result"]["fisioterapeuta"]>
+  export type FisioterapeutaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idFisioterapeuta" | "idUsuario" | "crefito" | "especialidade" | "bio" | "fotoPerfil" | "fotoDocumentoCrefito" | "valorAtendimento" | "raioAtendimento" | "statusVerificacao" | "mediaAvaliacao" | "totalAvaliacoes", ExtArgs["result"]["fisioterapeuta"]>
   export type FisioterapeutaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
+    disponibilidades?: boolean | Fisioterapeuta$disponibilidadesArgs<ExtArgs>
+    agendamentos?: boolean | Fisioterapeuta$agendamentosArgs<ExtArgs>
+    avaliacoes?: boolean | Fisioterapeuta$avaliacoesArgs<ExtArgs>
+    _count?: boolean | FisioterapeutaCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type FisioterapeutaIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
@@ -3865,14 +4345,23 @@ export namespace Prisma {
     name: "Fisioterapeuta"
     objects: {
       usuario: Prisma.$UsuarioPayload<ExtArgs>
+      disponibilidades: Prisma.$DisponibilidadePayload<ExtArgs>[]
+      agendamentos: Prisma.$AgendamentoPayload<ExtArgs>[]
+      avaliacoes: Prisma.$AvaliacaoPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       idFisioterapeuta: number
       idUsuario: number
       crefito: string
+      especialidade: string | null
+      bio: string | null
+      fotoPerfil: string | null
+      fotoDocumentoCrefito: string | null
       valorAtendimento: Prisma.Decimal | null
       raioAtendimento: number | null
-      especialidade: string | null
+      statusVerificacao: $Enums.StatusVerificacao
+      mediaAvaliacao: number
+      totalAvaliacoes: number
     }, ExtArgs["result"]["fisioterapeuta"]>
     composites: {}
   }
@@ -4268,6 +4757,9 @@ export namespace Prisma {
   export interface Prisma__FisioterapeutaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     usuario<T extends UsuarioDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UsuarioDefaultArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    disponibilidades<T extends Fisioterapeuta$disponibilidadesArgs<ExtArgs> = {}>(args?: Subset<T, Fisioterapeuta$disponibilidadesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DisponibilidadePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    agendamentos<T extends Fisioterapeuta$agendamentosArgs<ExtArgs> = {}>(args?: Subset<T, Fisioterapeuta$agendamentosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgendamentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    avaliacoes<T extends Fisioterapeuta$avaliacoesArgs<ExtArgs> = {}>(args?: Subset<T, Fisioterapeuta$avaliacoesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvaliacaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4300,9 +4792,15 @@ export namespace Prisma {
     readonly idFisioterapeuta: FieldRef<"Fisioterapeuta", 'Int'>
     readonly idUsuario: FieldRef<"Fisioterapeuta", 'Int'>
     readonly crefito: FieldRef<"Fisioterapeuta", 'String'>
+    readonly especialidade: FieldRef<"Fisioterapeuta", 'String'>
+    readonly bio: FieldRef<"Fisioterapeuta", 'String'>
+    readonly fotoPerfil: FieldRef<"Fisioterapeuta", 'String'>
+    readonly fotoDocumentoCrefito: FieldRef<"Fisioterapeuta", 'String'>
     readonly valorAtendimento: FieldRef<"Fisioterapeuta", 'Decimal'>
     readonly raioAtendimento: FieldRef<"Fisioterapeuta", 'Int'>
-    readonly especialidade: FieldRef<"Fisioterapeuta", 'String'>
+    readonly statusVerificacao: FieldRef<"Fisioterapeuta", 'StatusVerificacao'>
+    readonly mediaAvaliacao: FieldRef<"Fisioterapeuta", 'Float'>
+    readonly totalAvaliacoes: FieldRef<"Fisioterapeuta", 'Int'>
   }
     
 
@@ -4704,6 +5202,78 @@ export namespace Prisma {
   }
 
   /**
+   * Fisioterapeuta.disponibilidades
+   */
+  export type Fisioterapeuta$disponibilidadesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Disponibilidade
+     */
+    select?: DisponibilidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Disponibilidade
+     */
+    omit?: DisponibilidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DisponibilidadeInclude<ExtArgs> | null
+    where?: DisponibilidadeWhereInput
+    orderBy?: DisponibilidadeOrderByWithRelationInput | DisponibilidadeOrderByWithRelationInput[]
+    cursor?: DisponibilidadeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DisponibilidadeScalarFieldEnum | DisponibilidadeScalarFieldEnum[]
+  }
+
+  /**
+   * Fisioterapeuta.agendamentos
+   */
+  export type Fisioterapeuta$agendamentosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agendamento
+     */
+    select?: AgendamentoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Agendamento
+     */
+    omit?: AgendamentoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgendamentoInclude<ExtArgs> | null
+    where?: AgendamentoWhereInput
+    orderBy?: AgendamentoOrderByWithRelationInput | AgendamentoOrderByWithRelationInput[]
+    cursor?: AgendamentoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AgendamentoScalarFieldEnum | AgendamentoScalarFieldEnum[]
+  }
+
+  /**
+   * Fisioterapeuta.avaliacoes
+   */
+  export type Fisioterapeuta$avaliacoesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Avaliacao
+     */
+    select?: AvaliacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Avaliacao
+     */
+    omit?: AvaliacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvaliacaoInclude<ExtArgs> | null
+    where?: AvaliacaoWhereInput
+    orderBy?: AvaliacaoOrderByWithRelationInput | AvaliacaoOrderByWithRelationInput[]
+    cursor?: AvaliacaoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AvaliacaoScalarFieldEnum | AvaliacaoScalarFieldEnum[]
+  }
+
+  /**
    * Fisioterapeuta without action
    */
   export type FisioterapeutaDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4925,6 +5495,8 @@ export namespace Prisma {
     convenio?: boolean
     descricao?: boolean
     usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
+    agendamentos?: boolean | Paciente$agendamentosArgs<ExtArgs>
+    _count?: boolean | PacienteCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["paciente"]>
 
   export type PacienteSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -4956,6 +5528,8 @@ export namespace Prisma {
   export type PacienteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idPaciente" | "idUsuario" | "cpf" | "convenio" | "descricao", ExtArgs["result"]["paciente"]>
   export type PacienteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
+    agendamentos?: boolean | Paciente$agendamentosArgs<ExtArgs>
+    _count?: boolean | PacienteCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type PacienteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
@@ -4968,6 +5542,7 @@ export namespace Prisma {
     name: "Paciente"
     objects: {
       usuario: Prisma.$UsuarioPayload<ExtArgs>
+      agendamentos: Prisma.$AgendamentoPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       idPaciente: number
@@ -5370,6 +5945,7 @@ export namespace Prisma {
   export interface Prisma__PacienteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     usuario<T extends UsuarioDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UsuarioDefaultArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    agendamentos<T extends Paciente$agendamentosArgs<ExtArgs> = {}>(args?: Subset<T, Paciente$agendamentosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgendamentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5805,6 +6381,30 @@ export namespace Prisma {
   }
 
   /**
+   * Paciente.agendamentos
+   */
+  export type Paciente$agendamentosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agendamento
+     */
+    select?: AgendamentoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Agendamento
+     */
+    omit?: AgendamentoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgendamentoInclude<ExtArgs> | null
+    where?: AgendamentoWhereInput
+    orderBy?: AgendamentoOrderByWithRelationInput | AgendamentoOrderByWithRelationInput[]
+    cursor?: AgendamentoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AgendamentoScalarFieldEnum | AgendamentoScalarFieldEnum[]
+  }
+
+  /**
    * Paciente without action
    */
   export type PacienteDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5820,6 +6420,3425 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: PacienteInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Disponibilidade
+   */
+
+  export type AggregateDisponibilidade = {
+    _count: DisponibilidadeCountAggregateOutputType | null
+    _avg: DisponibilidadeAvgAggregateOutputType | null
+    _sum: DisponibilidadeSumAggregateOutputType | null
+    _min: DisponibilidadeMinAggregateOutputType | null
+    _max: DisponibilidadeMaxAggregateOutputType | null
+  }
+
+  export type DisponibilidadeAvgAggregateOutputType = {
+    idDisponibilidade: number | null
+    idFisioterapeuta: number | null
+  }
+
+  export type DisponibilidadeSumAggregateOutputType = {
+    idDisponibilidade: number | null
+    idFisioterapeuta: number | null
+  }
+
+  export type DisponibilidadeMinAggregateOutputType = {
+    idDisponibilidade: number | null
+    idFisioterapeuta: number | null
+    diaSemana: $Enums.DiaSemana | null
+    horaInicio: string | null
+    horaFim: string | null
+  }
+
+  export type DisponibilidadeMaxAggregateOutputType = {
+    idDisponibilidade: number | null
+    idFisioterapeuta: number | null
+    diaSemana: $Enums.DiaSemana | null
+    horaInicio: string | null
+    horaFim: string | null
+  }
+
+  export type DisponibilidadeCountAggregateOutputType = {
+    idDisponibilidade: number
+    idFisioterapeuta: number
+    diaSemana: number
+    horaInicio: number
+    horaFim: number
+    _all: number
+  }
+
+
+  export type DisponibilidadeAvgAggregateInputType = {
+    idDisponibilidade?: true
+    idFisioterapeuta?: true
+  }
+
+  export type DisponibilidadeSumAggregateInputType = {
+    idDisponibilidade?: true
+    idFisioterapeuta?: true
+  }
+
+  export type DisponibilidadeMinAggregateInputType = {
+    idDisponibilidade?: true
+    idFisioterapeuta?: true
+    diaSemana?: true
+    horaInicio?: true
+    horaFim?: true
+  }
+
+  export type DisponibilidadeMaxAggregateInputType = {
+    idDisponibilidade?: true
+    idFisioterapeuta?: true
+    diaSemana?: true
+    horaInicio?: true
+    horaFim?: true
+  }
+
+  export type DisponibilidadeCountAggregateInputType = {
+    idDisponibilidade?: true
+    idFisioterapeuta?: true
+    diaSemana?: true
+    horaInicio?: true
+    horaFim?: true
+    _all?: true
+  }
+
+  export type DisponibilidadeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Disponibilidade to aggregate.
+     */
+    where?: DisponibilidadeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Disponibilidades to fetch.
+     */
+    orderBy?: DisponibilidadeOrderByWithRelationInput | DisponibilidadeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DisponibilidadeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Disponibilidades from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Disponibilidades.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Disponibilidades
+    **/
+    _count?: true | DisponibilidadeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DisponibilidadeAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DisponibilidadeSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DisponibilidadeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DisponibilidadeMaxAggregateInputType
+  }
+
+  export type GetDisponibilidadeAggregateType<T extends DisponibilidadeAggregateArgs> = {
+        [P in keyof T & keyof AggregateDisponibilidade]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDisponibilidade[P]>
+      : GetScalarType<T[P], AggregateDisponibilidade[P]>
+  }
+
+
+
+
+  export type DisponibilidadeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DisponibilidadeWhereInput
+    orderBy?: DisponibilidadeOrderByWithAggregationInput | DisponibilidadeOrderByWithAggregationInput[]
+    by: DisponibilidadeScalarFieldEnum[] | DisponibilidadeScalarFieldEnum
+    having?: DisponibilidadeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DisponibilidadeCountAggregateInputType | true
+    _avg?: DisponibilidadeAvgAggregateInputType
+    _sum?: DisponibilidadeSumAggregateInputType
+    _min?: DisponibilidadeMinAggregateInputType
+    _max?: DisponibilidadeMaxAggregateInputType
+  }
+
+  export type DisponibilidadeGroupByOutputType = {
+    idDisponibilidade: number
+    idFisioterapeuta: number
+    diaSemana: $Enums.DiaSemana
+    horaInicio: string
+    horaFim: string
+    _count: DisponibilidadeCountAggregateOutputType | null
+    _avg: DisponibilidadeAvgAggregateOutputType | null
+    _sum: DisponibilidadeSumAggregateOutputType | null
+    _min: DisponibilidadeMinAggregateOutputType | null
+    _max: DisponibilidadeMaxAggregateOutputType | null
+  }
+
+  type GetDisponibilidadeGroupByPayload<T extends DisponibilidadeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DisponibilidadeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DisponibilidadeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DisponibilidadeGroupByOutputType[P]>
+            : GetScalarType<T[P], DisponibilidadeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DisponibilidadeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    idDisponibilidade?: boolean
+    idFisioterapeuta?: boolean
+    diaSemana?: boolean
+    horaInicio?: boolean
+    horaFim?: boolean
+    fisioterapeuta?: boolean | FisioterapeutaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["disponibilidade"]>
+
+  export type DisponibilidadeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    idDisponibilidade?: boolean
+    idFisioterapeuta?: boolean
+    diaSemana?: boolean
+    horaInicio?: boolean
+    horaFim?: boolean
+    fisioterapeuta?: boolean | FisioterapeutaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["disponibilidade"]>
+
+  export type DisponibilidadeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    idDisponibilidade?: boolean
+    idFisioterapeuta?: boolean
+    diaSemana?: boolean
+    horaInicio?: boolean
+    horaFim?: boolean
+    fisioterapeuta?: boolean | FisioterapeutaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["disponibilidade"]>
+
+  export type DisponibilidadeSelectScalar = {
+    idDisponibilidade?: boolean
+    idFisioterapeuta?: boolean
+    diaSemana?: boolean
+    horaInicio?: boolean
+    horaFim?: boolean
+  }
+
+  export type DisponibilidadeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idDisponibilidade" | "idFisioterapeuta" | "diaSemana" | "horaInicio" | "horaFim", ExtArgs["result"]["disponibilidade"]>
+  export type DisponibilidadeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    fisioterapeuta?: boolean | FisioterapeutaDefaultArgs<ExtArgs>
+  }
+  export type DisponibilidadeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    fisioterapeuta?: boolean | FisioterapeutaDefaultArgs<ExtArgs>
+  }
+  export type DisponibilidadeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    fisioterapeuta?: boolean | FisioterapeutaDefaultArgs<ExtArgs>
+  }
+
+  export type $DisponibilidadePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Disponibilidade"
+    objects: {
+      fisioterapeuta: Prisma.$FisioterapeutaPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      idDisponibilidade: number
+      idFisioterapeuta: number
+      diaSemana: $Enums.DiaSemana
+      horaInicio: string
+      horaFim: string
+    }, ExtArgs["result"]["disponibilidade"]>
+    composites: {}
+  }
+
+  type DisponibilidadeGetPayload<S extends boolean | null | undefined | DisponibilidadeDefaultArgs> = $Result.GetResult<Prisma.$DisponibilidadePayload, S>
+
+  type DisponibilidadeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DisponibilidadeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DisponibilidadeCountAggregateInputType | true
+    }
+
+  export interface DisponibilidadeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Disponibilidade'], meta: { name: 'Disponibilidade' } }
+    /**
+     * Find zero or one Disponibilidade that matches the filter.
+     * @param {DisponibilidadeFindUniqueArgs} args - Arguments to find a Disponibilidade
+     * @example
+     * // Get one Disponibilidade
+     * const disponibilidade = await prisma.disponibilidade.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DisponibilidadeFindUniqueArgs>(args: SelectSubset<T, DisponibilidadeFindUniqueArgs<ExtArgs>>): Prisma__DisponibilidadeClient<$Result.GetResult<Prisma.$DisponibilidadePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Disponibilidade that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DisponibilidadeFindUniqueOrThrowArgs} args - Arguments to find a Disponibilidade
+     * @example
+     * // Get one Disponibilidade
+     * const disponibilidade = await prisma.disponibilidade.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DisponibilidadeFindUniqueOrThrowArgs>(args: SelectSubset<T, DisponibilidadeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DisponibilidadeClient<$Result.GetResult<Prisma.$DisponibilidadePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Disponibilidade that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DisponibilidadeFindFirstArgs} args - Arguments to find a Disponibilidade
+     * @example
+     * // Get one Disponibilidade
+     * const disponibilidade = await prisma.disponibilidade.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DisponibilidadeFindFirstArgs>(args?: SelectSubset<T, DisponibilidadeFindFirstArgs<ExtArgs>>): Prisma__DisponibilidadeClient<$Result.GetResult<Prisma.$DisponibilidadePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Disponibilidade that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DisponibilidadeFindFirstOrThrowArgs} args - Arguments to find a Disponibilidade
+     * @example
+     * // Get one Disponibilidade
+     * const disponibilidade = await prisma.disponibilidade.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DisponibilidadeFindFirstOrThrowArgs>(args?: SelectSubset<T, DisponibilidadeFindFirstOrThrowArgs<ExtArgs>>): Prisma__DisponibilidadeClient<$Result.GetResult<Prisma.$DisponibilidadePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Disponibilidades that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DisponibilidadeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Disponibilidades
+     * const disponibilidades = await prisma.disponibilidade.findMany()
+     * 
+     * // Get first 10 Disponibilidades
+     * const disponibilidades = await prisma.disponibilidade.findMany({ take: 10 })
+     * 
+     * // Only select the `idDisponibilidade`
+     * const disponibilidadeWithIdDisponibilidadeOnly = await prisma.disponibilidade.findMany({ select: { idDisponibilidade: true } })
+     * 
+     */
+    findMany<T extends DisponibilidadeFindManyArgs>(args?: SelectSubset<T, DisponibilidadeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DisponibilidadePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Disponibilidade.
+     * @param {DisponibilidadeCreateArgs} args - Arguments to create a Disponibilidade.
+     * @example
+     * // Create one Disponibilidade
+     * const Disponibilidade = await prisma.disponibilidade.create({
+     *   data: {
+     *     // ... data to create a Disponibilidade
+     *   }
+     * })
+     * 
+     */
+    create<T extends DisponibilidadeCreateArgs>(args: SelectSubset<T, DisponibilidadeCreateArgs<ExtArgs>>): Prisma__DisponibilidadeClient<$Result.GetResult<Prisma.$DisponibilidadePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Disponibilidades.
+     * @param {DisponibilidadeCreateManyArgs} args - Arguments to create many Disponibilidades.
+     * @example
+     * // Create many Disponibilidades
+     * const disponibilidade = await prisma.disponibilidade.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DisponibilidadeCreateManyArgs>(args?: SelectSubset<T, DisponibilidadeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Disponibilidades and returns the data saved in the database.
+     * @param {DisponibilidadeCreateManyAndReturnArgs} args - Arguments to create many Disponibilidades.
+     * @example
+     * // Create many Disponibilidades
+     * const disponibilidade = await prisma.disponibilidade.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Disponibilidades and only return the `idDisponibilidade`
+     * const disponibilidadeWithIdDisponibilidadeOnly = await prisma.disponibilidade.createManyAndReturn({
+     *   select: { idDisponibilidade: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DisponibilidadeCreateManyAndReturnArgs>(args?: SelectSubset<T, DisponibilidadeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DisponibilidadePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Disponibilidade.
+     * @param {DisponibilidadeDeleteArgs} args - Arguments to delete one Disponibilidade.
+     * @example
+     * // Delete one Disponibilidade
+     * const Disponibilidade = await prisma.disponibilidade.delete({
+     *   where: {
+     *     // ... filter to delete one Disponibilidade
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DisponibilidadeDeleteArgs>(args: SelectSubset<T, DisponibilidadeDeleteArgs<ExtArgs>>): Prisma__DisponibilidadeClient<$Result.GetResult<Prisma.$DisponibilidadePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Disponibilidade.
+     * @param {DisponibilidadeUpdateArgs} args - Arguments to update one Disponibilidade.
+     * @example
+     * // Update one Disponibilidade
+     * const disponibilidade = await prisma.disponibilidade.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DisponibilidadeUpdateArgs>(args: SelectSubset<T, DisponibilidadeUpdateArgs<ExtArgs>>): Prisma__DisponibilidadeClient<$Result.GetResult<Prisma.$DisponibilidadePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Disponibilidades.
+     * @param {DisponibilidadeDeleteManyArgs} args - Arguments to filter Disponibilidades to delete.
+     * @example
+     * // Delete a few Disponibilidades
+     * const { count } = await prisma.disponibilidade.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DisponibilidadeDeleteManyArgs>(args?: SelectSubset<T, DisponibilidadeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Disponibilidades.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DisponibilidadeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Disponibilidades
+     * const disponibilidade = await prisma.disponibilidade.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DisponibilidadeUpdateManyArgs>(args: SelectSubset<T, DisponibilidadeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Disponibilidades and returns the data updated in the database.
+     * @param {DisponibilidadeUpdateManyAndReturnArgs} args - Arguments to update many Disponibilidades.
+     * @example
+     * // Update many Disponibilidades
+     * const disponibilidade = await prisma.disponibilidade.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Disponibilidades and only return the `idDisponibilidade`
+     * const disponibilidadeWithIdDisponibilidadeOnly = await prisma.disponibilidade.updateManyAndReturn({
+     *   select: { idDisponibilidade: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DisponibilidadeUpdateManyAndReturnArgs>(args: SelectSubset<T, DisponibilidadeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DisponibilidadePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Disponibilidade.
+     * @param {DisponibilidadeUpsertArgs} args - Arguments to update or create a Disponibilidade.
+     * @example
+     * // Update or create a Disponibilidade
+     * const disponibilidade = await prisma.disponibilidade.upsert({
+     *   create: {
+     *     // ... data to create a Disponibilidade
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Disponibilidade we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DisponibilidadeUpsertArgs>(args: SelectSubset<T, DisponibilidadeUpsertArgs<ExtArgs>>): Prisma__DisponibilidadeClient<$Result.GetResult<Prisma.$DisponibilidadePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Disponibilidades.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DisponibilidadeCountArgs} args - Arguments to filter Disponibilidades to count.
+     * @example
+     * // Count the number of Disponibilidades
+     * const count = await prisma.disponibilidade.count({
+     *   where: {
+     *     // ... the filter for the Disponibilidades we want to count
+     *   }
+     * })
+    **/
+    count<T extends DisponibilidadeCountArgs>(
+      args?: Subset<T, DisponibilidadeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DisponibilidadeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Disponibilidade.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DisponibilidadeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DisponibilidadeAggregateArgs>(args: Subset<T, DisponibilidadeAggregateArgs>): Prisma.PrismaPromise<GetDisponibilidadeAggregateType<T>>
+
+    /**
+     * Group by Disponibilidade.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DisponibilidadeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DisponibilidadeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DisponibilidadeGroupByArgs['orderBy'] }
+        : { orderBy?: DisponibilidadeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DisponibilidadeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDisponibilidadeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Disponibilidade model
+   */
+  readonly fields: DisponibilidadeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Disponibilidade.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DisponibilidadeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    fisioterapeuta<T extends FisioterapeutaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FisioterapeutaDefaultArgs<ExtArgs>>): Prisma__FisioterapeutaClient<$Result.GetResult<Prisma.$FisioterapeutaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Disponibilidade model
+   */
+  interface DisponibilidadeFieldRefs {
+    readonly idDisponibilidade: FieldRef<"Disponibilidade", 'Int'>
+    readonly idFisioterapeuta: FieldRef<"Disponibilidade", 'Int'>
+    readonly diaSemana: FieldRef<"Disponibilidade", 'DiaSemana'>
+    readonly horaInicio: FieldRef<"Disponibilidade", 'String'>
+    readonly horaFim: FieldRef<"Disponibilidade", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Disponibilidade findUnique
+   */
+  export type DisponibilidadeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Disponibilidade
+     */
+    select?: DisponibilidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Disponibilidade
+     */
+    omit?: DisponibilidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DisponibilidadeInclude<ExtArgs> | null
+    /**
+     * Filter, which Disponibilidade to fetch.
+     */
+    where: DisponibilidadeWhereUniqueInput
+  }
+
+  /**
+   * Disponibilidade findUniqueOrThrow
+   */
+  export type DisponibilidadeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Disponibilidade
+     */
+    select?: DisponibilidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Disponibilidade
+     */
+    omit?: DisponibilidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DisponibilidadeInclude<ExtArgs> | null
+    /**
+     * Filter, which Disponibilidade to fetch.
+     */
+    where: DisponibilidadeWhereUniqueInput
+  }
+
+  /**
+   * Disponibilidade findFirst
+   */
+  export type DisponibilidadeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Disponibilidade
+     */
+    select?: DisponibilidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Disponibilidade
+     */
+    omit?: DisponibilidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DisponibilidadeInclude<ExtArgs> | null
+    /**
+     * Filter, which Disponibilidade to fetch.
+     */
+    where?: DisponibilidadeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Disponibilidades to fetch.
+     */
+    orderBy?: DisponibilidadeOrderByWithRelationInput | DisponibilidadeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Disponibilidades.
+     */
+    cursor?: DisponibilidadeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Disponibilidades from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Disponibilidades.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Disponibilidades.
+     */
+    distinct?: DisponibilidadeScalarFieldEnum | DisponibilidadeScalarFieldEnum[]
+  }
+
+  /**
+   * Disponibilidade findFirstOrThrow
+   */
+  export type DisponibilidadeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Disponibilidade
+     */
+    select?: DisponibilidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Disponibilidade
+     */
+    omit?: DisponibilidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DisponibilidadeInclude<ExtArgs> | null
+    /**
+     * Filter, which Disponibilidade to fetch.
+     */
+    where?: DisponibilidadeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Disponibilidades to fetch.
+     */
+    orderBy?: DisponibilidadeOrderByWithRelationInput | DisponibilidadeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Disponibilidades.
+     */
+    cursor?: DisponibilidadeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Disponibilidades from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Disponibilidades.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Disponibilidades.
+     */
+    distinct?: DisponibilidadeScalarFieldEnum | DisponibilidadeScalarFieldEnum[]
+  }
+
+  /**
+   * Disponibilidade findMany
+   */
+  export type DisponibilidadeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Disponibilidade
+     */
+    select?: DisponibilidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Disponibilidade
+     */
+    omit?: DisponibilidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DisponibilidadeInclude<ExtArgs> | null
+    /**
+     * Filter, which Disponibilidades to fetch.
+     */
+    where?: DisponibilidadeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Disponibilidades to fetch.
+     */
+    orderBy?: DisponibilidadeOrderByWithRelationInput | DisponibilidadeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Disponibilidades.
+     */
+    cursor?: DisponibilidadeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Disponibilidades from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Disponibilidades.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Disponibilidades.
+     */
+    distinct?: DisponibilidadeScalarFieldEnum | DisponibilidadeScalarFieldEnum[]
+  }
+
+  /**
+   * Disponibilidade create
+   */
+  export type DisponibilidadeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Disponibilidade
+     */
+    select?: DisponibilidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Disponibilidade
+     */
+    omit?: DisponibilidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DisponibilidadeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Disponibilidade.
+     */
+    data: XOR<DisponibilidadeCreateInput, DisponibilidadeUncheckedCreateInput>
+  }
+
+  /**
+   * Disponibilidade createMany
+   */
+  export type DisponibilidadeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Disponibilidades.
+     */
+    data: DisponibilidadeCreateManyInput | DisponibilidadeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Disponibilidade createManyAndReturn
+   */
+  export type DisponibilidadeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Disponibilidade
+     */
+    select?: DisponibilidadeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Disponibilidade
+     */
+    omit?: DisponibilidadeOmit<ExtArgs> | null
+    /**
+     * The data used to create many Disponibilidades.
+     */
+    data: DisponibilidadeCreateManyInput | DisponibilidadeCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DisponibilidadeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Disponibilidade update
+   */
+  export type DisponibilidadeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Disponibilidade
+     */
+    select?: DisponibilidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Disponibilidade
+     */
+    omit?: DisponibilidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DisponibilidadeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Disponibilidade.
+     */
+    data: XOR<DisponibilidadeUpdateInput, DisponibilidadeUncheckedUpdateInput>
+    /**
+     * Choose, which Disponibilidade to update.
+     */
+    where: DisponibilidadeWhereUniqueInput
+  }
+
+  /**
+   * Disponibilidade updateMany
+   */
+  export type DisponibilidadeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Disponibilidades.
+     */
+    data: XOR<DisponibilidadeUpdateManyMutationInput, DisponibilidadeUncheckedUpdateManyInput>
+    /**
+     * Filter which Disponibilidades to update
+     */
+    where?: DisponibilidadeWhereInput
+    /**
+     * Limit how many Disponibilidades to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Disponibilidade updateManyAndReturn
+   */
+  export type DisponibilidadeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Disponibilidade
+     */
+    select?: DisponibilidadeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Disponibilidade
+     */
+    omit?: DisponibilidadeOmit<ExtArgs> | null
+    /**
+     * The data used to update Disponibilidades.
+     */
+    data: XOR<DisponibilidadeUpdateManyMutationInput, DisponibilidadeUncheckedUpdateManyInput>
+    /**
+     * Filter which Disponibilidades to update
+     */
+    where?: DisponibilidadeWhereInput
+    /**
+     * Limit how many Disponibilidades to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DisponibilidadeIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Disponibilidade upsert
+   */
+  export type DisponibilidadeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Disponibilidade
+     */
+    select?: DisponibilidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Disponibilidade
+     */
+    omit?: DisponibilidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DisponibilidadeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Disponibilidade to update in case it exists.
+     */
+    where: DisponibilidadeWhereUniqueInput
+    /**
+     * In case the Disponibilidade found by the `where` argument doesn't exist, create a new Disponibilidade with this data.
+     */
+    create: XOR<DisponibilidadeCreateInput, DisponibilidadeUncheckedCreateInput>
+    /**
+     * In case the Disponibilidade was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DisponibilidadeUpdateInput, DisponibilidadeUncheckedUpdateInput>
+  }
+
+  /**
+   * Disponibilidade delete
+   */
+  export type DisponibilidadeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Disponibilidade
+     */
+    select?: DisponibilidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Disponibilidade
+     */
+    omit?: DisponibilidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DisponibilidadeInclude<ExtArgs> | null
+    /**
+     * Filter which Disponibilidade to delete.
+     */
+    where: DisponibilidadeWhereUniqueInput
+  }
+
+  /**
+   * Disponibilidade deleteMany
+   */
+  export type DisponibilidadeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Disponibilidades to delete
+     */
+    where?: DisponibilidadeWhereInput
+    /**
+     * Limit how many Disponibilidades to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Disponibilidade without action
+   */
+  export type DisponibilidadeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Disponibilidade
+     */
+    select?: DisponibilidadeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Disponibilidade
+     */
+    omit?: DisponibilidadeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DisponibilidadeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Agendamento
+   */
+
+  export type AggregateAgendamento = {
+    _count: AgendamentoCountAggregateOutputType | null
+    _avg: AgendamentoAvgAggregateOutputType | null
+    _sum: AgendamentoSumAggregateOutputType | null
+    _min: AgendamentoMinAggregateOutputType | null
+    _max: AgendamentoMaxAggregateOutputType | null
+  }
+
+  export type AgendamentoAvgAggregateOutputType = {
+    idAgendamento: number | null
+    idPaciente: number | null
+    idFisioterapeuta: number | null
+  }
+
+  export type AgendamentoSumAggregateOutputType = {
+    idAgendamento: number | null
+    idPaciente: number | null
+    idFisioterapeuta: number | null
+  }
+
+  export type AgendamentoMinAggregateOutputType = {
+    idAgendamento: number | null
+    idPaciente: number | null
+    idFisioterapeuta: number | null
+    dataHora: Date | null
+    status: $Enums.StatusAgendamento | null
+    observacoes: string | null
+    expiresAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AgendamentoMaxAggregateOutputType = {
+    idAgendamento: number | null
+    idPaciente: number | null
+    idFisioterapeuta: number | null
+    dataHora: Date | null
+    status: $Enums.StatusAgendamento | null
+    observacoes: string | null
+    expiresAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AgendamentoCountAggregateOutputType = {
+    idAgendamento: number
+    idPaciente: number
+    idFisioterapeuta: number
+    dataHora: number
+    status: number
+    observacoes: number
+    expiresAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AgendamentoAvgAggregateInputType = {
+    idAgendamento?: true
+    idPaciente?: true
+    idFisioterapeuta?: true
+  }
+
+  export type AgendamentoSumAggregateInputType = {
+    idAgendamento?: true
+    idPaciente?: true
+    idFisioterapeuta?: true
+  }
+
+  export type AgendamentoMinAggregateInputType = {
+    idAgendamento?: true
+    idPaciente?: true
+    idFisioterapeuta?: true
+    dataHora?: true
+    status?: true
+    observacoes?: true
+    expiresAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AgendamentoMaxAggregateInputType = {
+    idAgendamento?: true
+    idPaciente?: true
+    idFisioterapeuta?: true
+    dataHora?: true
+    status?: true
+    observacoes?: true
+    expiresAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AgendamentoCountAggregateInputType = {
+    idAgendamento?: true
+    idPaciente?: true
+    idFisioterapeuta?: true
+    dataHora?: true
+    status?: true
+    observacoes?: true
+    expiresAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AgendamentoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Agendamento to aggregate.
+     */
+    where?: AgendamentoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Agendamentos to fetch.
+     */
+    orderBy?: AgendamentoOrderByWithRelationInput | AgendamentoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AgendamentoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Agendamentos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Agendamentos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Agendamentos
+    **/
+    _count?: true | AgendamentoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AgendamentoAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AgendamentoSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AgendamentoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AgendamentoMaxAggregateInputType
+  }
+
+  export type GetAgendamentoAggregateType<T extends AgendamentoAggregateArgs> = {
+        [P in keyof T & keyof AggregateAgendamento]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAgendamento[P]>
+      : GetScalarType<T[P], AggregateAgendamento[P]>
+  }
+
+
+
+
+  export type AgendamentoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AgendamentoWhereInput
+    orderBy?: AgendamentoOrderByWithAggregationInput | AgendamentoOrderByWithAggregationInput[]
+    by: AgendamentoScalarFieldEnum[] | AgendamentoScalarFieldEnum
+    having?: AgendamentoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AgendamentoCountAggregateInputType | true
+    _avg?: AgendamentoAvgAggregateInputType
+    _sum?: AgendamentoSumAggregateInputType
+    _min?: AgendamentoMinAggregateInputType
+    _max?: AgendamentoMaxAggregateInputType
+  }
+
+  export type AgendamentoGroupByOutputType = {
+    idAgendamento: number
+    idPaciente: number
+    idFisioterapeuta: number
+    dataHora: Date
+    status: $Enums.StatusAgendamento
+    observacoes: string | null
+    expiresAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: AgendamentoCountAggregateOutputType | null
+    _avg: AgendamentoAvgAggregateOutputType | null
+    _sum: AgendamentoSumAggregateOutputType | null
+    _min: AgendamentoMinAggregateOutputType | null
+    _max: AgendamentoMaxAggregateOutputType | null
+  }
+
+  type GetAgendamentoGroupByPayload<T extends AgendamentoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AgendamentoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AgendamentoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AgendamentoGroupByOutputType[P]>
+            : GetScalarType<T[P], AgendamentoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AgendamentoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    idAgendamento?: boolean
+    idPaciente?: boolean
+    idFisioterapeuta?: boolean
+    dataHora?: boolean
+    status?: boolean
+    observacoes?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    paciente?: boolean | PacienteDefaultArgs<ExtArgs>
+    fisioterapeuta?: boolean | FisioterapeutaDefaultArgs<ExtArgs>
+    avaliacao?: boolean | Agendamento$avaliacaoArgs<ExtArgs>
+  }, ExtArgs["result"]["agendamento"]>
+
+  export type AgendamentoSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    idAgendamento?: boolean
+    idPaciente?: boolean
+    idFisioterapeuta?: boolean
+    dataHora?: boolean
+    status?: boolean
+    observacoes?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    paciente?: boolean | PacienteDefaultArgs<ExtArgs>
+    fisioterapeuta?: boolean | FisioterapeutaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["agendamento"]>
+
+  export type AgendamentoSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    idAgendamento?: boolean
+    idPaciente?: boolean
+    idFisioterapeuta?: boolean
+    dataHora?: boolean
+    status?: boolean
+    observacoes?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    paciente?: boolean | PacienteDefaultArgs<ExtArgs>
+    fisioterapeuta?: boolean | FisioterapeutaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["agendamento"]>
+
+  export type AgendamentoSelectScalar = {
+    idAgendamento?: boolean
+    idPaciente?: boolean
+    idFisioterapeuta?: boolean
+    dataHora?: boolean
+    status?: boolean
+    observacoes?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type AgendamentoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idAgendamento" | "idPaciente" | "idFisioterapeuta" | "dataHora" | "status" | "observacoes" | "expiresAt" | "createdAt" | "updatedAt", ExtArgs["result"]["agendamento"]>
+  export type AgendamentoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    paciente?: boolean | PacienteDefaultArgs<ExtArgs>
+    fisioterapeuta?: boolean | FisioterapeutaDefaultArgs<ExtArgs>
+    avaliacao?: boolean | Agendamento$avaliacaoArgs<ExtArgs>
+  }
+  export type AgendamentoIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    paciente?: boolean | PacienteDefaultArgs<ExtArgs>
+    fisioterapeuta?: boolean | FisioterapeutaDefaultArgs<ExtArgs>
+  }
+  export type AgendamentoIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    paciente?: boolean | PacienteDefaultArgs<ExtArgs>
+    fisioterapeuta?: boolean | FisioterapeutaDefaultArgs<ExtArgs>
+  }
+
+  export type $AgendamentoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Agendamento"
+    objects: {
+      paciente: Prisma.$PacientePayload<ExtArgs>
+      fisioterapeuta: Prisma.$FisioterapeutaPayload<ExtArgs>
+      avaliacao: Prisma.$AvaliacaoPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      idAgendamento: number
+      idPaciente: number
+      idFisioterapeuta: number
+      dataHora: Date
+      status: $Enums.StatusAgendamento
+      observacoes: string | null
+      expiresAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["agendamento"]>
+    composites: {}
+  }
+
+  type AgendamentoGetPayload<S extends boolean | null | undefined | AgendamentoDefaultArgs> = $Result.GetResult<Prisma.$AgendamentoPayload, S>
+
+  type AgendamentoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AgendamentoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AgendamentoCountAggregateInputType | true
+    }
+
+  export interface AgendamentoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Agendamento'], meta: { name: 'Agendamento' } }
+    /**
+     * Find zero or one Agendamento that matches the filter.
+     * @param {AgendamentoFindUniqueArgs} args - Arguments to find a Agendamento
+     * @example
+     * // Get one Agendamento
+     * const agendamento = await prisma.agendamento.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AgendamentoFindUniqueArgs>(args: SelectSubset<T, AgendamentoFindUniqueArgs<ExtArgs>>): Prisma__AgendamentoClient<$Result.GetResult<Prisma.$AgendamentoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Agendamento that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AgendamentoFindUniqueOrThrowArgs} args - Arguments to find a Agendamento
+     * @example
+     * // Get one Agendamento
+     * const agendamento = await prisma.agendamento.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AgendamentoFindUniqueOrThrowArgs>(args: SelectSubset<T, AgendamentoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AgendamentoClient<$Result.GetResult<Prisma.$AgendamentoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Agendamento that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgendamentoFindFirstArgs} args - Arguments to find a Agendamento
+     * @example
+     * // Get one Agendamento
+     * const agendamento = await prisma.agendamento.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AgendamentoFindFirstArgs>(args?: SelectSubset<T, AgendamentoFindFirstArgs<ExtArgs>>): Prisma__AgendamentoClient<$Result.GetResult<Prisma.$AgendamentoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Agendamento that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgendamentoFindFirstOrThrowArgs} args - Arguments to find a Agendamento
+     * @example
+     * // Get one Agendamento
+     * const agendamento = await prisma.agendamento.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AgendamentoFindFirstOrThrowArgs>(args?: SelectSubset<T, AgendamentoFindFirstOrThrowArgs<ExtArgs>>): Prisma__AgendamentoClient<$Result.GetResult<Prisma.$AgendamentoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Agendamentos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgendamentoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Agendamentos
+     * const agendamentos = await prisma.agendamento.findMany()
+     * 
+     * // Get first 10 Agendamentos
+     * const agendamentos = await prisma.agendamento.findMany({ take: 10 })
+     * 
+     * // Only select the `idAgendamento`
+     * const agendamentoWithIdAgendamentoOnly = await prisma.agendamento.findMany({ select: { idAgendamento: true } })
+     * 
+     */
+    findMany<T extends AgendamentoFindManyArgs>(args?: SelectSubset<T, AgendamentoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgendamentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Agendamento.
+     * @param {AgendamentoCreateArgs} args - Arguments to create a Agendamento.
+     * @example
+     * // Create one Agendamento
+     * const Agendamento = await prisma.agendamento.create({
+     *   data: {
+     *     // ... data to create a Agendamento
+     *   }
+     * })
+     * 
+     */
+    create<T extends AgendamentoCreateArgs>(args: SelectSubset<T, AgendamentoCreateArgs<ExtArgs>>): Prisma__AgendamentoClient<$Result.GetResult<Prisma.$AgendamentoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Agendamentos.
+     * @param {AgendamentoCreateManyArgs} args - Arguments to create many Agendamentos.
+     * @example
+     * // Create many Agendamentos
+     * const agendamento = await prisma.agendamento.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AgendamentoCreateManyArgs>(args?: SelectSubset<T, AgendamentoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Agendamentos and returns the data saved in the database.
+     * @param {AgendamentoCreateManyAndReturnArgs} args - Arguments to create many Agendamentos.
+     * @example
+     * // Create many Agendamentos
+     * const agendamento = await prisma.agendamento.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Agendamentos and only return the `idAgendamento`
+     * const agendamentoWithIdAgendamentoOnly = await prisma.agendamento.createManyAndReturn({
+     *   select: { idAgendamento: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AgendamentoCreateManyAndReturnArgs>(args?: SelectSubset<T, AgendamentoCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgendamentoPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Agendamento.
+     * @param {AgendamentoDeleteArgs} args - Arguments to delete one Agendamento.
+     * @example
+     * // Delete one Agendamento
+     * const Agendamento = await prisma.agendamento.delete({
+     *   where: {
+     *     // ... filter to delete one Agendamento
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AgendamentoDeleteArgs>(args: SelectSubset<T, AgendamentoDeleteArgs<ExtArgs>>): Prisma__AgendamentoClient<$Result.GetResult<Prisma.$AgendamentoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Agendamento.
+     * @param {AgendamentoUpdateArgs} args - Arguments to update one Agendamento.
+     * @example
+     * // Update one Agendamento
+     * const agendamento = await prisma.agendamento.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AgendamentoUpdateArgs>(args: SelectSubset<T, AgendamentoUpdateArgs<ExtArgs>>): Prisma__AgendamentoClient<$Result.GetResult<Prisma.$AgendamentoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Agendamentos.
+     * @param {AgendamentoDeleteManyArgs} args - Arguments to filter Agendamentos to delete.
+     * @example
+     * // Delete a few Agendamentos
+     * const { count } = await prisma.agendamento.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AgendamentoDeleteManyArgs>(args?: SelectSubset<T, AgendamentoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Agendamentos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgendamentoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Agendamentos
+     * const agendamento = await prisma.agendamento.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AgendamentoUpdateManyArgs>(args: SelectSubset<T, AgendamentoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Agendamentos and returns the data updated in the database.
+     * @param {AgendamentoUpdateManyAndReturnArgs} args - Arguments to update many Agendamentos.
+     * @example
+     * // Update many Agendamentos
+     * const agendamento = await prisma.agendamento.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Agendamentos and only return the `idAgendamento`
+     * const agendamentoWithIdAgendamentoOnly = await prisma.agendamento.updateManyAndReturn({
+     *   select: { idAgendamento: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AgendamentoUpdateManyAndReturnArgs>(args: SelectSubset<T, AgendamentoUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgendamentoPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Agendamento.
+     * @param {AgendamentoUpsertArgs} args - Arguments to update or create a Agendamento.
+     * @example
+     * // Update or create a Agendamento
+     * const agendamento = await prisma.agendamento.upsert({
+     *   create: {
+     *     // ... data to create a Agendamento
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Agendamento we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AgendamentoUpsertArgs>(args: SelectSubset<T, AgendamentoUpsertArgs<ExtArgs>>): Prisma__AgendamentoClient<$Result.GetResult<Prisma.$AgendamentoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Agendamentos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgendamentoCountArgs} args - Arguments to filter Agendamentos to count.
+     * @example
+     * // Count the number of Agendamentos
+     * const count = await prisma.agendamento.count({
+     *   where: {
+     *     // ... the filter for the Agendamentos we want to count
+     *   }
+     * })
+    **/
+    count<T extends AgendamentoCountArgs>(
+      args?: Subset<T, AgendamentoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AgendamentoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Agendamento.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgendamentoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AgendamentoAggregateArgs>(args: Subset<T, AgendamentoAggregateArgs>): Prisma.PrismaPromise<GetAgendamentoAggregateType<T>>
+
+    /**
+     * Group by Agendamento.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgendamentoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AgendamentoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AgendamentoGroupByArgs['orderBy'] }
+        : { orderBy?: AgendamentoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AgendamentoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAgendamentoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Agendamento model
+   */
+  readonly fields: AgendamentoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Agendamento.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AgendamentoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    paciente<T extends PacienteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PacienteDefaultArgs<ExtArgs>>): Prisma__PacienteClient<$Result.GetResult<Prisma.$PacientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    fisioterapeuta<T extends FisioterapeutaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FisioterapeutaDefaultArgs<ExtArgs>>): Prisma__FisioterapeutaClient<$Result.GetResult<Prisma.$FisioterapeutaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    avaliacao<T extends Agendamento$avaliacaoArgs<ExtArgs> = {}>(args?: Subset<T, Agendamento$avaliacaoArgs<ExtArgs>>): Prisma__AvaliacaoClient<$Result.GetResult<Prisma.$AvaliacaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Agendamento model
+   */
+  interface AgendamentoFieldRefs {
+    readonly idAgendamento: FieldRef<"Agendamento", 'Int'>
+    readonly idPaciente: FieldRef<"Agendamento", 'Int'>
+    readonly idFisioterapeuta: FieldRef<"Agendamento", 'Int'>
+    readonly dataHora: FieldRef<"Agendamento", 'DateTime'>
+    readonly status: FieldRef<"Agendamento", 'StatusAgendamento'>
+    readonly observacoes: FieldRef<"Agendamento", 'String'>
+    readonly expiresAt: FieldRef<"Agendamento", 'DateTime'>
+    readonly createdAt: FieldRef<"Agendamento", 'DateTime'>
+    readonly updatedAt: FieldRef<"Agendamento", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Agendamento findUnique
+   */
+  export type AgendamentoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agendamento
+     */
+    select?: AgendamentoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Agendamento
+     */
+    omit?: AgendamentoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgendamentoInclude<ExtArgs> | null
+    /**
+     * Filter, which Agendamento to fetch.
+     */
+    where: AgendamentoWhereUniqueInput
+  }
+
+  /**
+   * Agendamento findUniqueOrThrow
+   */
+  export type AgendamentoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agendamento
+     */
+    select?: AgendamentoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Agendamento
+     */
+    omit?: AgendamentoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgendamentoInclude<ExtArgs> | null
+    /**
+     * Filter, which Agendamento to fetch.
+     */
+    where: AgendamentoWhereUniqueInput
+  }
+
+  /**
+   * Agendamento findFirst
+   */
+  export type AgendamentoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agendamento
+     */
+    select?: AgendamentoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Agendamento
+     */
+    omit?: AgendamentoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgendamentoInclude<ExtArgs> | null
+    /**
+     * Filter, which Agendamento to fetch.
+     */
+    where?: AgendamentoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Agendamentos to fetch.
+     */
+    orderBy?: AgendamentoOrderByWithRelationInput | AgendamentoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Agendamentos.
+     */
+    cursor?: AgendamentoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Agendamentos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Agendamentos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Agendamentos.
+     */
+    distinct?: AgendamentoScalarFieldEnum | AgendamentoScalarFieldEnum[]
+  }
+
+  /**
+   * Agendamento findFirstOrThrow
+   */
+  export type AgendamentoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agendamento
+     */
+    select?: AgendamentoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Agendamento
+     */
+    omit?: AgendamentoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgendamentoInclude<ExtArgs> | null
+    /**
+     * Filter, which Agendamento to fetch.
+     */
+    where?: AgendamentoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Agendamentos to fetch.
+     */
+    orderBy?: AgendamentoOrderByWithRelationInput | AgendamentoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Agendamentos.
+     */
+    cursor?: AgendamentoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Agendamentos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Agendamentos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Agendamentos.
+     */
+    distinct?: AgendamentoScalarFieldEnum | AgendamentoScalarFieldEnum[]
+  }
+
+  /**
+   * Agendamento findMany
+   */
+  export type AgendamentoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agendamento
+     */
+    select?: AgendamentoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Agendamento
+     */
+    omit?: AgendamentoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgendamentoInclude<ExtArgs> | null
+    /**
+     * Filter, which Agendamentos to fetch.
+     */
+    where?: AgendamentoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Agendamentos to fetch.
+     */
+    orderBy?: AgendamentoOrderByWithRelationInput | AgendamentoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Agendamentos.
+     */
+    cursor?: AgendamentoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Agendamentos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Agendamentos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Agendamentos.
+     */
+    distinct?: AgendamentoScalarFieldEnum | AgendamentoScalarFieldEnum[]
+  }
+
+  /**
+   * Agendamento create
+   */
+  export type AgendamentoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agendamento
+     */
+    select?: AgendamentoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Agendamento
+     */
+    omit?: AgendamentoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgendamentoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Agendamento.
+     */
+    data: XOR<AgendamentoCreateInput, AgendamentoUncheckedCreateInput>
+  }
+
+  /**
+   * Agendamento createMany
+   */
+  export type AgendamentoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Agendamentos.
+     */
+    data: AgendamentoCreateManyInput | AgendamentoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Agendamento createManyAndReturn
+   */
+  export type AgendamentoCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agendamento
+     */
+    select?: AgendamentoSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Agendamento
+     */
+    omit?: AgendamentoOmit<ExtArgs> | null
+    /**
+     * The data used to create many Agendamentos.
+     */
+    data: AgendamentoCreateManyInput | AgendamentoCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgendamentoIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Agendamento update
+   */
+  export type AgendamentoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agendamento
+     */
+    select?: AgendamentoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Agendamento
+     */
+    omit?: AgendamentoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgendamentoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Agendamento.
+     */
+    data: XOR<AgendamentoUpdateInput, AgendamentoUncheckedUpdateInput>
+    /**
+     * Choose, which Agendamento to update.
+     */
+    where: AgendamentoWhereUniqueInput
+  }
+
+  /**
+   * Agendamento updateMany
+   */
+  export type AgendamentoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Agendamentos.
+     */
+    data: XOR<AgendamentoUpdateManyMutationInput, AgendamentoUncheckedUpdateManyInput>
+    /**
+     * Filter which Agendamentos to update
+     */
+    where?: AgendamentoWhereInput
+    /**
+     * Limit how many Agendamentos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Agendamento updateManyAndReturn
+   */
+  export type AgendamentoUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agendamento
+     */
+    select?: AgendamentoSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Agendamento
+     */
+    omit?: AgendamentoOmit<ExtArgs> | null
+    /**
+     * The data used to update Agendamentos.
+     */
+    data: XOR<AgendamentoUpdateManyMutationInput, AgendamentoUncheckedUpdateManyInput>
+    /**
+     * Filter which Agendamentos to update
+     */
+    where?: AgendamentoWhereInput
+    /**
+     * Limit how many Agendamentos to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgendamentoIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Agendamento upsert
+   */
+  export type AgendamentoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agendamento
+     */
+    select?: AgendamentoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Agendamento
+     */
+    omit?: AgendamentoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgendamentoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Agendamento to update in case it exists.
+     */
+    where: AgendamentoWhereUniqueInput
+    /**
+     * In case the Agendamento found by the `where` argument doesn't exist, create a new Agendamento with this data.
+     */
+    create: XOR<AgendamentoCreateInput, AgendamentoUncheckedCreateInput>
+    /**
+     * In case the Agendamento was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AgendamentoUpdateInput, AgendamentoUncheckedUpdateInput>
+  }
+
+  /**
+   * Agendamento delete
+   */
+  export type AgendamentoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agendamento
+     */
+    select?: AgendamentoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Agendamento
+     */
+    omit?: AgendamentoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgendamentoInclude<ExtArgs> | null
+    /**
+     * Filter which Agendamento to delete.
+     */
+    where: AgendamentoWhereUniqueInput
+  }
+
+  /**
+   * Agendamento deleteMany
+   */
+  export type AgendamentoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Agendamentos to delete
+     */
+    where?: AgendamentoWhereInput
+    /**
+     * Limit how many Agendamentos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Agendamento.avaliacao
+   */
+  export type Agendamento$avaliacaoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Avaliacao
+     */
+    select?: AvaliacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Avaliacao
+     */
+    omit?: AvaliacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvaliacaoInclude<ExtArgs> | null
+    where?: AvaliacaoWhereInput
+  }
+
+  /**
+   * Agendamento without action
+   */
+  export type AgendamentoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agendamento
+     */
+    select?: AgendamentoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Agendamento
+     */
+    omit?: AgendamentoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgendamentoInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Avaliacao
+   */
+
+  export type AggregateAvaliacao = {
+    _count: AvaliacaoCountAggregateOutputType | null
+    _avg: AvaliacaoAvgAggregateOutputType | null
+    _sum: AvaliacaoSumAggregateOutputType | null
+    _min: AvaliacaoMinAggregateOutputType | null
+    _max: AvaliacaoMaxAggregateOutputType | null
+  }
+
+  export type AvaliacaoAvgAggregateOutputType = {
+    idAvaliacao: number | null
+    idAgendamento: number | null
+    idFisioterapeuta: number | null
+    nota: number | null
+  }
+
+  export type AvaliacaoSumAggregateOutputType = {
+    idAvaliacao: number | null
+    idAgendamento: number | null
+    idFisioterapeuta: number | null
+    nota: number | null
+  }
+
+  export type AvaliacaoMinAggregateOutputType = {
+    idAvaliacao: number | null
+    idAgendamento: number | null
+    idFisioterapeuta: number | null
+    nota: number | null
+    comentario: string | null
+    createdAt: Date | null
+  }
+
+  export type AvaliacaoMaxAggregateOutputType = {
+    idAvaliacao: number | null
+    idAgendamento: number | null
+    idFisioterapeuta: number | null
+    nota: number | null
+    comentario: string | null
+    createdAt: Date | null
+  }
+
+  export type AvaliacaoCountAggregateOutputType = {
+    idAvaliacao: number
+    idAgendamento: number
+    idFisioterapeuta: number
+    nota: number
+    comentario: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type AvaliacaoAvgAggregateInputType = {
+    idAvaliacao?: true
+    idAgendamento?: true
+    idFisioterapeuta?: true
+    nota?: true
+  }
+
+  export type AvaliacaoSumAggregateInputType = {
+    idAvaliacao?: true
+    idAgendamento?: true
+    idFisioterapeuta?: true
+    nota?: true
+  }
+
+  export type AvaliacaoMinAggregateInputType = {
+    idAvaliacao?: true
+    idAgendamento?: true
+    idFisioterapeuta?: true
+    nota?: true
+    comentario?: true
+    createdAt?: true
+  }
+
+  export type AvaliacaoMaxAggregateInputType = {
+    idAvaliacao?: true
+    idAgendamento?: true
+    idFisioterapeuta?: true
+    nota?: true
+    comentario?: true
+    createdAt?: true
+  }
+
+  export type AvaliacaoCountAggregateInputType = {
+    idAvaliacao?: true
+    idAgendamento?: true
+    idFisioterapeuta?: true
+    nota?: true
+    comentario?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type AvaliacaoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Avaliacao to aggregate.
+     */
+    where?: AvaliacaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Avaliacaos to fetch.
+     */
+    orderBy?: AvaliacaoOrderByWithRelationInput | AvaliacaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AvaliacaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Avaliacaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Avaliacaos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Avaliacaos
+    **/
+    _count?: true | AvaliacaoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AvaliacaoAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AvaliacaoSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AvaliacaoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AvaliacaoMaxAggregateInputType
+  }
+
+  export type GetAvaliacaoAggregateType<T extends AvaliacaoAggregateArgs> = {
+        [P in keyof T & keyof AggregateAvaliacao]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAvaliacao[P]>
+      : GetScalarType<T[P], AggregateAvaliacao[P]>
+  }
+
+
+
+
+  export type AvaliacaoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AvaliacaoWhereInput
+    orderBy?: AvaliacaoOrderByWithAggregationInput | AvaliacaoOrderByWithAggregationInput[]
+    by: AvaliacaoScalarFieldEnum[] | AvaliacaoScalarFieldEnum
+    having?: AvaliacaoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AvaliacaoCountAggregateInputType | true
+    _avg?: AvaliacaoAvgAggregateInputType
+    _sum?: AvaliacaoSumAggregateInputType
+    _min?: AvaliacaoMinAggregateInputType
+    _max?: AvaliacaoMaxAggregateInputType
+  }
+
+  export type AvaliacaoGroupByOutputType = {
+    idAvaliacao: number
+    idAgendamento: number
+    idFisioterapeuta: number
+    nota: number
+    comentario: string | null
+    createdAt: Date
+    _count: AvaliacaoCountAggregateOutputType | null
+    _avg: AvaliacaoAvgAggregateOutputType | null
+    _sum: AvaliacaoSumAggregateOutputType | null
+    _min: AvaliacaoMinAggregateOutputType | null
+    _max: AvaliacaoMaxAggregateOutputType | null
+  }
+
+  type GetAvaliacaoGroupByPayload<T extends AvaliacaoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AvaliacaoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AvaliacaoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AvaliacaoGroupByOutputType[P]>
+            : GetScalarType<T[P], AvaliacaoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AvaliacaoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    idAvaliacao?: boolean
+    idAgendamento?: boolean
+    idFisioterapeuta?: boolean
+    nota?: boolean
+    comentario?: boolean
+    createdAt?: boolean
+    agendamento?: boolean | AgendamentoDefaultArgs<ExtArgs>
+    fisioterapeuta?: boolean | FisioterapeutaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["avaliacao"]>
+
+  export type AvaliacaoSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    idAvaliacao?: boolean
+    idAgendamento?: boolean
+    idFisioterapeuta?: boolean
+    nota?: boolean
+    comentario?: boolean
+    createdAt?: boolean
+    agendamento?: boolean | AgendamentoDefaultArgs<ExtArgs>
+    fisioterapeuta?: boolean | FisioterapeutaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["avaliacao"]>
+
+  export type AvaliacaoSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    idAvaliacao?: boolean
+    idAgendamento?: boolean
+    idFisioterapeuta?: boolean
+    nota?: boolean
+    comentario?: boolean
+    createdAt?: boolean
+    agendamento?: boolean | AgendamentoDefaultArgs<ExtArgs>
+    fisioterapeuta?: boolean | FisioterapeutaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["avaliacao"]>
+
+  export type AvaliacaoSelectScalar = {
+    idAvaliacao?: boolean
+    idAgendamento?: boolean
+    idFisioterapeuta?: boolean
+    nota?: boolean
+    comentario?: boolean
+    createdAt?: boolean
+  }
+
+  export type AvaliacaoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idAvaliacao" | "idAgendamento" | "idFisioterapeuta" | "nota" | "comentario" | "createdAt", ExtArgs["result"]["avaliacao"]>
+  export type AvaliacaoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    agendamento?: boolean | AgendamentoDefaultArgs<ExtArgs>
+    fisioterapeuta?: boolean | FisioterapeutaDefaultArgs<ExtArgs>
+  }
+  export type AvaliacaoIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    agendamento?: boolean | AgendamentoDefaultArgs<ExtArgs>
+    fisioterapeuta?: boolean | FisioterapeutaDefaultArgs<ExtArgs>
+  }
+  export type AvaliacaoIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    agendamento?: boolean | AgendamentoDefaultArgs<ExtArgs>
+    fisioterapeuta?: boolean | FisioterapeutaDefaultArgs<ExtArgs>
+  }
+
+  export type $AvaliacaoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Avaliacao"
+    objects: {
+      agendamento: Prisma.$AgendamentoPayload<ExtArgs>
+      fisioterapeuta: Prisma.$FisioterapeutaPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      idAvaliacao: number
+      idAgendamento: number
+      idFisioterapeuta: number
+      nota: number
+      comentario: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["avaliacao"]>
+    composites: {}
+  }
+
+  type AvaliacaoGetPayload<S extends boolean | null | undefined | AvaliacaoDefaultArgs> = $Result.GetResult<Prisma.$AvaliacaoPayload, S>
+
+  type AvaliacaoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AvaliacaoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AvaliacaoCountAggregateInputType | true
+    }
+
+  export interface AvaliacaoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Avaliacao'], meta: { name: 'Avaliacao' } }
+    /**
+     * Find zero or one Avaliacao that matches the filter.
+     * @param {AvaliacaoFindUniqueArgs} args - Arguments to find a Avaliacao
+     * @example
+     * // Get one Avaliacao
+     * const avaliacao = await prisma.avaliacao.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AvaliacaoFindUniqueArgs>(args: SelectSubset<T, AvaliacaoFindUniqueArgs<ExtArgs>>): Prisma__AvaliacaoClient<$Result.GetResult<Prisma.$AvaliacaoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Avaliacao that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AvaliacaoFindUniqueOrThrowArgs} args - Arguments to find a Avaliacao
+     * @example
+     * // Get one Avaliacao
+     * const avaliacao = await prisma.avaliacao.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AvaliacaoFindUniqueOrThrowArgs>(args: SelectSubset<T, AvaliacaoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AvaliacaoClient<$Result.GetResult<Prisma.$AvaliacaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Avaliacao that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvaliacaoFindFirstArgs} args - Arguments to find a Avaliacao
+     * @example
+     * // Get one Avaliacao
+     * const avaliacao = await prisma.avaliacao.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AvaliacaoFindFirstArgs>(args?: SelectSubset<T, AvaliacaoFindFirstArgs<ExtArgs>>): Prisma__AvaliacaoClient<$Result.GetResult<Prisma.$AvaliacaoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Avaliacao that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvaliacaoFindFirstOrThrowArgs} args - Arguments to find a Avaliacao
+     * @example
+     * // Get one Avaliacao
+     * const avaliacao = await prisma.avaliacao.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AvaliacaoFindFirstOrThrowArgs>(args?: SelectSubset<T, AvaliacaoFindFirstOrThrowArgs<ExtArgs>>): Prisma__AvaliacaoClient<$Result.GetResult<Prisma.$AvaliacaoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Avaliacaos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvaliacaoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Avaliacaos
+     * const avaliacaos = await prisma.avaliacao.findMany()
+     * 
+     * // Get first 10 Avaliacaos
+     * const avaliacaos = await prisma.avaliacao.findMany({ take: 10 })
+     * 
+     * // Only select the `idAvaliacao`
+     * const avaliacaoWithIdAvaliacaoOnly = await prisma.avaliacao.findMany({ select: { idAvaliacao: true } })
+     * 
+     */
+    findMany<T extends AvaliacaoFindManyArgs>(args?: SelectSubset<T, AvaliacaoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvaliacaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Avaliacao.
+     * @param {AvaliacaoCreateArgs} args - Arguments to create a Avaliacao.
+     * @example
+     * // Create one Avaliacao
+     * const Avaliacao = await prisma.avaliacao.create({
+     *   data: {
+     *     // ... data to create a Avaliacao
+     *   }
+     * })
+     * 
+     */
+    create<T extends AvaliacaoCreateArgs>(args: SelectSubset<T, AvaliacaoCreateArgs<ExtArgs>>): Prisma__AvaliacaoClient<$Result.GetResult<Prisma.$AvaliacaoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Avaliacaos.
+     * @param {AvaliacaoCreateManyArgs} args - Arguments to create many Avaliacaos.
+     * @example
+     * // Create many Avaliacaos
+     * const avaliacao = await prisma.avaliacao.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AvaliacaoCreateManyArgs>(args?: SelectSubset<T, AvaliacaoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Avaliacaos and returns the data saved in the database.
+     * @param {AvaliacaoCreateManyAndReturnArgs} args - Arguments to create many Avaliacaos.
+     * @example
+     * // Create many Avaliacaos
+     * const avaliacao = await prisma.avaliacao.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Avaliacaos and only return the `idAvaliacao`
+     * const avaliacaoWithIdAvaliacaoOnly = await prisma.avaliacao.createManyAndReturn({
+     *   select: { idAvaliacao: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AvaliacaoCreateManyAndReturnArgs>(args?: SelectSubset<T, AvaliacaoCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvaliacaoPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Avaliacao.
+     * @param {AvaliacaoDeleteArgs} args - Arguments to delete one Avaliacao.
+     * @example
+     * // Delete one Avaliacao
+     * const Avaliacao = await prisma.avaliacao.delete({
+     *   where: {
+     *     // ... filter to delete one Avaliacao
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AvaliacaoDeleteArgs>(args: SelectSubset<T, AvaliacaoDeleteArgs<ExtArgs>>): Prisma__AvaliacaoClient<$Result.GetResult<Prisma.$AvaliacaoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Avaliacao.
+     * @param {AvaliacaoUpdateArgs} args - Arguments to update one Avaliacao.
+     * @example
+     * // Update one Avaliacao
+     * const avaliacao = await prisma.avaliacao.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AvaliacaoUpdateArgs>(args: SelectSubset<T, AvaliacaoUpdateArgs<ExtArgs>>): Prisma__AvaliacaoClient<$Result.GetResult<Prisma.$AvaliacaoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Avaliacaos.
+     * @param {AvaliacaoDeleteManyArgs} args - Arguments to filter Avaliacaos to delete.
+     * @example
+     * // Delete a few Avaliacaos
+     * const { count } = await prisma.avaliacao.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AvaliacaoDeleteManyArgs>(args?: SelectSubset<T, AvaliacaoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Avaliacaos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvaliacaoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Avaliacaos
+     * const avaliacao = await prisma.avaliacao.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AvaliacaoUpdateManyArgs>(args: SelectSubset<T, AvaliacaoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Avaliacaos and returns the data updated in the database.
+     * @param {AvaliacaoUpdateManyAndReturnArgs} args - Arguments to update many Avaliacaos.
+     * @example
+     * // Update many Avaliacaos
+     * const avaliacao = await prisma.avaliacao.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Avaliacaos and only return the `idAvaliacao`
+     * const avaliacaoWithIdAvaliacaoOnly = await prisma.avaliacao.updateManyAndReturn({
+     *   select: { idAvaliacao: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AvaliacaoUpdateManyAndReturnArgs>(args: SelectSubset<T, AvaliacaoUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvaliacaoPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Avaliacao.
+     * @param {AvaliacaoUpsertArgs} args - Arguments to update or create a Avaliacao.
+     * @example
+     * // Update or create a Avaliacao
+     * const avaliacao = await prisma.avaliacao.upsert({
+     *   create: {
+     *     // ... data to create a Avaliacao
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Avaliacao we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AvaliacaoUpsertArgs>(args: SelectSubset<T, AvaliacaoUpsertArgs<ExtArgs>>): Prisma__AvaliacaoClient<$Result.GetResult<Prisma.$AvaliacaoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Avaliacaos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvaliacaoCountArgs} args - Arguments to filter Avaliacaos to count.
+     * @example
+     * // Count the number of Avaliacaos
+     * const count = await prisma.avaliacao.count({
+     *   where: {
+     *     // ... the filter for the Avaliacaos we want to count
+     *   }
+     * })
+    **/
+    count<T extends AvaliacaoCountArgs>(
+      args?: Subset<T, AvaliacaoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AvaliacaoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Avaliacao.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvaliacaoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AvaliacaoAggregateArgs>(args: Subset<T, AvaliacaoAggregateArgs>): Prisma.PrismaPromise<GetAvaliacaoAggregateType<T>>
+
+    /**
+     * Group by Avaliacao.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AvaliacaoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AvaliacaoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AvaliacaoGroupByArgs['orderBy'] }
+        : { orderBy?: AvaliacaoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AvaliacaoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAvaliacaoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Avaliacao model
+   */
+  readonly fields: AvaliacaoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Avaliacao.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AvaliacaoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    agendamento<T extends AgendamentoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AgendamentoDefaultArgs<ExtArgs>>): Prisma__AgendamentoClient<$Result.GetResult<Prisma.$AgendamentoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    fisioterapeuta<T extends FisioterapeutaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FisioterapeutaDefaultArgs<ExtArgs>>): Prisma__FisioterapeutaClient<$Result.GetResult<Prisma.$FisioterapeutaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Avaliacao model
+   */
+  interface AvaliacaoFieldRefs {
+    readonly idAvaliacao: FieldRef<"Avaliacao", 'Int'>
+    readonly idAgendamento: FieldRef<"Avaliacao", 'Int'>
+    readonly idFisioterapeuta: FieldRef<"Avaliacao", 'Int'>
+    readonly nota: FieldRef<"Avaliacao", 'Int'>
+    readonly comentario: FieldRef<"Avaliacao", 'String'>
+    readonly createdAt: FieldRef<"Avaliacao", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Avaliacao findUnique
+   */
+  export type AvaliacaoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Avaliacao
+     */
+    select?: AvaliacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Avaliacao
+     */
+    omit?: AvaliacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvaliacaoInclude<ExtArgs> | null
+    /**
+     * Filter, which Avaliacao to fetch.
+     */
+    where: AvaliacaoWhereUniqueInput
+  }
+
+  /**
+   * Avaliacao findUniqueOrThrow
+   */
+  export type AvaliacaoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Avaliacao
+     */
+    select?: AvaliacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Avaliacao
+     */
+    omit?: AvaliacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvaliacaoInclude<ExtArgs> | null
+    /**
+     * Filter, which Avaliacao to fetch.
+     */
+    where: AvaliacaoWhereUniqueInput
+  }
+
+  /**
+   * Avaliacao findFirst
+   */
+  export type AvaliacaoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Avaliacao
+     */
+    select?: AvaliacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Avaliacao
+     */
+    omit?: AvaliacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvaliacaoInclude<ExtArgs> | null
+    /**
+     * Filter, which Avaliacao to fetch.
+     */
+    where?: AvaliacaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Avaliacaos to fetch.
+     */
+    orderBy?: AvaliacaoOrderByWithRelationInput | AvaliacaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Avaliacaos.
+     */
+    cursor?: AvaliacaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Avaliacaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Avaliacaos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Avaliacaos.
+     */
+    distinct?: AvaliacaoScalarFieldEnum | AvaliacaoScalarFieldEnum[]
+  }
+
+  /**
+   * Avaliacao findFirstOrThrow
+   */
+  export type AvaliacaoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Avaliacao
+     */
+    select?: AvaliacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Avaliacao
+     */
+    omit?: AvaliacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvaliacaoInclude<ExtArgs> | null
+    /**
+     * Filter, which Avaliacao to fetch.
+     */
+    where?: AvaliacaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Avaliacaos to fetch.
+     */
+    orderBy?: AvaliacaoOrderByWithRelationInput | AvaliacaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Avaliacaos.
+     */
+    cursor?: AvaliacaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Avaliacaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Avaliacaos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Avaliacaos.
+     */
+    distinct?: AvaliacaoScalarFieldEnum | AvaliacaoScalarFieldEnum[]
+  }
+
+  /**
+   * Avaliacao findMany
+   */
+  export type AvaliacaoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Avaliacao
+     */
+    select?: AvaliacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Avaliacao
+     */
+    omit?: AvaliacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvaliacaoInclude<ExtArgs> | null
+    /**
+     * Filter, which Avaliacaos to fetch.
+     */
+    where?: AvaliacaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Avaliacaos to fetch.
+     */
+    orderBy?: AvaliacaoOrderByWithRelationInput | AvaliacaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Avaliacaos.
+     */
+    cursor?: AvaliacaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Avaliacaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Avaliacaos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Avaliacaos.
+     */
+    distinct?: AvaliacaoScalarFieldEnum | AvaliacaoScalarFieldEnum[]
+  }
+
+  /**
+   * Avaliacao create
+   */
+  export type AvaliacaoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Avaliacao
+     */
+    select?: AvaliacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Avaliacao
+     */
+    omit?: AvaliacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvaliacaoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Avaliacao.
+     */
+    data: XOR<AvaliacaoCreateInput, AvaliacaoUncheckedCreateInput>
+  }
+
+  /**
+   * Avaliacao createMany
+   */
+  export type AvaliacaoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Avaliacaos.
+     */
+    data: AvaliacaoCreateManyInput | AvaliacaoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Avaliacao createManyAndReturn
+   */
+  export type AvaliacaoCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Avaliacao
+     */
+    select?: AvaliacaoSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Avaliacao
+     */
+    omit?: AvaliacaoOmit<ExtArgs> | null
+    /**
+     * The data used to create many Avaliacaos.
+     */
+    data: AvaliacaoCreateManyInput | AvaliacaoCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvaliacaoIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Avaliacao update
+   */
+  export type AvaliacaoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Avaliacao
+     */
+    select?: AvaliacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Avaliacao
+     */
+    omit?: AvaliacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvaliacaoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Avaliacao.
+     */
+    data: XOR<AvaliacaoUpdateInput, AvaliacaoUncheckedUpdateInput>
+    /**
+     * Choose, which Avaliacao to update.
+     */
+    where: AvaliacaoWhereUniqueInput
+  }
+
+  /**
+   * Avaliacao updateMany
+   */
+  export type AvaliacaoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Avaliacaos.
+     */
+    data: XOR<AvaliacaoUpdateManyMutationInput, AvaliacaoUncheckedUpdateManyInput>
+    /**
+     * Filter which Avaliacaos to update
+     */
+    where?: AvaliacaoWhereInput
+    /**
+     * Limit how many Avaliacaos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Avaliacao updateManyAndReturn
+   */
+  export type AvaliacaoUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Avaliacao
+     */
+    select?: AvaliacaoSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Avaliacao
+     */
+    omit?: AvaliacaoOmit<ExtArgs> | null
+    /**
+     * The data used to update Avaliacaos.
+     */
+    data: XOR<AvaliacaoUpdateManyMutationInput, AvaliacaoUncheckedUpdateManyInput>
+    /**
+     * Filter which Avaliacaos to update
+     */
+    where?: AvaliacaoWhereInput
+    /**
+     * Limit how many Avaliacaos to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvaliacaoIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Avaliacao upsert
+   */
+  export type AvaliacaoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Avaliacao
+     */
+    select?: AvaliacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Avaliacao
+     */
+    omit?: AvaliacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvaliacaoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Avaliacao to update in case it exists.
+     */
+    where: AvaliacaoWhereUniqueInput
+    /**
+     * In case the Avaliacao found by the `where` argument doesn't exist, create a new Avaliacao with this data.
+     */
+    create: XOR<AvaliacaoCreateInput, AvaliacaoUncheckedCreateInput>
+    /**
+     * In case the Avaliacao was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AvaliacaoUpdateInput, AvaliacaoUncheckedUpdateInput>
+  }
+
+  /**
+   * Avaliacao delete
+   */
+  export type AvaliacaoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Avaliacao
+     */
+    select?: AvaliacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Avaliacao
+     */
+    omit?: AvaliacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvaliacaoInclude<ExtArgs> | null
+    /**
+     * Filter which Avaliacao to delete.
+     */
+    where: AvaliacaoWhereUniqueInput
+  }
+
+  /**
+   * Avaliacao deleteMany
+   */
+  export type AvaliacaoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Avaliacaos to delete
+     */
+    where?: AvaliacaoWhereInput
+    /**
+     * Limit how many Avaliacaos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Avaliacao without action
+   */
+  export type AvaliacaoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Avaliacao
+     */
+    select?: AvaliacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Avaliacao
+     */
+    omit?: AvaliacaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AvaliacaoInclude<ExtArgs> | null
   }
 
 
@@ -5873,9 +9892,15 @@ export namespace Prisma {
     idFisioterapeuta: 'idFisioterapeuta',
     idUsuario: 'idUsuario',
     crefito: 'crefito',
+    especialidade: 'especialidade',
+    bio: 'bio',
+    fotoPerfil: 'fotoPerfil',
+    fotoDocumentoCrefito: 'fotoDocumentoCrefito',
     valorAtendimento: 'valorAtendimento',
     raioAtendimento: 'raioAtendimento',
-    especialidade: 'especialidade'
+    statusVerificacao: 'statusVerificacao',
+    mediaAvaliacao: 'mediaAvaliacao',
+    totalAvaliacoes: 'totalAvaliacoes'
   };
 
   export type FisioterapeutaScalarFieldEnum = (typeof FisioterapeutaScalarFieldEnum)[keyof typeof FisioterapeutaScalarFieldEnum]
@@ -5890,6 +9915,44 @@ export namespace Prisma {
   };
 
   export type PacienteScalarFieldEnum = (typeof PacienteScalarFieldEnum)[keyof typeof PacienteScalarFieldEnum]
+
+
+  export const DisponibilidadeScalarFieldEnum: {
+    idDisponibilidade: 'idDisponibilidade',
+    idFisioterapeuta: 'idFisioterapeuta',
+    diaSemana: 'diaSemana',
+    horaInicio: 'horaInicio',
+    horaFim: 'horaFim'
+  };
+
+  export type DisponibilidadeScalarFieldEnum = (typeof DisponibilidadeScalarFieldEnum)[keyof typeof DisponibilidadeScalarFieldEnum]
+
+
+  export const AgendamentoScalarFieldEnum: {
+    idAgendamento: 'idAgendamento',
+    idPaciente: 'idPaciente',
+    idFisioterapeuta: 'idFisioterapeuta',
+    dataHora: 'dataHora',
+    status: 'status',
+    observacoes: 'observacoes',
+    expiresAt: 'expiresAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AgendamentoScalarFieldEnum = (typeof AgendamentoScalarFieldEnum)[keyof typeof AgendamentoScalarFieldEnum]
+
+
+  export const AvaliacaoScalarFieldEnum: {
+    idAvaliacao: 'idAvaliacao',
+    idAgendamento: 'idAgendamento',
+    idFisioterapeuta: 'idFisioterapeuta',
+    nota: 'nota',
+    comentario: 'comentario',
+    createdAt: 'createdAt'
+  };
+
+  export type AvaliacaoScalarFieldEnum = (typeof AvaliacaoScalarFieldEnum)[keyof typeof AvaliacaoScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -6002,6 +10065,48 @@ export namespace Prisma {
    * Reference to a field of type 'Decimal[]'
    */
   export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'StatusVerificacao'
+   */
+  export type EnumStatusVerificacaoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusVerificacao'>
+    
+
+
+  /**
+   * Reference to a field of type 'StatusVerificacao[]'
+   */
+  export type ListEnumStatusVerificacaoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusVerificacao[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'DiaSemana'
+   */
+  export type EnumDiaSemanaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DiaSemana'>
+    
+
+
+  /**
+   * Reference to a field of type 'DiaSemana[]'
+   */
+  export type ListEnumDiaSemanaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DiaSemana[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'StatusAgendamento'
+   */
+  export type EnumStatusAgendamentoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusAgendamento'>
+    
+
+
+  /**
+   * Reference to a field of type 'StatusAgendamento[]'
+   */
+  export type ListEnumStatusAgendamentoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusAgendamento[]'>
     
   /**
    * Deep Input Types
@@ -6185,20 +10290,38 @@ export namespace Prisma {
     idFisioterapeuta?: IntFilter<"Fisioterapeuta"> | number
     idUsuario?: IntFilter<"Fisioterapeuta"> | number
     crefito?: StringFilter<"Fisioterapeuta"> | string
+    especialidade?: StringNullableFilter<"Fisioterapeuta"> | string | null
+    bio?: StringNullableFilter<"Fisioterapeuta"> | string | null
+    fotoPerfil?: StringNullableFilter<"Fisioterapeuta"> | string | null
+    fotoDocumentoCrefito?: StringNullableFilter<"Fisioterapeuta"> | string | null
     valorAtendimento?: DecimalNullableFilter<"Fisioterapeuta"> | Decimal | DecimalJsLike | number | string | null
     raioAtendimento?: IntNullableFilter<"Fisioterapeuta"> | number | null
-    especialidade?: StringNullableFilter<"Fisioterapeuta"> | string | null
+    statusVerificacao?: EnumStatusVerificacaoFilter<"Fisioterapeuta"> | $Enums.StatusVerificacao
+    mediaAvaliacao?: FloatFilter<"Fisioterapeuta"> | number
+    totalAvaliacoes?: IntFilter<"Fisioterapeuta"> | number
     usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
+    disponibilidades?: DisponibilidadeListRelationFilter
+    agendamentos?: AgendamentoListRelationFilter
+    avaliacoes?: AvaliacaoListRelationFilter
   }
 
   export type FisioterapeutaOrderByWithRelationInput = {
     idFisioterapeuta?: SortOrder
     idUsuario?: SortOrder
     crefito?: SortOrder
+    especialidade?: SortOrderInput | SortOrder
+    bio?: SortOrderInput | SortOrder
+    fotoPerfil?: SortOrderInput | SortOrder
+    fotoDocumentoCrefito?: SortOrderInput | SortOrder
     valorAtendimento?: SortOrderInput | SortOrder
     raioAtendimento?: SortOrderInput | SortOrder
-    especialidade?: SortOrderInput | SortOrder
+    statusVerificacao?: SortOrder
+    mediaAvaliacao?: SortOrder
+    totalAvaliacoes?: SortOrder
     usuario?: UsuarioOrderByWithRelationInput
+    disponibilidades?: DisponibilidadeOrderByRelationAggregateInput
+    agendamentos?: AgendamentoOrderByRelationAggregateInput
+    avaliacoes?: AvaliacaoOrderByRelationAggregateInput
   }
 
   export type FisioterapeutaWhereUniqueInput = Prisma.AtLeast<{
@@ -6208,19 +10331,34 @@ export namespace Prisma {
     AND?: FisioterapeutaWhereInput | FisioterapeutaWhereInput[]
     OR?: FisioterapeutaWhereInput[]
     NOT?: FisioterapeutaWhereInput | FisioterapeutaWhereInput[]
+    especialidade?: StringNullableFilter<"Fisioterapeuta"> | string | null
+    bio?: StringNullableFilter<"Fisioterapeuta"> | string | null
+    fotoPerfil?: StringNullableFilter<"Fisioterapeuta"> | string | null
+    fotoDocumentoCrefito?: StringNullableFilter<"Fisioterapeuta"> | string | null
     valorAtendimento?: DecimalNullableFilter<"Fisioterapeuta"> | Decimal | DecimalJsLike | number | string | null
     raioAtendimento?: IntNullableFilter<"Fisioterapeuta"> | number | null
-    especialidade?: StringNullableFilter<"Fisioterapeuta"> | string | null
+    statusVerificacao?: EnumStatusVerificacaoFilter<"Fisioterapeuta"> | $Enums.StatusVerificacao
+    mediaAvaliacao?: FloatFilter<"Fisioterapeuta"> | number
+    totalAvaliacoes?: IntFilter<"Fisioterapeuta"> | number
     usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
+    disponibilidades?: DisponibilidadeListRelationFilter
+    agendamentos?: AgendamentoListRelationFilter
+    avaliacoes?: AvaliacaoListRelationFilter
   }, "idFisioterapeuta" | "idUsuario" | "crefito">
 
   export type FisioterapeutaOrderByWithAggregationInput = {
     idFisioterapeuta?: SortOrder
     idUsuario?: SortOrder
     crefito?: SortOrder
+    especialidade?: SortOrderInput | SortOrder
+    bio?: SortOrderInput | SortOrder
+    fotoPerfil?: SortOrderInput | SortOrder
+    fotoDocumentoCrefito?: SortOrderInput | SortOrder
     valorAtendimento?: SortOrderInput | SortOrder
     raioAtendimento?: SortOrderInput | SortOrder
-    especialidade?: SortOrderInput | SortOrder
+    statusVerificacao?: SortOrder
+    mediaAvaliacao?: SortOrder
+    totalAvaliacoes?: SortOrder
     _count?: FisioterapeutaCountOrderByAggregateInput
     _avg?: FisioterapeutaAvgOrderByAggregateInput
     _max?: FisioterapeutaMaxOrderByAggregateInput
@@ -6235,9 +10373,15 @@ export namespace Prisma {
     idFisioterapeuta?: IntWithAggregatesFilter<"Fisioterapeuta"> | number
     idUsuario?: IntWithAggregatesFilter<"Fisioterapeuta"> | number
     crefito?: StringWithAggregatesFilter<"Fisioterapeuta"> | string
+    especialidade?: StringNullableWithAggregatesFilter<"Fisioterapeuta"> | string | null
+    bio?: StringNullableWithAggregatesFilter<"Fisioterapeuta"> | string | null
+    fotoPerfil?: StringNullableWithAggregatesFilter<"Fisioterapeuta"> | string | null
+    fotoDocumentoCrefito?: StringNullableWithAggregatesFilter<"Fisioterapeuta"> | string | null
     valorAtendimento?: DecimalNullableWithAggregatesFilter<"Fisioterapeuta"> | Decimal | DecimalJsLike | number | string | null
     raioAtendimento?: IntNullableWithAggregatesFilter<"Fisioterapeuta"> | number | null
-    especialidade?: StringNullableWithAggregatesFilter<"Fisioterapeuta"> | string | null
+    statusVerificacao?: EnumStatusVerificacaoWithAggregatesFilter<"Fisioterapeuta"> | $Enums.StatusVerificacao
+    mediaAvaliacao?: FloatWithAggregatesFilter<"Fisioterapeuta"> | number
+    totalAvaliacoes?: IntWithAggregatesFilter<"Fisioterapeuta"> | number
   }
 
   export type PacienteWhereInput = {
@@ -6250,6 +10394,7 @@ export namespace Prisma {
     convenio?: StringNullableFilter<"Paciente"> | string | null
     descricao?: StringNullableFilter<"Paciente"> | string | null
     usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
+    agendamentos?: AgendamentoListRelationFilter
   }
 
   export type PacienteOrderByWithRelationInput = {
@@ -6259,6 +10404,7 @@ export namespace Prisma {
     convenio?: SortOrderInput | SortOrder
     descricao?: SortOrderInput | SortOrder
     usuario?: UsuarioOrderByWithRelationInput
+    agendamentos?: AgendamentoOrderByRelationAggregateInput
   }
 
   export type PacienteWhereUniqueInput = Prisma.AtLeast<{
@@ -6271,6 +10417,7 @@ export namespace Prisma {
     convenio?: StringNullableFilter<"Paciente"> | string | null
     descricao?: StringNullableFilter<"Paciente"> | string | null
     usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
+    agendamentos?: AgendamentoListRelationFilter
   }, "idPaciente" | "idUsuario" | "cpf">
 
   export type PacienteOrderByWithAggregationInput = {
@@ -6295,6 +10442,212 @@ export namespace Prisma {
     cpf?: StringNullableWithAggregatesFilter<"Paciente"> | string | null
     convenio?: StringNullableWithAggregatesFilter<"Paciente"> | string | null
     descricao?: StringNullableWithAggregatesFilter<"Paciente"> | string | null
+  }
+
+  export type DisponibilidadeWhereInput = {
+    AND?: DisponibilidadeWhereInput | DisponibilidadeWhereInput[]
+    OR?: DisponibilidadeWhereInput[]
+    NOT?: DisponibilidadeWhereInput | DisponibilidadeWhereInput[]
+    idDisponibilidade?: IntFilter<"Disponibilidade"> | number
+    idFisioterapeuta?: IntFilter<"Disponibilidade"> | number
+    diaSemana?: EnumDiaSemanaFilter<"Disponibilidade"> | $Enums.DiaSemana
+    horaInicio?: StringFilter<"Disponibilidade"> | string
+    horaFim?: StringFilter<"Disponibilidade"> | string
+    fisioterapeuta?: XOR<FisioterapeutaScalarRelationFilter, FisioterapeutaWhereInput>
+  }
+
+  export type DisponibilidadeOrderByWithRelationInput = {
+    idDisponibilidade?: SortOrder
+    idFisioterapeuta?: SortOrder
+    diaSemana?: SortOrder
+    horaInicio?: SortOrder
+    horaFim?: SortOrder
+    fisioterapeuta?: FisioterapeutaOrderByWithRelationInput
+  }
+
+  export type DisponibilidadeWhereUniqueInput = Prisma.AtLeast<{
+    idDisponibilidade?: number
+    idFisioterapeuta_diaSemana_horaInicio?: DisponibilidadeIdFisioterapeutaDiaSemanaHoraInicioCompoundUniqueInput
+    AND?: DisponibilidadeWhereInput | DisponibilidadeWhereInput[]
+    OR?: DisponibilidadeWhereInput[]
+    NOT?: DisponibilidadeWhereInput | DisponibilidadeWhereInput[]
+    idFisioterapeuta?: IntFilter<"Disponibilidade"> | number
+    diaSemana?: EnumDiaSemanaFilter<"Disponibilidade"> | $Enums.DiaSemana
+    horaInicio?: StringFilter<"Disponibilidade"> | string
+    horaFim?: StringFilter<"Disponibilidade"> | string
+    fisioterapeuta?: XOR<FisioterapeutaScalarRelationFilter, FisioterapeutaWhereInput>
+  }, "idDisponibilidade" | "idFisioterapeuta_diaSemana_horaInicio">
+
+  export type DisponibilidadeOrderByWithAggregationInput = {
+    idDisponibilidade?: SortOrder
+    idFisioterapeuta?: SortOrder
+    diaSemana?: SortOrder
+    horaInicio?: SortOrder
+    horaFim?: SortOrder
+    _count?: DisponibilidadeCountOrderByAggregateInput
+    _avg?: DisponibilidadeAvgOrderByAggregateInput
+    _max?: DisponibilidadeMaxOrderByAggregateInput
+    _min?: DisponibilidadeMinOrderByAggregateInput
+    _sum?: DisponibilidadeSumOrderByAggregateInput
+  }
+
+  export type DisponibilidadeScalarWhereWithAggregatesInput = {
+    AND?: DisponibilidadeScalarWhereWithAggregatesInput | DisponibilidadeScalarWhereWithAggregatesInput[]
+    OR?: DisponibilidadeScalarWhereWithAggregatesInput[]
+    NOT?: DisponibilidadeScalarWhereWithAggregatesInput | DisponibilidadeScalarWhereWithAggregatesInput[]
+    idDisponibilidade?: IntWithAggregatesFilter<"Disponibilidade"> | number
+    idFisioterapeuta?: IntWithAggregatesFilter<"Disponibilidade"> | number
+    diaSemana?: EnumDiaSemanaWithAggregatesFilter<"Disponibilidade"> | $Enums.DiaSemana
+    horaInicio?: StringWithAggregatesFilter<"Disponibilidade"> | string
+    horaFim?: StringWithAggregatesFilter<"Disponibilidade"> | string
+  }
+
+  export type AgendamentoWhereInput = {
+    AND?: AgendamentoWhereInput | AgendamentoWhereInput[]
+    OR?: AgendamentoWhereInput[]
+    NOT?: AgendamentoWhereInput | AgendamentoWhereInput[]
+    idAgendamento?: IntFilter<"Agendamento"> | number
+    idPaciente?: IntFilter<"Agendamento"> | number
+    idFisioterapeuta?: IntFilter<"Agendamento"> | number
+    dataHora?: DateTimeFilter<"Agendamento"> | Date | string
+    status?: EnumStatusAgendamentoFilter<"Agendamento"> | $Enums.StatusAgendamento
+    observacoes?: StringNullableFilter<"Agendamento"> | string | null
+    expiresAt?: DateTimeNullableFilter<"Agendamento"> | Date | string | null
+    createdAt?: DateTimeFilter<"Agendamento"> | Date | string
+    updatedAt?: DateTimeFilter<"Agendamento"> | Date | string
+    paciente?: XOR<PacienteScalarRelationFilter, PacienteWhereInput>
+    fisioterapeuta?: XOR<FisioterapeutaScalarRelationFilter, FisioterapeutaWhereInput>
+    avaliacao?: XOR<AvaliacaoNullableScalarRelationFilter, AvaliacaoWhereInput> | null
+  }
+
+  export type AgendamentoOrderByWithRelationInput = {
+    idAgendamento?: SortOrder
+    idPaciente?: SortOrder
+    idFisioterapeuta?: SortOrder
+    dataHora?: SortOrder
+    status?: SortOrder
+    observacoes?: SortOrderInput | SortOrder
+    expiresAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    paciente?: PacienteOrderByWithRelationInput
+    fisioterapeuta?: FisioterapeutaOrderByWithRelationInput
+    avaliacao?: AvaliacaoOrderByWithRelationInput
+  }
+
+  export type AgendamentoWhereUniqueInput = Prisma.AtLeast<{
+    idAgendamento?: number
+    AND?: AgendamentoWhereInput | AgendamentoWhereInput[]
+    OR?: AgendamentoWhereInput[]
+    NOT?: AgendamentoWhereInput | AgendamentoWhereInput[]
+    idPaciente?: IntFilter<"Agendamento"> | number
+    idFisioterapeuta?: IntFilter<"Agendamento"> | number
+    dataHora?: DateTimeFilter<"Agendamento"> | Date | string
+    status?: EnumStatusAgendamentoFilter<"Agendamento"> | $Enums.StatusAgendamento
+    observacoes?: StringNullableFilter<"Agendamento"> | string | null
+    expiresAt?: DateTimeNullableFilter<"Agendamento"> | Date | string | null
+    createdAt?: DateTimeFilter<"Agendamento"> | Date | string
+    updatedAt?: DateTimeFilter<"Agendamento"> | Date | string
+    paciente?: XOR<PacienteScalarRelationFilter, PacienteWhereInput>
+    fisioterapeuta?: XOR<FisioterapeutaScalarRelationFilter, FisioterapeutaWhereInput>
+    avaliacao?: XOR<AvaliacaoNullableScalarRelationFilter, AvaliacaoWhereInput> | null
+  }, "idAgendamento">
+
+  export type AgendamentoOrderByWithAggregationInput = {
+    idAgendamento?: SortOrder
+    idPaciente?: SortOrder
+    idFisioterapeuta?: SortOrder
+    dataHora?: SortOrder
+    status?: SortOrder
+    observacoes?: SortOrderInput | SortOrder
+    expiresAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AgendamentoCountOrderByAggregateInput
+    _avg?: AgendamentoAvgOrderByAggregateInput
+    _max?: AgendamentoMaxOrderByAggregateInput
+    _min?: AgendamentoMinOrderByAggregateInput
+    _sum?: AgendamentoSumOrderByAggregateInput
+  }
+
+  export type AgendamentoScalarWhereWithAggregatesInput = {
+    AND?: AgendamentoScalarWhereWithAggregatesInput | AgendamentoScalarWhereWithAggregatesInput[]
+    OR?: AgendamentoScalarWhereWithAggregatesInput[]
+    NOT?: AgendamentoScalarWhereWithAggregatesInput | AgendamentoScalarWhereWithAggregatesInput[]
+    idAgendamento?: IntWithAggregatesFilter<"Agendamento"> | number
+    idPaciente?: IntWithAggregatesFilter<"Agendamento"> | number
+    idFisioterapeuta?: IntWithAggregatesFilter<"Agendamento"> | number
+    dataHora?: DateTimeWithAggregatesFilter<"Agendamento"> | Date | string
+    status?: EnumStatusAgendamentoWithAggregatesFilter<"Agendamento"> | $Enums.StatusAgendamento
+    observacoes?: StringNullableWithAggregatesFilter<"Agendamento"> | string | null
+    expiresAt?: DateTimeNullableWithAggregatesFilter<"Agendamento"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Agendamento"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Agendamento"> | Date | string
+  }
+
+  export type AvaliacaoWhereInput = {
+    AND?: AvaliacaoWhereInput | AvaliacaoWhereInput[]
+    OR?: AvaliacaoWhereInput[]
+    NOT?: AvaliacaoWhereInput | AvaliacaoWhereInput[]
+    idAvaliacao?: IntFilter<"Avaliacao"> | number
+    idAgendamento?: IntFilter<"Avaliacao"> | number
+    idFisioterapeuta?: IntFilter<"Avaliacao"> | number
+    nota?: IntFilter<"Avaliacao"> | number
+    comentario?: StringNullableFilter<"Avaliacao"> | string | null
+    createdAt?: DateTimeFilter<"Avaliacao"> | Date | string
+    agendamento?: XOR<AgendamentoScalarRelationFilter, AgendamentoWhereInput>
+    fisioterapeuta?: XOR<FisioterapeutaScalarRelationFilter, FisioterapeutaWhereInput>
+  }
+
+  export type AvaliacaoOrderByWithRelationInput = {
+    idAvaliacao?: SortOrder
+    idAgendamento?: SortOrder
+    idFisioterapeuta?: SortOrder
+    nota?: SortOrder
+    comentario?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    agendamento?: AgendamentoOrderByWithRelationInput
+    fisioterapeuta?: FisioterapeutaOrderByWithRelationInput
+  }
+
+  export type AvaliacaoWhereUniqueInput = Prisma.AtLeast<{
+    idAvaliacao?: number
+    idAgendamento?: number
+    AND?: AvaliacaoWhereInput | AvaliacaoWhereInput[]
+    OR?: AvaliacaoWhereInput[]
+    NOT?: AvaliacaoWhereInput | AvaliacaoWhereInput[]
+    idFisioterapeuta?: IntFilter<"Avaliacao"> | number
+    nota?: IntFilter<"Avaliacao"> | number
+    comentario?: StringNullableFilter<"Avaliacao"> | string | null
+    createdAt?: DateTimeFilter<"Avaliacao"> | Date | string
+    agendamento?: XOR<AgendamentoScalarRelationFilter, AgendamentoWhereInput>
+    fisioterapeuta?: XOR<FisioterapeutaScalarRelationFilter, FisioterapeutaWhereInput>
+  }, "idAvaliacao" | "idAgendamento">
+
+  export type AvaliacaoOrderByWithAggregationInput = {
+    idAvaliacao?: SortOrder
+    idAgendamento?: SortOrder
+    idFisioterapeuta?: SortOrder
+    nota?: SortOrder
+    comentario?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: AvaliacaoCountOrderByAggregateInput
+    _avg?: AvaliacaoAvgOrderByAggregateInput
+    _max?: AvaliacaoMaxOrderByAggregateInput
+    _min?: AvaliacaoMinOrderByAggregateInput
+    _sum?: AvaliacaoSumOrderByAggregateInput
+  }
+
+  export type AvaliacaoScalarWhereWithAggregatesInput = {
+    AND?: AvaliacaoScalarWhereWithAggregatesInput | AvaliacaoScalarWhereWithAggregatesInput[]
+    OR?: AvaliacaoScalarWhereWithAggregatesInput[]
+    NOT?: AvaliacaoScalarWhereWithAggregatesInput | AvaliacaoScalarWhereWithAggregatesInput[]
+    idAvaliacao?: IntWithAggregatesFilter<"Avaliacao"> | number
+    idAgendamento?: IntWithAggregatesFilter<"Avaliacao"> | number
+    idFisioterapeuta?: IntWithAggregatesFilter<"Avaliacao"> | number
+    nota?: IntWithAggregatesFilter<"Avaliacao"> | number
+    comentario?: StringNullableWithAggregatesFilter<"Avaliacao"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Avaliacao"> | Date | string
   }
 
   export type UsuarioCreateInput = {
@@ -6486,61 +10839,115 @@ export namespace Prisma {
 
   export type FisioterapeutaCreateInput = {
     crefito: string
+    especialidade?: string | null
+    bio?: string | null
+    fotoPerfil?: string | null
+    fotoDocumentoCrefito?: string | null
     valorAtendimento?: Decimal | DecimalJsLike | number | string | null
     raioAtendimento?: number | null
-    especialidade?: string | null
+    statusVerificacao?: $Enums.StatusVerificacao
+    mediaAvaliacao?: number
+    totalAvaliacoes?: number
     usuario: UsuarioCreateNestedOneWithoutFisioterapeutaInput
+    disponibilidades?: DisponibilidadeCreateNestedManyWithoutFisioterapeutaInput
+    agendamentos?: AgendamentoCreateNestedManyWithoutFisioterapeutaInput
+    avaliacoes?: AvaliacaoCreateNestedManyWithoutFisioterapeutaInput
   }
 
   export type FisioterapeutaUncheckedCreateInput = {
     idFisioterapeuta?: number
     idUsuario: number
     crefito: string
+    especialidade?: string | null
+    bio?: string | null
+    fotoPerfil?: string | null
+    fotoDocumentoCrefito?: string | null
     valorAtendimento?: Decimal | DecimalJsLike | number | string | null
     raioAtendimento?: number | null
-    especialidade?: string | null
+    statusVerificacao?: $Enums.StatusVerificacao
+    mediaAvaliacao?: number
+    totalAvaliacoes?: number
+    disponibilidades?: DisponibilidadeUncheckedCreateNestedManyWithoutFisioterapeutaInput
+    agendamentos?: AgendamentoUncheckedCreateNestedManyWithoutFisioterapeutaInput
+    avaliacoes?: AvaliacaoUncheckedCreateNestedManyWithoutFisioterapeutaInput
   }
 
   export type FisioterapeutaUpdateInput = {
     crefito?: StringFieldUpdateOperationsInput | string
+    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoPerfil?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoDocumentoCrefito?: NullableStringFieldUpdateOperationsInput | string | null
     valorAtendimento?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
-    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
+    statusVerificacao?: EnumStatusVerificacaoFieldUpdateOperationsInput | $Enums.StatusVerificacao
+    mediaAvaliacao?: FloatFieldUpdateOperationsInput | number
+    totalAvaliacoes?: IntFieldUpdateOperationsInput | number
     usuario?: UsuarioUpdateOneRequiredWithoutFisioterapeutaNestedInput
+    disponibilidades?: DisponibilidadeUpdateManyWithoutFisioterapeutaNestedInput
+    agendamentos?: AgendamentoUpdateManyWithoutFisioterapeutaNestedInput
+    avaliacoes?: AvaliacaoUpdateManyWithoutFisioterapeutaNestedInput
   }
 
   export type FisioterapeutaUncheckedUpdateInput = {
     idFisioterapeuta?: IntFieldUpdateOperationsInput | number
     idUsuario?: IntFieldUpdateOperationsInput | number
     crefito?: StringFieldUpdateOperationsInput | string
+    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoPerfil?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoDocumentoCrefito?: NullableStringFieldUpdateOperationsInput | string | null
     valorAtendimento?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
-    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
+    statusVerificacao?: EnumStatusVerificacaoFieldUpdateOperationsInput | $Enums.StatusVerificacao
+    mediaAvaliacao?: FloatFieldUpdateOperationsInput | number
+    totalAvaliacoes?: IntFieldUpdateOperationsInput | number
+    disponibilidades?: DisponibilidadeUncheckedUpdateManyWithoutFisioterapeutaNestedInput
+    agendamentos?: AgendamentoUncheckedUpdateManyWithoutFisioterapeutaNestedInput
+    avaliacoes?: AvaliacaoUncheckedUpdateManyWithoutFisioterapeutaNestedInput
   }
 
   export type FisioterapeutaCreateManyInput = {
     idFisioterapeuta?: number
     idUsuario: number
     crefito: string
+    especialidade?: string | null
+    bio?: string | null
+    fotoPerfil?: string | null
+    fotoDocumentoCrefito?: string | null
     valorAtendimento?: Decimal | DecimalJsLike | number | string | null
     raioAtendimento?: number | null
-    especialidade?: string | null
+    statusVerificacao?: $Enums.StatusVerificacao
+    mediaAvaliacao?: number
+    totalAvaliacoes?: number
   }
 
   export type FisioterapeutaUpdateManyMutationInput = {
     crefito?: StringFieldUpdateOperationsInput | string
+    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoPerfil?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoDocumentoCrefito?: NullableStringFieldUpdateOperationsInput | string | null
     valorAtendimento?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
-    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
+    statusVerificacao?: EnumStatusVerificacaoFieldUpdateOperationsInput | $Enums.StatusVerificacao
+    mediaAvaliacao?: FloatFieldUpdateOperationsInput | number
+    totalAvaliacoes?: IntFieldUpdateOperationsInput | number
   }
 
   export type FisioterapeutaUncheckedUpdateManyInput = {
     idFisioterapeuta?: IntFieldUpdateOperationsInput | number
     idUsuario?: IntFieldUpdateOperationsInput | number
     crefito?: StringFieldUpdateOperationsInput | string
+    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoPerfil?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoDocumentoCrefito?: NullableStringFieldUpdateOperationsInput | string | null
     valorAtendimento?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
-    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
+    statusVerificacao?: EnumStatusVerificacaoFieldUpdateOperationsInput | $Enums.StatusVerificacao
+    mediaAvaliacao?: FloatFieldUpdateOperationsInput | number
+    totalAvaliacoes?: IntFieldUpdateOperationsInput | number
   }
 
   export type PacienteCreateInput = {
@@ -6548,6 +10955,7 @@ export namespace Prisma {
     convenio?: string | null
     descricao?: string | null
     usuario: UsuarioCreateNestedOneWithoutPacienteInput
+    agendamentos?: AgendamentoCreateNestedManyWithoutPacienteInput
   }
 
   export type PacienteUncheckedCreateInput = {
@@ -6556,6 +10964,7 @@ export namespace Prisma {
     cpf?: string | null
     convenio?: string | null
     descricao?: string | null
+    agendamentos?: AgendamentoUncheckedCreateNestedManyWithoutPacienteInput
   }
 
   export type PacienteUpdateInput = {
@@ -6563,6 +10972,7 @@ export namespace Prisma {
     convenio?: NullableStringFieldUpdateOperationsInput | string | null
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
     usuario?: UsuarioUpdateOneRequiredWithoutPacienteNestedInput
+    agendamentos?: AgendamentoUpdateManyWithoutPacienteNestedInput
   }
 
   export type PacienteUncheckedUpdateInput = {
@@ -6571,6 +10981,7 @@ export namespace Prisma {
     cpf?: NullableStringFieldUpdateOperationsInput | string | null
     convenio?: NullableStringFieldUpdateOperationsInput | string | null
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    agendamentos?: AgendamentoUncheckedUpdateManyWithoutPacienteNestedInput
   }
 
   export type PacienteCreateManyInput = {
@@ -6593,6 +11004,199 @@ export namespace Prisma {
     cpf?: NullableStringFieldUpdateOperationsInput | string | null
     convenio?: NullableStringFieldUpdateOperationsInput | string | null
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type DisponibilidadeCreateInput = {
+    diaSemana: $Enums.DiaSemana
+    horaInicio: string
+    horaFim: string
+    fisioterapeuta: FisioterapeutaCreateNestedOneWithoutDisponibilidadesInput
+  }
+
+  export type DisponibilidadeUncheckedCreateInput = {
+    idDisponibilidade?: number
+    idFisioterapeuta: number
+    diaSemana: $Enums.DiaSemana
+    horaInicio: string
+    horaFim: string
+  }
+
+  export type DisponibilidadeUpdateInput = {
+    diaSemana?: EnumDiaSemanaFieldUpdateOperationsInput | $Enums.DiaSemana
+    horaInicio?: StringFieldUpdateOperationsInput | string
+    horaFim?: StringFieldUpdateOperationsInput | string
+    fisioterapeuta?: FisioterapeutaUpdateOneRequiredWithoutDisponibilidadesNestedInput
+  }
+
+  export type DisponibilidadeUncheckedUpdateInput = {
+    idDisponibilidade?: IntFieldUpdateOperationsInput | number
+    idFisioterapeuta?: IntFieldUpdateOperationsInput | number
+    diaSemana?: EnumDiaSemanaFieldUpdateOperationsInput | $Enums.DiaSemana
+    horaInicio?: StringFieldUpdateOperationsInput | string
+    horaFim?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type DisponibilidadeCreateManyInput = {
+    idDisponibilidade?: number
+    idFisioterapeuta: number
+    diaSemana: $Enums.DiaSemana
+    horaInicio: string
+    horaFim: string
+  }
+
+  export type DisponibilidadeUpdateManyMutationInput = {
+    diaSemana?: EnumDiaSemanaFieldUpdateOperationsInput | $Enums.DiaSemana
+    horaInicio?: StringFieldUpdateOperationsInput | string
+    horaFim?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type DisponibilidadeUncheckedUpdateManyInput = {
+    idDisponibilidade?: IntFieldUpdateOperationsInput | number
+    idFisioterapeuta?: IntFieldUpdateOperationsInput | number
+    diaSemana?: EnumDiaSemanaFieldUpdateOperationsInput | $Enums.DiaSemana
+    horaInicio?: StringFieldUpdateOperationsInput | string
+    horaFim?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AgendamentoCreateInput = {
+    dataHora: Date | string
+    status?: $Enums.StatusAgendamento
+    observacoes?: string | null
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    paciente: PacienteCreateNestedOneWithoutAgendamentosInput
+    fisioterapeuta: FisioterapeutaCreateNestedOneWithoutAgendamentosInput
+    avaliacao?: AvaliacaoCreateNestedOneWithoutAgendamentoInput
+  }
+
+  export type AgendamentoUncheckedCreateInput = {
+    idAgendamento?: number
+    idPaciente: number
+    idFisioterapeuta: number
+    dataHora: Date | string
+    status?: $Enums.StatusAgendamento
+    observacoes?: string | null
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    avaliacao?: AvaliacaoUncheckedCreateNestedOneWithoutAgendamentoInput
+  }
+
+  export type AgendamentoUpdateInput = {
+    dataHora?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    paciente?: PacienteUpdateOneRequiredWithoutAgendamentosNestedInput
+    fisioterapeuta?: FisioterapeutaUpdateOneRequiredWithoutAgendamentosNestedInput
+    avaliacao?: AvaliacaoUpdateOneWithoutAgendamentoNestedInput
+  }
+
+  export type AgendamentoUncheckedUpdateInput = {
+    idAgendamento?: IntFieldUpdateOperationsInput | number
+    idPaciente?: IntFieldUpdateOperationsInput | number
+    idFisioterapeuta?: IntFieldUpdateOperationsInput | number
+    dataHora?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avaliacao?: AvaliacaoUncheckedUpdateOneWithoutAgendamentoNestedInput
+  }
+
+  export type AgendamentoCreateManyInput = {
+    idAgendamento?: number
+    idPaciente: number
+    idFisioterapeuta: number
+    dataHora: Date | string
+    status?: $Enums.StatusAgendamento
+    observacoes?: string | null
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AgendamentoUpdateManyMutationInput = {
+    dataHora?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgendamentoUncheckedUpdateManyInput = {
+    idAgendamento?: IntFieldUpdateOperationsInput | number
+    idPaciente?: IntFieldUpdateOperationsInput | number
+    idFisioterapeuta?: IntFieldUpdateOperationsInput | number
+    dataHora?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AvaliacaoCreateInput = {
+    nota: number
+    comentario?: string | null
+    createdAt?: Date | string
+    agendamento: AgendamentoCreateNestedOneWithoutAvaliacaoInput
+    fisioterapeuta: FisioterapeutaCreateNestedOneWithoutAvaliacoesInput
+  }
+
+  export type AvaliacaoUncheckedCreateInput = {
+    idAvaliacao?: number
+    idAgendamento: number
+    idFisioterapeuta: number
+    nota: number
+    comentario?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AvaliacaoUpdateInput = {
+    nota?: IntFieldUpdateOperationsInput | number
+    comentario?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    agendamento?: AgendamentoUpdateOneRequiredWithoutAvaliacaoNestedInput
+    fisioterapeuta?: FisioterapeutaUpdateOneRequiredWithoutAvaliacoesNestedInput
+  }
+
+  export type AvaliacaoUncheckedUpdateInput = {
+    idAvaliacao?: IntFieldUpdateOperationsInput | number
+    idAgendamento?: IntFieldUpdateOperationsInput | number
+    idFisioterapeuta?: IntFieldUpdateOperationsInput | number
+    nota?: IntFieldUpdateOperationsInput | number
+    comentario?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AvaliacaoCreateManyInput = {
+    idAvaliacao?: number
+    idAgendamento: number
+    idFisioterapeuta: number
+    nota: number
+    comentario?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AvaliacaoUpdateManyMutationInput = {
+    nota?: IntFieldUpdateOperationsInput | number
+    comentario?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AvaliacaoUncheckedUpdateManyInput = {
+    idAvaliacao?: IntFieldUpdateOperationsInput | number
+    idAgendamento?: IntFieldUpdateOperationsInput | number
+    idFisioterapeuta?: IntFieldUpdateOperationsInput | number
+    nota?: IntFieldUpdateOperationsInput | number
+    comentario?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -6925,18 +11529,72 @@ export namespace Prisma {
     not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
   }
 
+  export type EnumStatusVerificacaoFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusVerificacao | EnumStatusVerificacaoFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusVerificacao[] | ListEnumStatusVerificacaoFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StatusVerificacao[] | ListEnumStatusVerificacaoFieldRefInput<$PrismaModel>
+    not?: NestedEnumStatusVerificacaoFilter<$PrismaModel> | $Enums.StatusVerificacao
+  }
+
+  export type FloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
   export type UsuarioScalarRelationFilter = {
     is?: UsuarioWhereInput
     isNot?: UsuarioWhereInput
+  }
+
+  export type DisponibilidadeListRelationFilter = {
+    every?: DisponibilidadeWhereInput
+    some?: DisponibilidadeWhereInput
+    none?: DisponibilidadeWhereInput
+  }
+
+  export type AgendamentoListRelationFilter = {
+    every?: AgendamentoWhereInput
+    some?: AgendamentoWhereInput
+    none?: AgendamentoWhereInput
+  }
+
+  export type AvaliacaoListRelationFilter = {
+    every?: AvaliacaoWhereInput
+    some?: AvaliacaoWhereInput
+    none?: AvaliacaoWhereInput
+  }
+
+  export type DisponibilidadeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AgendamentoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AvaliacaoOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type FisioterapeutaCountOrderByAggregateInput = {
     idFisioterapeuta?: SortOrder
     idUsuario?: SortOrder
     crefito?: SortOrder
+    especialidade?: SortOrder
+    bio?: SortOrder
+    fotoPerfil?: SortOrder
+    fotoDocumentoCrefito?: SortOrder
     valorAtendimento?: SortOrder
     raioAtendimento?: SortOrder
-    especialidade?: SortOrder
+    statusVerificacao?: SortOrder
+    mediaAvaliacao?: SortOrder
+    totalAvaliacoes?: SortOrder
   }
 
   export type FisioterapeutaAvgOrderByAggregateInput = {
@@ -6944,24 +11602,38 @@ export namespace Prisma {
     idUsuario?: SortOrder
     valorAtendimento?: SortOrder
     raioAtendimento?: SortOrder
+    mediaAvaliacao?: SortOrder
+    totalAvaliacoes?: SortOrder
   }
 
   export type FisioterapeutaMaxOrderByAggregateInput = {
     idFisioterapeuta?: SortOrder
     idUsuario?: SortOrder
     crefito?: SortOrder
+    especialidade?: SortOrder
+    bio?: SortOrder
+    fotoPerfil?: SortOrder
+    fotoDocumentoCrefito?: SortOrder
     valorAtendimento?: SortOrder
     raioAtendimento?: SortOrder
-    especialidade?: SortOrder
+    statusVerificacao?: SortOrder
+    mediaAvaliacao?: SortOrder
+    totalAvaliacoes?: SortOrder
   }
 
   export type FisioterapeutaMinOrderByAggregateInput = {
     idFisioterapeuta?: SortOrder
     idUsuario?: SortOrder
     crefito?: SortOrder
+    especialidade?: SortOrder
+    bio?: SortOrder
+    fotoPerfil?: SortOrder
+    fotoDocumentoCrefito?: SortOrder
     valorAtendimento?: SortOrder
     raioAtendimento?: SortOrder
-    especialidade?: SortOrder
+    statusVerificacao?: SortOrder
+    mediaAvaliacao?: SortOrder
+    totalAvaliacoes?: SortOrder
   }
 
   export type FisioterapeutaSumOrderByAggregateInput = {
@@ -6969,6 +11641,8 @@ export namespace Prisma {
     idUsuario?: SortOrder
     valorAtendimento?: SortOrder
     raioAtendimento?: SortOrder
+    mediaAvaliacao?: SortOrder
+    totalAvaliacoes?: SortOrder
   }
 
   export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -6985,6 +11659,32 @@ export namespace Prisma {
     _sum?: NestedDecimalNullableFilter<$PrismaModel>
     _min?: NestedDecimalNullableFilter<$PrismaModel>
     _max?: NestedDecimalNullableFilter<$PrismaModel>
+  }
+
+  export type EnumStatusVerificacaoWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusVerificacao | EnumStatusVerificacaoFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusVerificacao[] | ListEnumStatusVerificacaoFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StatusVerificacao[] | ListEnumStatusVerificacaoFieldRefInput<$PrismaModel>
+    not?: NestedEnumStatusVerificacaoWithAggregatesFilter<$PrismaModel> | $Enums.StatusVerificacao
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStatusVerificacaoFilter<$PrismaModel>
+    _max?: NestedEnumStatusVerificacaoFilter<$PrismaModel>
+  }
+
+  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
   }
 
   export type PacienteCountOrderByAggregateInput = {
@@ -7019,6 +11719,214 @@ export namespace Prisma {
   export type PacienteSumOrderByAggregateInput = {
     idPaciente?: SortOrder
     idUsuario?: SortOrder
+  }
+
+  export type EnumDiaSemanaFilter<$PrismaModel = never> = {
+    equals?: $Enums.DiaSemana | EnumDiaSemanaFieldRefInput<$PrismaModel>
+    in?: $Enums.DiaSemana[] | ListEnumDiaSemanaFieldRefInput<$PrismaModel>
+    notIn?: $Enums.DiaSemana[] | ListEnumDiaSemanaFieldRefInput<$PrismaModel>
+    not?: NestedEnumDiaSemanaFilter<$PrismaModel> | $Enums.DiaSemana
+  }
+
+  export type FisioterapeutaScalarRelationFilter = {
+    is?: FisioterapeutaWhereInput
+    isNot?: FisioterapeutaWhereInput
+  }
+
+  export type DisponibilidadeIdFisioterapeutaDiaSemanaHoraInicioCompoundUniqueInput = {
+    idFisioterapeuta: number
+    diaSemana: $Enums.DiaSemana
+    horaInicio: string
+  }
+
+  export type DisponibilidadeCountOrderByAggregateInput = {
+    idDisponibilidade?: SortOrder
+    idFisioterapeuta?: SortOrder
+    diaSemana?: SortOrder
+    horaInicio?: SortOrder
+    horaFim?: SortOrder
+  }
+
+  export type DisponibilidadeAvgOrderByAggregateInput = {
+    idDisponibilidade?: SortOrder
+    idFisioterapeuta?: SortOrder
+  }
+
+  export type DisponibilidadeMaxOrderByAggregateInput = {
+    idDisponibilidade?: SortOrder
+    idFisioterapeuta?: SortOrder
+    diaSemana?: SortOrder
+    horaInicio?: SortOrder
+    horaFim?: SortOrder
+  }
+
+  export type DisponibilidadeMinOrderByAggregateInput = {
+    idDisponibilidade?: SortOrder
+    idFisioterapeuta?: SortOrder
+    diaSemana?: SortOrder
+    horaInicio?: SortOrder
+    horaFim?: SortOrder
+  }
+
+  export type DisponibilidadeSumOrderByAggregateInput = {
+    idDisponibilidade?: SortOrder
+    idFisioterapeuta?: SortOrder
+  }
+
+  export type EnumDiaSemanaWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.DiaSemana | EnumDiaSemanaFieldRefInput<$PrismaModel>
+    in?: $Enums.DiaSemana[] | ListEnumDiaSemanaFieldRefInput<$PrismaModel>
+    notIn?: $Enums.DiaSemana[] | ListEnumDiaSemanaFieldRefInput<$PrismaModel>
+    not?: NestedEnumDiaSemanaWithAggregatesFilter<$PrismaModel> | $Enums.DiaSemana
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumDiaSemanaFilter<$PrismaModel>
+    _max?: NestedEnumDiaSemanaFilter<$PrismaModel>
+  }
+
+  export type EnumStatusAgendamentoFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusAgendamento | EnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusAgendamento[] | ListEnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StatusAgendamento[] | ListEnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    not?: NestedEnumStatusAgendamentoFilter<$PrismaModel> | $Enums.StatusAgendamento
+  }
+
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type PacienteScalarRelationFilter = {
+    is?: PacienteWhereInput
+    isNot?: PacienteWhereInput
+  }
+
+  export type AvaliacaoNullableScalarRelationFilter = {
+    is?: AvaliacaoWhereInput | null
+    isNot?: AvaliacaoWhereInput | null
+  }
+
+  export type AgendamentoCountOrderByAggregateInput = {
+    idAgendamento?: SortOrder
+    idPaciente?: SortOrder
+    idFisioterapeuta?: SortOrder
+    dataHora?: SortOrder
+    status?: SortOrder
+    observacoes?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AgendamentoAvgOrderByAggregateInput = {
+    idAgendamento?: SortOrder
+    idPaciente?: SortOrder
+    idFisioterapeuta?: SortOrder
+  }
+
+  export type AgendamentoMaxOrderByAggregateInput = {
+    idAgendamento?: SortOrder
+    idPaciente?: SortOrder
+    idFisioterapeuta?: SortOrder
+    dataHora?: SortOrder
+    status?: SortOrder
+    observacoes?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AgendamentoMinOrderByAggregateInput = {
+    idAgendamento?: SortOrder
+    idPaciente?: SortOrder
+    idFisioterapeuta?: SortOrder
+    dataHora?: SortOrder
+    status?: SortOrder
+    observacoes?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AgendamentoSumOrderByAggregateInput = {
+    idAgendamento?: SortOrder
+    idPaciente?: SortOrder
+    idFisioterapeuta?: SortOrder
+  }
+
+  export type EnumStatusAgendamentoWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusAgendamento | EnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusAgendamento[] | ListEnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StatusAgendamento[] | ListEnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    not?: NestedEnumStatusAgendamentoWithAggregatesFilter<$PrismaModel> | $Enums.StatusAgendamento
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStatusAgendamentoFilter<$PrismaModel>
+    _max?: NestedEnumStatusAgendamentoFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type AgendamentoScalarRelationFilter = {
+    is?: AgendamentoWhereInput
+    isNot?: AgendamentoWhereInput
+  }
+
+  export type AvaliacaoCountOrderByAggregateInput = {
+    idAvaliacao?: SortOrder
+    idAgendamento?: SortOrder
+    idFisioterapeuta?: SortOrder
+    nota?: SortOrder
+    comentario?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AvaliacaoAvgOrderByAggregateInput = {
+    idAvaliacao?: SortOrder
+    idAgendamento?: SortOrder
+    idFisioterapeuta?: SortOrder
+    nota?: SortOrder
+  }
+
+  export type AvaliacaoMaxOrderByAggregateInput = {
+    idAvaliacao?: SortOrder
+    idAgendamento?: SortOrder
+    idFisioterapeuta?: SortOrder
+    nota?: SortOrder
+    comentario?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AvaliacaoMinOrderByAggregateInput = {
+    idAvaliacao?: SortOrder
+    idAgendamento?: SortOrder
+    idFisioterapeuta?: SortOrder
+    nota?: SortOrder
+    comentario?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AvaliacaoSumOrderByAggregateInput = {
+    idAvaliacao?: SortOrder
+    idAgendamento?: SortOrder
+    idFisioterapeuta?: SortOrder
+    nota?: SortOrder
   }
 
   export type EnderecoCreateNestedOneWithoutUsuariosInput = {
@@ -7189,12 +12097,66 @@ export namespace Prisma {
     connect?: UsuarioWhereUniqueInput
   }
 
+  export type DisponibilidadeCreateNestedManyWithoutFisioterapeutaInput = {
+    create?: XOR<DisponibilidadeCreateWithoutFisioterapeutaInput, DisponibilidadeUncheckedCreateWithoutFisioterapeutaInput> | DisponibilidadeCreateWithoutFisioterapeutaInput[] | DisponibilidadeUncheckedCreateWithoutFisioterapeutaInput[]
+    connectOrCreate?: DisponibilidadeCreateOrConnectWithoutFisioterapeutaInput | DisponibilidadeCreateOrConnectWithoutFisioterapeutaInput[]
+    createMany?: DisponibilidadeCreateManyFisioterapeutaInputEnvelope
+    connect?: DisponibilidadeWhereUniqueInput | DisponibilidadeWhereUniqueInput[]
+  }
+
+  export type AgendamentoCreateNestedManyWithoutFisioterapeutaInput = {
+    create?: XOR<AgendamentoCreateWithoutFisioterapeutaInput, AgendamentoUncheckedCreateWithoutFisioterapeutaInput> | AgendamentoCreateWithoutFisioterapeutaInput[] | AgendamentoUncheckedCreateWithoutFisioterapeutaInput[]
+    connectOrCreate?: AgendamentoCreateOrConnectWithoutFisioterapeutaInput | AgendamentoCreateOrConnectWithoutFisioterapeutaInput[]
+    createMany?: AgendamentoCreateManyFisioterapeutaInputEnvelope
+    connect?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+  }
+
+  export type AvaliacaoCreateNestedManyWithoutFisioterapeutaInput = {
+    create?: XOR<AvaliacaoCreateWithoutFisioterapeutaInput, AvaliacaoUncheckedCreateWithoutFisioterapeutaInput> | AvaliacaoCreateWithoutFisioterapeutaInput[] | AvaliacaoUncheckedCreateWithoutFisioterapeutaInput[]
+    connectOrCreate?: AvaliacaoCreateOrConnectWithoutFisioterapeutaInput | AvaliacaoCreateOrConnectWithoutFisioterapeutaInput[]
+    createMany?: AvaliacaoCreateManyFisioterapeutaInputEnvelope
+    connect?: AvaliacaoWhereUniqueInput | AvaliacaoWhereUniqueInput[]
+  }
+
+  export type DisponibilidadeUncheckedCreateNestedManyWithoutFisioterapeutaInput = {
+    create?: XOR<DisponibilidadeCreateWithoutFisioterapeutaInput, DisponibilidadeUncheckedCreateWithoutFisioterapeutaInput> | DisponibilidadeCreateWithoutFisioterapeutaInput[] | DisponibilidadeUncheckedCreateWithoutFisioterapeutaInput[]
+    connectOrCreate?: DisponibilidadeCreateOrConnectWithoutFisioterapeutaInput | DisponibilidadeCreateOrConnectWithoutFisioterapeutaInput[]
+    createMany?: DisponibilidadeCreateManyFisioterapeutaInputEnvelope
+    connect?: DisponibilidadeWhereUniqueInput | DisponibilidadeWhereUniqueInput[]
+  }
+
+  export type AgendamentoUncheckedCreateNestedManyWithoutFisioterapeutaInput = {
+    create?: XOR<AgendamentoCreateWithoutFisioterapeutaInput, AgendamentoUncheckedCreateWithoutFisioterapeutaInput> | AgendamentoCreateWithoutFisioterapeutaInput[] | AgendamentoUncheckedCreateWithoutFisioterapeutaInput[]
+    connectOrCreate?: AgendamentoCreateOrConnectWithoutFisioterapeutaInput | AgendamentoCreateOrConnectWithoutFisioterapeutaInput[]
+    createMany?: AgendamentoCreateManyFisioterapeutaInputEnvelope
+    connect?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+  }
+
+  export type AvaliacaoUncheckedCreateNestedManyWithoutFisioterapeutaInput = {
+    create?: XOR<AvaliacaoCreateWithoutFisioterapeutaInput, AvaliacaoUncheckedCreateWithoutFisioterapeutaInput> | AvaliacaoCreateWithoutFisioterapeutaInput[] | AvaliacaoUncheckedCreateWithoutFisioterapeutaInput[]
+    connectOrCreate?: AvaliacaoCreateOrConnectWithoutFisioterapeutaInput | AvaliacaoCreateOrConnectWithoutFisioterapeutaInput[]
+    createMany?: AvaliacaoCreateManyFisioterapeutaInputEnvelope
+    connect?: AvaliacaoWhereUniqueInput | AvaliacaoWhereUniqueInput[]
+  }
+
   export type NullableDecimalFieldUpdateOperationsInput = {
     set?: Decimal | DecimalJsLike | number | string | null
     increment?: Decimal | DecimalJsLike | number | string
     decrement?: Decimal | DecimalJsLike | number | string
     multiply?: Decimal | DecimalJsLike | number | string
     divide?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type EnumStatusVerificacaoFieldUpdateOperationsInput = {
+    set?: $Enums.StatusVerificacao
+  }
+
+  export type FloatFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type UsuarioUpdateOneRequiredWithoutFisioterapeutaNestedInput = {
@@ -7205,10 +12167,108 @@ export namespace Prisma {
     update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutFisioterapeutaInput, UsuarioUpdateWithoutFisioterapeutaInput>, UsuarioUncheckedUpdateWithoutFisioterapeutaInput>
   }
 
+  export type DisponibilidadeUpdateManyWithoutFisioterapeutaNestedInput = {
+    create?: XOR<DisponibilidadeCreateWithoutFisioterapeutaInput, DisponibilidadeUncheckedCreateWithoutFisioterapeutaInput> | DisponibilidadeCreateWithoutFisioterapeutaInput[] | DisponibilidadeUncheckedCreateWithoutFisioterapeutaInput[]
+    connectOrCreate?: DisponibilidadeCreateOrConnectWithoutFisioterapeutaInput | DisponibilidadeCreateOrConnectWithoutFisioterapeutaInput[]
+    upsert?: DisponibilidadeUpsertWithWhereUniqueWithoutFisioterapeutaInput | DisponibilidadeUpsertWithWhereUniqueWithoutFisioterapeutaInput[]
+    createMany?: DisponibilidadeCreateManyFisioterapeutaInputEnvelope
+    set?: DisponibilidadeWhereUniqueInput | DisponibilidadeWhereUniqueInput[]
+    disconnect?: DisponibilidadeWhereUniqueInput | DisponibilidadeWhereUniqueInput[]
+    delete?: DisponibilidadeWhereUniqueInput | DisponibilidadeWhereUniqueInput[]
+    connect?: DisponibilidadeWhereUniqueInput | DisponibilidadeWhereUniqueInput[]
+    update?: DisponibilidadeUpdateWithWhereUniqueWithoutFisioterapeutaInput | DisponibilidadeUpdateWithWhereUniqueWithoutFisioterapeutaInput[]
+    updateMany?: DisponibilidadeUpdateManyWithWhereWithoutFisioterapeutaInput | DisponibilidadeUpdateManyWithWhereWithoutFisioterapeutaInput[]
+    deleteMany?: DisponibilidadeScalarWhereInput | DisponibilidadeScalarWhereInput[]
+  }
+
+  export type AgendamentoUpdateManyWithoutFisioterapeutaNestedInput = {
+    create?: XOR<AgendamentoCreateWithoutFisioterapeutaInput, AgendamentoUncheckedCreateWithoutFisioterapeutaInput> | AgendamentoCreateWithoutFisioterapeutaInput[] | AgendamentoUncheckedCreateWithoutFisioterapeutaInput[]
+    connectOrCreate?: AgendamentoCreateOrConnectWithoutFisioterapeutaInput | AgendamentoCreateOrConnectWithoutFisioterapeutaInput[]
+    upsert?: AgendamentoUpsertWithWhereUniqueWithoutFisioterapeutaInput | AgendamentoUpsertWithWhereUniqueWithoutFisioterapeutaInput[]
+    createMany?: AgendamentoCreateManyFisioterapeutaInputEnvelope
+    set?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+    disconnect?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+    delete?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+    connect?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+    update?: AgendamentoUpdateWithWhereUniqueWithoutFisioterapeutaInput | AgendamentoUpdateWithWhereUniqueWithoutFisioterapeutaInput[]
+    updateMany?: AgendamentoUpdateManyWithWhereWithoutFisioterapeutaInput | AgendamentoUpdateManyWithWhereWithoutFisioterapeutaInput[]
+    deleteMany?: AgendamentoScalarWhereInput | AgendamentoScalarWhereInput[]
+  }
+
+  export type AvaliacaoUpdateManyWithoutFisioterapeutaNestedInput = {
+    create?: XOR<AvaliacaoCreateWithoutFisioterapeutaInput, AvaliacaoUncheckedCreateWithoutFisioterapeutaInput> | AvaliacaoCreateWithoutFisioterapeutaInput[] | AvaliacaoUncheckedCreateWithoutFisioterapeutaInput[]
+    connectOrCreate?: AvaliacaoCreateOrConnectWithoutFisioterapeutaInput | AvaliacaoCreateOrConnectWithoutFisioterapeutaInput[]
+    upsert?: AvaliacaoUpsertWithWhereUniqueWithoutFisioterapeutaInput | AvaliacaoUpsertWithWhereUniqueWithoutFisioterapeutaInput[]
+    createMany?: AvaliacaoCreateManyFisioterapeutaInputEnvelope
+    set?: AvaliacaoWhereUniqueInput | AvaliacaoWhereUniqueInput[]
+    disconnect?: AvaliacaoWhereUniqueInput | AvaliacaoWhereUniqueInput[]
+    delete?: AvaliacaoWhereUniqueInput | AvaliacaoWhereUniqueInput[]
+    connect?: AvaliacaoWhereUniqueInput | AvaliacaoWhereUniqueInput[]
+    update?: AvaliacaoUpdateWithWhereUniqueWithoutFisioterapeutaInput | AvaliacaoUpdateWithWhereUniqueWithoutFisioterapeutaInput[]
+    updateMany?: AvaliacaoUpdateManyWithWhereWithoutFisioterapeutaInput | AvaliacaoUpdateManyWithWhereWithoutFisioterapeutaInput[]
+    deleteMany?: AvaliacaoScalarWhereInput | AvaliacaoScalarWhereInput[]
+  }
+
+  export type DisponibilidadeUncheckedUpdateManyWithoutFisioterapeutaNestedInput = {
+    create?: XOR<DisponibilidadeCreateWithoutFisioterapeutaInput, DisponibilidadeUncheckedCreateWithoutFisioterapeutaInput> | DisponibilidadeCreateWithoutFisioterapeutaInput[] | DisponibilidadeUncheckedCreateWithoutFisioterapeutaInput[]
+    connectOrCreate?: DisponibilidadeCreateOrConnectWithoutFisioterapeutaInput | DisponibilidadeCreateOrConnectWithoutFisioterapeutaInput[]
+    upsert?: DisponibilidadeUpsertWithWhereUniqueWithoutFisioterapeutaInput | DisponibilidadeUpsertWithWhereUniqueWithoutFisioterapeutaInput[]
+    createMany?: DisponibilidadeCreateManyFisioterapeutaInputEnvelope
+    set?: DisponibilidadeWhereUniqueInput | DisponibilidadeWhereUniqueInput[]
+    disconnect?: DisponibilidadeWhereUniqueInput | DisponibilidadeWhereUniqueInput[]
+    delete?: DisponibilidadeWhereUniqueInput | DisponibilidadeWhereUniqueInput[]
+    connect?: DisponibilidadeWhereUniqueInput | DisponibilidadeWhereUniqueInput[]
+    update?: DisponibilidadeUpdateWithWhereUniqueWithoutFisioterapeutaInput | DisponibilidadeUpdateWithWhereUniqueWithoutFisioterapeutaInput[]
+    updateMany?: DisponibilidadeUpdateManyWithWhereWithoutFisioterapeutaInput | DisponibilidadeUpdateManyWithWhereWithoutFisioterapeutaInput[]
+    deleteMany?: DisponibilidadeScalarWhereInput | DisponibilidadeScalarWhereInput[]
+  }
+
+  export type AgendamentoUncheckedUpdateManyWithoutFisioterapeutaNestedInput = {
+    create?: XOR<AgendamentoCreateWithoutFisioterapeutaInput, AgendamentoUncheckedCreateWithoutFisioterapeutaInput> | AgendamentoCreateWithoutFisioterapeutaInput[] | AgendamentoUncheckedCreateWithoutFisioterapeutaInput[]
+    connectOrCreate?: AgendamentoCreateOrConnectWithoutFisioterapeutaInput | AgendamentoCreateOrConnectWithoutFisioterapeutaInput[]
+    upsert?: AgendamentoUpsertWithWhereUniqueWithoutFisioterapeutaInput | AgendamentoUpsertWithWhereUniqueWithoutFisioterapeutaInput[]
+    createMany?: AgendamentoCreateManyFisioterapeutaInputEnvelope
+    set?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+    disconnect?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+    delete?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+    connect?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+    update?: AgendamentoUpdateWithWhereUniqueWithoutFisioterapeutaInput | AgendamentoUpdateWithWhereUniqueWithoutFisioterapeutaInput[]
+    updateMany?: AgendamentoUpdateManyWithWhereWithoutFisioterapeutaInput | AgendamentoUpdateManyWithWhereWithoutFisioterapeutaInput[]
+    deleteMany?: AgendamentoScalarWhereInput | AgendamentoScalarWhereInput[]
+  }
+
+  export type AvaliacaoUncheckedUpdateManyWithoutFisioterapeutaNestedInput = {
+    create?: XOR<AvaliacaoCreateWithoutFisioterapeutaInput, AvaliacaoUncheckedCreateWithoutFisioterapeutaInput> | AvaliacaoCreateWithoutFisioterapeutaInput[] | AvaliacaoUncheckedCreateWithoutFisioterapeutaInput[]
+    connectOrCreate?: AvaliacaoCreateOrConnectWithoutFisioterapeutaInput | AvaliacaoCreateOrConnectWithoutFisioterapeutaInput[]
+    upsert?: AvaliacaoUpsertWithWhereUniqueWithoutFisioterapeutaInput | AvaliacaoUpsertWithWhereUniqueWithoutFisioterapeutaInput[]
+    createMany?: AvaliacaoCreateManyFisioterapeutaInputEnvelope
+    set?: AvaliacaoWhereUniqueInput | AvaliacaoWhereUniqueInput[]
+    disconnect?: AvaliacaoWhereUniqueInput | AvaliacaoWhereUniqueInput[]
+    delete?: AvaliacaoWhereUniqueInput | AvaliacaoWhereUniqueInput[]
+    connect?: AvaliacaoWhereUniqueInput | AvaliacaoWhereUniqueInput[]
+    update?: AvaliacaoUpdateWithWhereUniqueWithoutFisioterapeutaInput | AvaliacaoUpdateWithWhereUniqueWithoutFisioterapeutaInput[]
+    updateMany?: AvaliacaoUpdateManyWithWhereWithoutFisioterapeutaInput | AvaliacaoUpdateManyWithWhereWithoutFisioterapeutaInput[]
+    deleteMany?: AvaliacaoScalarWhereInput | AvaliacaoScalarWhereInput[]
+  }
+
   export type UsuarioCreateNestedOneWithoutPacienteInput = {
     create?: XOR<UsuarioCreateWithoutPacienteInput, UsuarioUncheckedCreateWithoutPacienteInput>
     connectOrCreate?: UsuarioCreateOrConnectWithoutPacienteInput
     connect?: UsuarioWhereUniqueInput
+  }
+
+  export type AgendamentoCreateNestedManyWithoutPacienteInput = {
+    create?: XOR<AgendamentoCreateWithoutPacienteInput, AgendamentoUncheckedCreateWithoutPacienteInput> | AgendamentoCreateWithoutPacienteInput[] | AgendamentoUncheckedCreateWithoutPacienteInput[]
+    connectOrCreate?: AgendamentoCreateOrConnectWithoutPacienteInput | AgendamentoCreateOrConnectWithoutPacienteInput[]
+    createMany?: AgendamentoCreateManyPacienteInputEnvelope
+    connect?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+  }
+
+  export type AgendamentoUncheckedCreateNestedManyWithoutPacienteInput = {
+    create?: XOR<AgendamentoCreateWithoutPacienteInput, AgendamentoUncheckedCreateWithoutPacienteInput> | AgendamentoCreateWithoutPacienteInput[] | AgendamentoUncheckedCreateWithoutPacienteInput[]
+    connectOrCreate?: AgendamentoCreateOrConnectWithoutPacienteInput | AgendamentoCreateOrConnectWithoutPacienteInput[]
+    createMany?: AgendamentoCreateManyPacienteInputEnvelope
+    connect?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
   }
 
   export type UsuarioUpdateOneRequiredWithoutPacienteNestedInput = {
@@ -7217,6 +12277,148 @@ export namespace Prisma {
     upsert?: UsuarioUpsertWithoutPacienteInput
     connect?: UsuarioWhereUniqueInput
     update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutPacienteInput, UsuarioUpdateWithoutPacienteInput>, UsuarioUncheckedUpdateWithoutPacienteInput>
+  }
+
+  export type AgendamentoUpdateManyWithoutPacienteNestedInput = {
+    create?: XOR<AgendamentoCreateWithoutPacienteInput, AgendamentoUncheckedCreateWithoutPacienteInput> | AgendamentoCreateWithoutPacienteInput[] | AgendamentoUncheckedCreateWithoutPacienteInput[]
+    connectOrCreate?: AgendamentoCreateOrConnectWithoutPacienteInput | AgendamentoCreateOrConnectWithoutPacienteInput[]
+    upsert?: AgendamentoUpsertWithWhereUniqueWithoutPacienteInput | AgendamentoUpsertWithWhereUniqueWithoutPacienteInput[]
+    createMany?: AgendamentoCreateManyPacienteInputEnvelope
+    set?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+    disconnect?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+    delete?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+    connect?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+    update?: AgendamentoUpdateWithWhereUniqueWithoutPacienteInput | AgendamentoUpdateWithWhereUniqueWithoutPacienteInput[]
+    updateMany?: AgendamentoUpdateManyWithWhereWithoutPacienteInput | AgendamentoUpdateManyWithWhereWithoutPacienteInput[]
+    deleteMany?: AgendamentoScalarWhereInput | AgendamentoScalarWhereInput[]
+  }
+
+  export type AgendamentoUncheckedUpdateManyWithoutPacienteNestedInput = {
+    create?: XOR<AgendamentoCreateWithoutPacienteInput, AgendamentoUncheckedCreateWithoutPacienteInput> | AgendamentoCreateWithoutPacienteInput[] | AgendamentoUncheckedCreateWithoutPacienteInput[]
+    connectOrCreate?: AgendamentoCreateOrConnectWithoutPacienteInput | AgendamentoCreateOrConnectWithoutPacienteInput[]
+    upsert?: AgendamentoUpsertWithWhereUniqueWithoutPacienteInput | AgendamentoUpsertWithWhereUniqueWithoutPacienteInput[]
+    createMany?: AgendamentoCreateManyPacienteInputEnvelope
+    set?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+    disconnect?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+    delete?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+    connect?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+    update?: AgendamentoUpdateWithWhereUniqueWithoutPacienteInput | AgendamentoUpdateWithWhereUniqueWithoutPacienteInput[]
+    updateMany?: AgendamentoUpdateManyWithWhereWithoutPacienteInput | AgendamentoUpdateManyWithWhereWithoutPacienteInput[]
+    deleteMany?: AgendamentoScalarWhereInput | AgendamentoScalarWhereInput[]
+  }
+
+  export type FisioterapeutaCreateNestedOneWithoutDisponibilidadesInput = {
+    create?: XOR<FisioterapeutaCreateWithoutDisponibilidadesInput, FisioterapeutaUncheckedCreateWithoutDisponibilidadesInput>
+    connectOrCreate?: FisioterapeutaCreateOrConnectWithoutDisponibilidadesInput
+    connect?: FisioterapeutaWhereUniqueInput
+  }
+
+  export type EnumDiaSemanaFieldUpdateOperationsInput = {
+    set?: $Enums.DiaSemana
+  }
+
+  export type FisioterapeutaUpdateOneRequiredWithoutDisponibilidadesNestedInput = {
+    create?: XOR<FisioterapeutaCreateWithoutDisponibilidadesInput, FisioterapeutaUncheckedCreateWithoutDisponibilidadesInput>
+    connectOrCreate?: FisioterapeutaCreateOrConnectWithoutDisponibilidadesInput
+    upsert?: FisioterapeutaUpsertWithoutDisponibilidadesInput
+    connect?: FisioterapeutaWhereUniqueInput
+    update?: XOR<XOR<FisioterapeutaUpdateToOneWithWhereWithoutDisponibilidadesInput, FisioterapeutaUpdateWithoutDisponibilidadesInput>, FisioterapeutaUncheckedUpdateWithoutDisponibilidadesInput>
+  }
+
+  export type PacienteCreateNestedOneWithoutAgendamentosInput = {
+    create?: XOR<PacienteCreateWithoutAgendamentosInput, PacienteUncheckedCreateWithoutAgendamentosInput>
+    connectOrCreate?: PacienteCreateOrConnectWithoutAgendamentosInput
+    connect?: PacienteWhereUniqueInput
+  }
+
+  export type FisioterapeutaCreateNestedOneWithoutAgendamentosInput = {
+    create?: XOR<FisioterapeutaCreateWithoutAgendamentosInput, FisioterapeutaUncheckedCreateWithoutAgendamentosInput>
+    connectOrCreate?: FisioterapeutaCreateOrConnectWithoutAgendamentosInput
+    connect?: FisioterapeutaWhereUniqueInput
+  }
+
+  export type AvaliacaoCreateNestedOneWithoutAgendamentoInput = {
+    create?: XOR<AvaliacaoCreateWithoutAgendamentoInput, AvaliacaoUncheckedCreateWithoutAgendamentoInput>
+    connectOrCreate?: AvaliacaoCreateOrConnectWithoutAgendamentoInput
+    connect?: AvaliacaoWhereUniqueInput
+  }
+
+  export type AvaliacaoUncheckedCreateNestedOneWithoutAgendamentoInput = {
+    create?: XOR<AvaliacaoCreateWithoutAgendamentoInput, AvaliacaoUncheckedCreateWithoutAgendamentoInput>
+    connectOrCreate?: AvaliacaoCreateOrConnectWithoutAgendamentoInput
+    connect?: AvaliacaoWhereUniqueInput
+  }
+
+  export type EnumStatusAgendamentoFieldUpdateOperationsInput = {
+    set?: $Enums.StatusAgendamento
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
+  export type PacienteUpdateOneRequiredWithoutAgendamentosNestedInput = {
+    create?: XOR<PacienteCreateWithoutAgendamentosInput, PacienteUncheckedCreateWithoutAgendamentosInput>
+    connectOrCreate?: PacienteCreateOrConnectWithoutAgendamentosInput
+    upsert?: PacienteUpsertWithoutAgendamentosInput
+    connect?: PacienteWhereUniqueInput
+    update?: XOR<XOR<PacienteUpdateToOneWithWhereWithoutAgendamentosInput, PacienteUpdateWithoutAgendamentosInput>, PacienteUncheckedUpdateWithoutAgendamentosInput>
+  }
+
+  export type FisioterapeutaUpdateOneRequiredWithoutAgendamentosNestedInput = {
+    create?: XOR<FisioterapeutaCreateWithoutAgendamentosInput, FisioterapeutaUncheckedCreateWithoutAgendamentosInput>
+    connectOrCreate?: FisioterapeutaCreateOrConnectWithoutAgendamentosInput
+    upsert?: FisioterapeutaUpsertWithoutAgendamentosInput
+    connect?: FisioterapeutaWhereUniqueInput
+    update?: XOR<XOR<FisioterapeutaUpdateToOneWithWhereWithoutAgendamentosInput, FisioterapeutaUpdateWithoutAgendamentosInput>, FisioterapeutaUncheckedUpdateWithoutAgendamentosInput>
+  }
+
+  export type AvaliacaoUpdateOneWithoutAgendamentoNestedInput = {
+    create?: XOR<AvaliacaoCreateWithoutAgendamentoInput, AvaliacaoUncheckedCreateWithoutAgendamentoInput>
+    connectOrCreate?: AvaliacaoCreateOrConnectWithoutAgendamentoInput
+    upsert?: AvaliacaoUpsertWithoutAgendamentoInput
+    disconnect?: AvaliacaoWhereInput | boolean
+    delete?: AvaliacaoWhereInput | boolean
+    connect?: AvaliacaoWhereUniqueInput
+    update?: XOR<XOR<AvaliacaoUpdateToOneWithWhereWithoutAgendamentoInput, AvaliacaoUpdateWithoutAgendamentoInput>, AvaliacaoUncheckedUpdateWithoutAgendamentoInput>
+  }
+
+  export type AvaliacaoUncheckedUpdateOneWithoutAgendamentoNestedInput = {
+    create?: XOR<AvaliacaoCreateWithoutAgendamentoInput, AvaliacaoUncheckedCreateWithoutAgendamentoInput>
+    connectOrCreate?: AvaliacaoCreateOrConnectWithoutAgendamentoInput
+    upsert?: AvaliacaoUpsertWithoutAgendamentoInput
+    disconnect?: AvaliacaoWhereInput | boolean
+    delete?: AvaliacaoWhereInput | boolean
+    connect?: AvaliacaoWhereUniqueInput
+    update?: XOR<XOR<AvaliacaoUpdateToOneWithWhereWithoutAgendamentoInput, AvaliacaoUpdateWithoutAgendamentoInput>, AvaliacaoUncheckedUpdateWithoutAgendamentoInput>
+  }
+
+  export type AgendamentoCreateNestedOneWithoutAvaliacaoInput = {
+    create?: XOR<AgendamentoCreateWithoutAvaliacaoInput, AgendamentoUncheckedCreateWithoutAvaliacaoInput>
+    connectOrCreate?: AgendamentoCreateOrConnectWithoutAvaliacaoInput
+    connect?: AgendamentoWhereUniqueInput
+  }
+
+  export type FisioterapeutaCreateNestedOneWithoutAvaliacoesInput = {
+    create?: XOR<FisioterapeutaCreateWithoutAvaliacoesInput, FisioterapeutaUncheckedCreateWithoutAvaliacoesInput>
+    connectOrCreate?: FisioterapeutaCreateOrConnectWithoutAvaliacoesInput
+    connect?: FisioterapeutaWhereUniqueInput
+  }
+
+  export type AgendamentoUpdateOneRequiredWithoutAvaliacaoNestedInput = {
+    create?: XOR<AgendamentoCreateWithoutAvaliacaoInput, AgendamentoUncheckedCreateWithoutAvaliacaoInput>
+    connectOrCreate?: AgendamentoCreateOrConnectWithoutAvaliacaoInput
+    upsert?: AgendamentoUpsertWithoutAvaliacaoInput
+    connect?: AgendamentoWhereUniqueInput
+    update?: XOR<XOR<AgendamentoUpdateToOneWithWhereWithoutAvaliacaoInput, AgendamentoUpdateWithoutAvaliacaoInput>, AgendamentoUncheckedUpdateWithoutAvaliacaoInput>
+  }
+
+  export type FisioterapeutaUpdateOneRequiredWithoutAvaliacoesNestedInput = {
+    create?: XOR<FisioterapeutaCreateWithoutAvaliacoesInput, FisioterapeutaUncheckedCreateWithoutAvaliacoesInput>
+    connectOrCreate?: FisioterapeutaCreateOrConnectWithoutAvaliacoesInput
+    upsert?: FisioterapeutaUpsertWithoutAvaliacoesInput
+    connect?: FisioterapeutaWhereUniqueInput
+    update?: XOR<XOR<FisioterapeutaUpdateToOneWithWhereWithoutAvaliacoesInput, FisioterapeutaUpdateWithoutAvaliacoesInput>, FisioterapeutaUncheckedUpdateWithoutAvaliacoesInput>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -7426,6 +12628,13 @@ export namespace Prisma {
     not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
   }
 
+  export type NestedEnumStatusVerificacaoFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusVerificacao | EnumStatusVerificacaoFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusVerificacao[] | ListEnumStatusVerificacaoFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StatusVerificacao[] | ListEnumStatusVerificacaoFieldRefInput<$PrismaModel>
+    not?: NestedEnumStatusVerificacaoFilter<$PrismaModel> | $Enums.StatusVerificacao
+  }
+
   export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
     in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
@@ -7440,6 +12649,91 @@ export namespace Prisma {
     _sum?: NestedDecimalNullableFilter<$PrismaModel>
     _min?: NestedDecimalNullableFilter<$PrismaModel>
     _max?: NestedDecimalNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumStatusVerificacaoWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusVerificacao | EnumStatusVerificacaoFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusVerificacao[] | ListEnumStatusVerificacaoFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StatusVerificacao[] | ListEnumStatusVerificacaoFieldRefInput<$PrismaModel>
+    not?: NestedEnumStatusVerificacaoWithAggregatesFilter<$PrismaModel> | $Enums.StatusVerificacao
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStatusVerificacaoFilter<$PrismaModel>
+    _max?: NestedEnumStatusVerificacaoFilter<$PrismaModel>
+  }
+
+  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type NestedEnumDiaSemanaFilter<$PrismaModel = never> = {
+    equals?: $Enums.DiaSemana | EnumDiaSemanaFieldRefInput<$PrismaModel>
+    in?: $Enums.DiaSemana[] | ListEnumDiaSemanaFieldRefInput<$PrismaModel>
+    notIn?: $Enums.DiaSemana[] | ListEnumDiaSemanaFieldRefInput<$PrismaModel>
+    not?: NestedEnumDiaSemanaFilter<$PrismaModel> | $Enums.DiaSemana
+  }
+
+  export type NestedEnumDiaSemanaWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.DiaSemana | EnumDiaSemanaFieldRefInput<$PrismaModel>
+    in?: $Enums.DiaSemana[] | ListEnumDiaSemanaFieldRefInput<$PrismaModel>
+    notIn?: $Enums.DiaSemana[] | ListEnumDiaSemanaFieldRefInput<$PrismaModel>
+    not?: NestedEnumDiaSemanaWithAggregatesFilter<$PrismaModel> | $Enums.DiaSemana
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumDiaSemanaFilter<$PrismaModel>
+    _max?: NestedEnumDiaSemanaFilter<$PrismaModel>
+  }
+
+  export type NestedEnumStatusAgendamentoFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusAgendamento | EnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusAgendamento[] | ListEnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StatusAgendamento[] | ListEnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    not?: NestedEnumStatusAgendamentoFilter<$PrismaModel> | $Enums.StatusAgendamento
+  }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type NestedEnumStatusAgendamentoWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusAgendamento | EnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusAgendamento[] | ListEnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StatusAgendamento[] | ListEnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    not?: NestedEnumStatusAgendamentoWithAggregatesFilter<$PrismaModel> | $Enums.StatusAgendamento
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStatusAgendamentoFilter<$PrismaModel>
+    _max?: NestedEnumStatusAgendamentoFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type EnderecoCreateWithoutUsuariosInput = {
@@ -7476,17 +12770,35 @@ export namespace Prisma {
 
   export type FisioterapeutaCreateWithoutUsuarioInput = {
     crefito: string
+    especialidade?: string | null
+    bio?: string | null
+    fotoPerfil?: string | null
+    fotoDocumentoCrefito?: string | null
     valorAtendimento?: Decimal | DecimalJsLike | number | string | null
     raioAtendimento?: number | null
-    especialidade?: string | null
+    statusVerificacao?: $Enums.StatusVerificacao
+    mediaAvaliacao?: number
+    totalAvaliacoes?: number
+    disponibilidades?: DisponibilidadeCreateNestedManyWithoutFisioterapeutaInput
+    agendamentos?: AgendamentoCreateNestedManyWithoutFisioterapeutaInput
+    avaliacoes?: AvaliacaoCreateNestedManyWithoutFisioterapeutaInput
   }
 
   export type FisioterapeutaUncheckedCreateWithoutUsuarioInput = {
     idFisioterapeuta?: number
     crefito: string
+    especialidade?: string | null
+    bio?: string | null
+    fotoPerfil?: string | null
+    fotoDocumentoCrefito?: string | null
     valorAtendimento?: Decimal | DecimalJsLike | number | string | null
     raioAtendimento?: number | null
-    especialidade?: string | null
+    statusVerificacao?: $Enums.StatusVerificacao
+    mediaAvaliacao?: number
+    totalAvaliacoes?: number
+    disponibilidades?: DisponibilidadeUncheckedCreateNestedManyWithoutFisioterapeutaInput
+    agendamentos?: AgendamentoUncheckedCreateNestedManyWithoutFisioterapeutaInput
+    avaliacoes?: AvaliacaoUncheckedCreateNestedManyWithoutFisioterapeutaInput
   }
 
   export type FisioterapeutaCreateOrConnectWithoutUsuarioInput = {
@@ -7498,6 +12810,7 @@ export namespace Prisma {
     cpf?: string | null
     convenio?: string | null
     descricao?: string | null
+    agendamentos?: AgendamentoCreateNestedManyWithoutPacienteInput
   }
 
   export type PacienteUncheckedCreateWithoutUsuarioInput = {
@@ -7505,6 +12818,7 @@ export namespace Prisma {
     cpf?: string | null
     convenio?: string | null
     descricao?: string | null
+    agendamentos?: AgendamentoUncheckedCreateNestedManyWithoutPacienteInput
   }
 
   export type PacienteCreateOrConnectWithoutUsuarioInput = {
@@ -7563,17 +12877,35 @@ export namespace Prisma {
 
   export type FisioterapeutaUpdateWithoutUsuarioInput = {
     crefito?: StringFieldUpdateOperationsInput | string
+    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoPerfil?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoDocumentoCrefito?: NullableStringFieldUpdateOperationsInput | string | null
     valorAtendimento?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
-    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
+    statusVerificacao?: EnumStatusVerificacaoFieldUpdateOperationsInput | $Enums.StatusVerificacao
+    mediaAvaliacao?: FloatFieldUpdateOperationsInput | number
+    totalAvaliacoes?: IntFieldUpdateOperationsInput | number
+    disponibilidades?: DisponibilidadeUpdateManyWithoutFisioterapeutaNestedInput
+    agendamentos?: AgendamentoUpdateManyWithoutFisioterapeutaNestedInput
+    avaliacoes?: AvaliacaoUpdateManyWithoutFisioterapeutaNestedInput
   }
 
   export type FisioterapeutaUncheckedUpdateWithoutUsuarioInput = {
     idFisioterapeuta?: IntFieldUpdateOperationsInput | number
     crefito?: StringFieldUpdateOperationsInput | string
+    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoPerfil?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoDocumentoCrefito?: NullableStringFieldUpdateOperationsInput | string | null
     valorAtendimento?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
-    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
+    statusVerificacao?: EnumStatusVerificacaoFieldUpdateOperationsInput | $Enums.StatusVerificacao
+    mediaAvaliacao?: FloatFieldUpdateOperationsInput | number
+    totalAvaliacoes?: IntFieldUpdateOperationsInput | number
+    disponibilidades?: DisponibilidadeUncheckedUpdateManyWithoutFisioterapeutaNestedInput
+    agendamentos?: AgendamentoUncheckedUpdateManyWithoutFisioterapeutaNestedInput
+    avaliacoes?: AvaliacaoUncheckedUpdateManyWithoutFisioterapeutaNestedInput
   }
 
   export type PacienteUpsertWithoutUsuarioInput = {
@@ -7591,6 +12923,7 @@ export namespace Prisma {
     cpf?: NullableStringFieldUpdateOperationsInput | string | null
     convenio?: NullableStringFieldUpdateOperationsInput | string | null
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    agendamentos?: AgendamentoUpdateManyWithoutPacienteNestedInput
   }
 
   export type PacienteUncheckedUpdateWithoutUsuarioInput = {
@@ -7598,6 +12931,7 @@ export namespace Prisma {
     cpf?: NullableStringFieldUpdateOperationsInput | string | null
     convenio?: NullableStringFieldUpdateOperationsInput | string | null
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    agendamentos?: AgendamentoUncheckedUpdateManyWithoutPacienteNestedInput
   }
 
   export type UsuarioCreateWithoutEnderecoInput = {
@@ -7696,6 +13030,87 @@ export namespace Prisma {
     create: XOR<UsuarioCreateWithoutFisioterapeutaInput, UsuarioUncheckedCreateWithoutFisioterapeutaInput>
   }
 
+  export type DisponibilidadeCreateWithoutFisioterapeutaInput = {
+    diaSemana: $Enums.DiaSemana
+    horaInicio: string
+    horaFim: string
+  }
+
+  export type DisponibilidadeUncheckedCreateWithoutFisioterapeutaInput = {
+    idDisponibilidade?: number
+    diaSemana: $Enums.DiaSemana
+    horaInicio: string
+    horaFim: string
+  }
+
+  export type DisponibilidadeCreateOrConnectWithoutFisioterapeutaInput = {
+    where: DisponibilidadeWhereUniqueInput
+    create: XOR<DisponibilidadeCreateWithoutFisioterapeutaInput, DisponibilidadeUncheckedCreateWithoutFisioterapeutaInput>
+  }
+
+  export type DisponibilidadeCreateManyFisioterapeutaInputEnvelope = {
+    data: DisponibilidadeCreateManyFisioterapeutaInput | DisponibilidadeCreateManyFisioterapeutaInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AgendamentoCreateWithoutFisioterapeutaInput = {
+    dataHora: Date | string
+    status?: $Enums.StatusAgendamento
+    observacoes?: string | null
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    paciente: PacienteCreateNestedOneWithoutAgendamentosInput
+    avaliacao?: AvaliacaoCreateNestedOneWithoutAgendamentoInput
+  }
+
+  export type AgendamentoUncheckedCreateWithoutFisioterapeutaInput = {
+    idAgendamento?: number
+    idPaciente: number
+    dataHora: Date | string
+    status?: $Enums.StatusAgendamento
+    observacoes?: string | null
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    avaliacao?: AvaliacaoUncheckedCreateNestedOneWithoutAgendamentoInput
+  }
+
+  export type AgendamentoCreateOrConnectWithoutFisioterapeutaInput = {
+    where: AgendamentoWhereUniqueInput
+    create: XOR<AgendamentoCreateWithoutFisioterapeutaInput, AgendamentoUncheckedCreateWithoutFisioterapeutaInput>
+  }
+
+  export type AgendamentoCreateManyFisioterapeutaInputEnvelope = {
+    data: AgendamentoCreateManyFisioterapeutaInput | AgendamentoCreateManyFisioterapeutaInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AvaliacaoCreateWithoutFisioterapeutaInput = {
+    nota: number
+    comentario?: string | null
+    createdAt?: Date | string
+    agendamento: AgendamentoCreateNestedOneWithoutAvaliacaoInput
+  }
+
+  export type AvaliacaoUncheckedCreateWithoutFisioterapeutaInput = {
+    idAvaliacao?: number
+    idAgendamento: number
+    nota: number
+    comentario?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AvaliacaoCreateOrConnectWithoutFisioterapeutaInput = {
+    where: AvaliacaoWhereUniqueInput
+    create: XOR<AvaliacaoCreateWithoutFisioterapeutaInput, AvaliacaoUncheckedCreateWithoutFisioterapeutaInput>
+  }
+
+  export type AvaliacaoCreateManyFisioterapeutaInputEnvelope = {
+    data: AvaliacaoCreateManyFisioterapeutaInput | AvaliacaoCreateManyFisioterapeutaInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UsuarioUpsertWithoutFisioterapeutaInput = {
     update: XOR<UsuarioUpdateWithoutFisioterapeutaInput, UsuarioUncheckedUpdateWithoutFisioterapeutaInput>
     create: XOR<UsuarioCreateWithoutFisioterapeutaInput, UsuarioUncheckedCreateWithoutFisioterapeutaInput>
@@ -7732,6 +13147,92 @@ export namespace Prisma {
     paciente?: PacienteUncheckedUpdateOneWithoutUsuarioNestedInput
   }
 
+  export type DisponibilidadeUpsertWithWhereUniqueWithoutFisioterapeutaInput = {
+    where: DisponibilidadeWhereUniqueInput
+    update: XOR<DisponibilidadeUpdateWithoutFisioterapeutaInput, DisponibilidadeUncheckedUpdateWithoutFisioterapeutaInput>
+    create: XOR<DisponibilidadeCreateWithoutFisioterapeutaInput, DisponibilidadeUncheckedCreateWithoutFisioterapeutaInput>
+  }
+
+  export type DisponibilidadeUpdateWithWhereUniqueWithoutFisioterapeutaInput = {
+    where: DisponibilidadeWhereUniqueInput
+    data: XOR<DisponibilidadeUpdateWithoutFisioterapeutaInput, DisponibilidadeUncheckedUpdateWithoutFisioterapeutaInput>
+  }
+
+  export type DisponibilidadeUpdateManyWithWhereWithoutFisioterapeutaInput = {
+    where: DisponibilidadeScalarWhereInput
+    data: XOR<DisponibilidadeUpdateManyMutationInput, DisponibilidadeUncheckedUpdateManyWithoutFisioterapeutaInput>
+  }
+
+  export type DisponibilidadeScalarWhereInput = {
+    AND?: DisponibilidadeScalarWhereInput | DisponibilidadeScalarWhereInput[]
+    OR?: DisponibilidadeScalarWhereInput[]
+    NOT?: DisponibilidadeScalarWhereInput | DisponibilidadeScalarWhereInput[]
+    idDisponibilidade?: IntFilter<"Disponibilidade"> | number
+    idFisioterapeuta?: IntFilter<"Disponibilidade"> | number
+    diaSemana?: EnumDiaSemanaFilter<"Disponibilidade"> | $Enums.DiaSemana
+    horaInicio?: StringFilter<"Disponibilidade"> | string
+    horaFim?: StringFilter<"Disponibilidade"> | string
+  }
+
+  export type AgendamentoUpsertWithWhereUniqueWithoutFisioterapeutaInput = {
+    where: AgendamentoWhereUniqueInput
+    update: XOR<AgendamentoUpdateWithoutFisioterapeutaInput, AgendamentoUncheckedUpdateWithoutFisioterapeutaInput>
+    create: XOR<AgendamentoCreateWithoutFisioterapeutaInput, AgendamentoUncheckedCreateWithoutFisioterapeutaInput>
+  }
+
+  export type AgendamentoUpdateWithWhereUniqueWithoutFisioterapeutaInput = {
+    where: AgendamentoWhereUniqueInput
+    data: XOR<AgendamentoUpdateWithoutFisioterapeutaInput, AgendamentoUncheckedUpdateWithoutFisioterapeutaInput>
+  }
+
+  export type AgendamentoUpdateManyWithWhereWithoutFisioterapeutaInput = {
+    where: AgendamentoScalarWhereInput
+    data: XOR<AgendamentoUpdateManyMutationInput, AgendamentoUncheckedUpdateManyWithoutFisioterapeutaInput>
+  }
+
+  export type AgendamentoScalarWhereInput = {
+    AND?: AgendamentoScalarWhereInput | AgendamentoScalarWhereInput[]
+    OR?: AgendamentoScalarWhereInput[]
+    NOT?: AgendamentoScalarWhereInput | AgendamentoScalarWhereInput[]
+    idAgendamento?: IntFilter<"Agendamento"> | number
+    idPaciente?: IntFilter<"Agendamento"> | number
+    idFisioterapeuta?: IntFilter<"Agendamento"> | number
+    dataHora?: DateTimeFilter<"Agendamento"> | Date | string
+    status?: EnumStatusAgendamentoFilter<"Agendamento"> | $Enums.StatusAgendamento
+    observacoes?: StringNullableFilter<"Agendamento"> | string | null
+    expiresAt?: DateTimeNullableFilter<"Agendamento"> | Date | string | null
+    createdAt?: DateTimeFilter<"Agendamento"> | Date | string
+    updatedAt?: DateTimeFilter<"Agendamento"> | Date | string
+  }
+
+  export type AvaliacaoUpsertWithWhereUniqueWithoutFisioterapeutaInput = {
+    where: AvaliacaoWhereUniqueInput
+    update: XOR<AvaliacaoUpdateWithoutFisioterapeutaInput, AvaliacaoUncheckedUpdateWithoutFisioterapeutaInput>
+    create: XOR<AvaliacaoCreateWithoutFisioterapeutaInput, AvaliacaoUncheckedCreateWithoutFisioterapeutaInput>
+  }
+
+  export type AvaliacaoUpdateWithWhereUniqueWithoutFisioterapeutaInput = {
+    where: AvaliacaoWhereUniqueInput
+    data: XOR<AvaliacaoUpdateWithoutFisioterapeutaInput, AvaliacaoUncheckedUpdateWithoutFisioterapeutaInput>
+  }
+
+  export type AvaliacaoUpdateManyWithWhereWithoutFisioterapeutaInput = {
+    where: AvaliacaoScalarWhereInput
+    data: XOR<AvaliacaoUpdateManyMutationInput, AvaliacaoUncheckedUpdateManyWithoutFisioterapeutaInput>
+  }
+
+  export type AvaliacaoScalarWhereInput = {
+    AND?: AvaliacaoScalarWhereInput | AvaliacaoScalarWhereInput[]
+    OR?: AvaliacaoScalarWhereInput[]
+    NOT?: AvaliacaoScalarWhereInput | AvaliacaoScalarWhereInput[]
+    idAvaliacao?: IntFilter<"Avaliacao"> | number
+    idAgendamento?: IntFilter<"Avaliacao"> | number
+    idFisioterapeuta?: IntFilter<"Avaliacao"> | number
+    nota?: IntFilter<"Avaliacao"> | number
+    comentario?: StringNullableFilter<"Avaliacao"> | string | null
+    createdAt?: DateTimeFilter<"Avaliacao"> | Date | string
+  }
+
   export type UsuarioCreateWithoutPacienteInput = {
     clerkId: string
     email: string
@@ -7760,6 +13261,39 @@ export namespace Prisma {
   export type UsuarioCreateOrConnectWithoutPacienteInput = {
     where: UsuarioWhereUniqueInput
     create: XOR<UsuarioCreateWithoutPacienteInput, UsuarioUncheckedCreateWithoutPacienteInput>
+  }
+
+  export type AgendamentoCreateWithoutPacienteInput = {
+    dataHora: Date | string
+    status?: $Enums.StatusAgendamento
+    observacoes?: string | null
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    fisioterapeuta: FisioterapeutaCreateNestedOneWithoutAgendamentosInput
+    avaliacao?: AvaliacaoCreateNestedOneWithoutAgendamentoInput
+  }
+
+  export type AgendamentoUncheckedCreateWithoutPacienteInput = {
+    idAgendamento?: number
+    idFisioterapeuta: number
+    dataHora: Date | string
+    status?: $Enums.StatusAgendamento
+    observacoes?: string | null
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    avaliacao?: AvaliacaoUncheckedCreateNestedOneWithoutAgendamentoInput
+  }
+
+  export type AgendamentoCreateOrConnectWithoutPacienteInput = {
+    where: AgendamentoWhereUniqueInput
+    create: XOR<AgendamentoCreateWithoutPacienteInput, AgendamentoUncheckedCreateWithoutPacienteInput>
+  }
+
+  export type AgendamentoCreateManyPacienteInputEnvelope = {
+    data: AgendamentoCreateManyPacienteInput | AgendamentoCreateManyPacienteInput[]
+    skipDuplicates?: boolean
   }
 
   export type UsuarioUpsertWithoutPacienteInput = {
@@ -7796,6 +13330,422 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fisioterapeuta?: FisioterapeutaUncheckedUpdateOneWithoutUsuarioNestedInput
+  }
+
+  export type AgendamentoUpsertWithWhereUniqueWithoutPacienteInput = {
+    where: AgendamentoWhereUniqueInput
+    update: XOR<AgendamentoUpdateWithoutPacienteInput, AgendamentoUncheckedUpdateWithoutPacienteInput>
+    create: XOR<AgendamentoCreateWithoutPacienteInput, AgendamentoUncheckedCreateWithoutPacienteInput>
+  }
+
+  export type AgendamentoUpdateWithWhereUniqueWithoutPacienteInput = {
+    where: AgendamentoWhereUniqueInput
+    data: XOR<AgendamentoUpdateWithoutPacienteInput, AgendamentoUncheckedUpdateWithoutPacienteInput>
+  }
+
+  export type AgendamentoUpdateManyWithWhereWithoutPacienteInput = {
+    where: AgendamentoScalarWhereInput
+    data: XOR<AgendamentoUpdateManyMutationInput, AgendamentoUncheckedUpdateManyWithoutPacienteInput>
+  }
+
+  export type FisioterapeutaCreateWithoutDisponibilidadesInput = {
+    crefito: string
+    especialidade?: string | null
+    bio?: string | null
+    fotoPerfil?: string | null
+    fotoDocumentoCrefito?: string | null
+    valorAtendimento?: Decimal | DecimalJsLike | number | string | null
+    raioAtendimento?: number | null
+    statusVerificacao?: $Enums.StatusVerificacao
+    mediaAvaliacao?: number
+    totalAvaliacoes?: number
+    usuario: UsuarioCreateNestedOneWithoutFisioterapeutaInput
+    agendamentos?: AgendamentoCreateNestedManyWithoutFisioterapeutaInput
+    avaliacoes?: AvaliacaoCreateNestedManyWithoutFisioterapeutaInput
+  }
+
+  export type FisioterapeutaUncheckedCreateWithoutDisponibilidadesInput = {
+    idFisioterapeuta?: number
+    idUsuario: number
+    crefito: string
+    especialidade?: string | null
+    bio?: string | null
+    fotoPerfil?: string | null
+    fotoDocumentoCrefito?: string | null
+    valorAtendimento?: Decimal | DecimalJsLike | number | string | null
+    raioAtendimento?: number | null
+    statusVerificacao?: $Enums.StatusVerificacao
+    mediaAvaliacao?: number
+    totalAvaliacoes?: number
+    agendamentos?: AgendamentoUncheckedCreateNestedManyWithoutFisioterapeutaInput
+    avaliacoes?: AvaliacaoUncheckedCreateNestedManyWithoutFisioterapeutaInput
+  }
+
+  export type FisioterapeutaCreateOrConnectWithoutDisponibilidadesInput = {
+    where: FisioterapeutaWhereUniqueInput
+    create: XOR<FisioterapeutaCreateWithoutDisponibilidadesInput, FisioterapeutaUncheckedCreateWithoutDisponibilidadesInput>
+  }
+
+  export type FisioterapeutaUpsertWithoutDisponibilidadesInput = {
+    update: XOR<FisioterapeutaUpdateWithoutDisponibilidadesInput, FisioterapeutaUncheckedUpdateWithoutDisponibilidadesInput>
+    create: XOR<FisioterapeutaCreateWithoutDisponibilidadesInput, FisioterapeutaUncheckedCreateWithoutDisponibilidadesInput>
+    where?: FisioterapeutaWhereInput
+  }
+
+  export type FisioterapeutaUpdateToOneWithWhereWithoutDisponibilidadesInput = {
+    where?: FisioterapeutaWhereInput
+    data: XOR<FisioterapeutaUpdateWithoutDisponibilidadesInput, FisioterapeutaUncheckedUpdateWithoutDisponibilidadesInput>
+  }
+
+  export type FisioterapeutaUpdateWithoutDisponibilidadesInput = {
+    crefito?: StringFieldUpdateOperationsInput | string
+    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoPerfil?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoDocumentoCrefito?: NullableStringFieldUpdateOperationsInput | string | null
+    valorAtendimento?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
+    statusVerificacao?: EnumStatusVerificacaoFieldUpdateOperationsInput | $Enums.StatusVerificacao
+    mediaAvaliacao?: FloatFieldUpdateOperationsInput | number
+    totalAvaliacoes?: IntFieldUpdateOperationsInput | number
+    usuario?: UsuarioUpdateOneRequiredWithoutFisioterapeutaNestedInput
+    agendamentos?: AgendamentoUpdateManyWithoutFisioterapeutaNestedInput
+    avaliacoes?: AvaliacaoUpdateManyWithoutFisioterapeutaNestedInput
+  }
+
+  export type FisioterapeutaUncheckedUpdateWithoutDisponibilidadesInput = {
+    idFisioterapeuta?: IntFieldUpdateOperationsInput | number
+    idUsuario?: IntFieldUpdateOperationsInput | number
+    crefito?: StringFieldUpdateOperationsInput | string
+    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoPerfil?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoDocumentoCrefito?: NullableStringFieldUpdateOperationsInput | string | null
+    valorAtendimento?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
+    statusVerificacao?: EnumStatusVerificacaoFieldUpdateOperationsInput | $Enums.StatusVerificacao
+    mediaAvaliacao?: FloatFieldUpdateOperationsInput | number
+    totalAvaliacoes?: IntFieldUpdateOperationsInput | number
+    agendamentos?: AgendamentoUncheckedUpdateManyWithoutFisioterapeutaNestedInput
+    avaliacoes?: AvaliacaoUncheckedUpdateManyWithoutFisioterapeutaNestedInput
+  }
+
+  export type PacienteCreateWithoutAgendamentosInput = {
+    cpf?: string | null
+    convenio?: string | null
+    descricao?: string | null
+    usuario: UsuarioCreateNestedOneWithoutPacienteInput
+  }
+
+  export type PacienteUncheckedCreateWithoutAgendamentosInput = {
+    idPaciente?: number
+    idUsuario: number
+    cpf?: string | null
+    convenio?: string | null
+    descricao?: string | null
+  }
+
+  export type PacienteCreateOrConnectWithoutAgendamentosInput = {
+    where: PacienteWhereUniqueInput
+    create: XOR<PacienteCreateWithoutAgendamentosInput, PacienteUncheckedCreateWithoutAgendamentosInput>
+  }
+
+  export type FisioterapeutaCreateWithoutAgendamentosInput = {
+    crefito: string
+    especialidade?: string | null
+    bio?: string | null
+    fotoPerfil?: string | null
+    fotoDocumentoCrefito?: string | null
+    valorAtendimento?: Decimal | DecimalJsLike | number | string | null
+    raioAtendimento?: number | null
+    statusVerificacao?: $Enums.StatusVerificacao
+    mediaAvaliacao?: number
+    totalAvaliacoes?: number
+    usuario: UsuarioCreateNestedOneWithoutFisioterapeutaInput
+    disponibilidades?: DisponibilidadeCreateNestedManyWithoutFisioterapeutaInput
+    avaliacoes?: AvaliacaoCreateNestedManyWithoutFisioterapeutaInput
+  }
+
+  export type FisioterapeutaUncheckedCreateWithoutAgendamentosInput = {
+    idFisioterapeuta?: number
+    idUsuario: number
+    crefito: string
+    especialidade?: string | null
+    bio?: string | null
+    fotoPerfil?: string | null
+    fotoDocumentoCrefito?: string | null
+    valorAtendimento?: Decimal | DecimalJsLike | number | string | null
+    raioAtendimento?: number | null
+    statusVerificacao?: $Enums.StatusVerificacao
+    mediaAvaliacao?: number
+    totalAvaliacoes?: number
+    disponibilidades?: DisponibilidadeUncheckedCreateNestedManyWithoutFisioterapeutaInput
+    avaliacoes?: AvaliacaoUncheckedCreateNestedManyWithoutFisioterapeutaInput
+  }
+
+  export type FisioterapeutaCreateOrConnectWithoutAgendamentosInput = {
+    where: FisioterapeutaWhereUniqueInput
+    create: XOR<FisioterapeutaCreateWithoutAgendamentosInput, FisioterapeutaUncheckedCreateWithoutAgendamentosInput>
+  }
+
+  export type AvaliacaoCreateWithoutAgendamentoInput = {
+    nota: number
+    comentario?: string | null
+    createdAt?: Date | string
+    fisioterapeuta: FisioterapeutaCreateNestedOneWithoutAvaliacoesInput
+  }
+
+  export type AvaliacaoUncheckedCreateWithoutAgendamentoInput = {
+    idAvaliacao?: number
+    idFisioterapeuta: number
+    nota: number
+    comentario?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AvaliacaoCreateOrConnectWithoutAgendamentoInput = {
+    where: AvaliacaoWhereUniqueInput
+    create: XOR<AvaliacaoCreateWithoutAgendamentoInput, AvaliacaoUncheckedCreateWithoutAgendamentoInput>
+  }
+
+  export type PacienteUpsertWithoutAgendamentosInput = {
+    update: XOR<PacienteUpdateWithoutAgendamentosInput, PacienteUncheckedUpdateWithoutAgendamentosInput>
+    create: XOR<PacienteCreateWithoutAgendamentosInput, PacienteUncheckedCreateWithoutAgendamentosInput>
+    where?: PacienteWhereInput
+  }
+
+  export type PacienteUpdateToOneWithWhereWithoutAgendamentosInput = {
+    where?: PacienteWhereInput
+    data: XOR<PacienteUpdateWithoutAgendamentosInput, PacienteUncheckedUpdateWithoutAgendamentosInput>
+  }
+
+  export type PacienteUpdateWithoutAgendamentosInput = {
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    convenio?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    usuario?: UsuarioUpdateOneRequiredWithoutPacienteNestedInput
+  }
+
+  export type PacienteUncheckedUpdateWithoutAgendamentosInput = {
+    idPaciente?: IntFieldUpdateOperationsInput | number
+    idUsuario?: IntFieldUpdateOperationsInput | number
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    convenio?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type FisioterapeutaUpsertWithoutAgendamentosInput = {
+    update: XOR<FisioterapeutaUpdateWithoutAgendamentosInput, FisioterapeutaUncheckedUpdateWithoutAgendamentosInput>
+    create: XOR<FisioterapeutaCreateWithoutAgendamentosInput, FisioterapeutaUncheckedCreateWithoutAgendamentosInput>
+    where?: FisioterapeutaWhereInput
+  }
+
+  export type FisioterapeutaUpdateToOneWithWhereWithoutAgendamentosInput = {
+    where?: FisioterapeutaWhereInput
+    data: XOR<FisioterapeutaUpdateWithoutAgendamentosInput, FisioterapeutaUncheckedUpdateWithoutAgendamentosInput>
+  }
+
+  export type FisioterapeutaUpdateWithoutAgendamentosInput = {
+    crefito?: StringFieldUpdateOperationsInput | string
+    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoPerfil?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoDocumentoCrefito?: NullableStringFieldUpdateOperationsInput | string | null
+    valorAtendimento?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
+    statusVerificacao?: EnumStatusVerificacaoFieldUpdateOperationsInput | $Enums.StatusVerificacao
+    mediaAvaliacao?: FloatFieldUpdateOperationsInput | number
+    totalAvaliacoes?: IntFieldUpdateOperationsInput | number
+    usuario?: UsuarioUpdateOneRequiredWithoutFisioterapeutaNestedInput
+    disponibilidades?: DisponibilidadeUpdateManyWithoutFisioterapeutaNestedInput
+    avaliacoes?: AvaliacaoUpdateManyWithoutFisioterapeutaNestedInput
+  }
+
+  export type FisioterapeutaUncheckedUpdateWithoutAgendamentosInput = {
+    idFisioterapeuta?: IntFieldUpdateOperationsInput | number
+    idUsuario?: IntFieldUpdateOperationsInput | number
+    crefito?: StringFieldUpdateOperationsInput | string
+    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoPerfil?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoDocumentoCrefito?: NullableStringFieldUpdateOperationsInput | string | null
+    valorAtendimento?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
+    statusVerificacao?: EnumStatusVerificacaoFieldUpdateOperationsInput | $Enums.StatusVerificacao
+    mediaAvaliacao?: FloatFieldUpdateOperationsInput | number
+    totalAvaliacoes?: IntFieldUpdateOperationsInput | number
+    disponibilidades?: DisponibilidadeUncheckedUpdateManyWithoutFisioterapeutaNestedInput
+    avaliacoes?: AvaliacaoUncheckedUpdateManyWithoutFisioterapeutaNestedInput
+  }
+
+  export type AvaliacaoUpsertWithoutAgendamentoInput = {
+    update: XOR<AvaliacaoUpdateWithoutAgendamentoInput, AvaliacaoUncheckedUpdateWithoutAgendamentoInput>
+    create: XOR<AvaliacaoCreateWithoutAgendamentoInput, AvaliacaoUncheckedCreateWithoutAgendamentoInput>
+    where?: AvaliacaoWhereInput
+  }
+
+  export type AvaliacaoUpdateToOneWithWhereWithoutAgendamentoInput = {
+    where?: AvaliacaoWhereInput
+    data: XOR<AvaliacaoUpdateWithoutAgendamentoInput, AvaliacaoUncheckedUpdateWithoutAgendamentoInput>
+  }
+
+  export type AvaliacaoUpdateWithoutAgendamentoInput = {
+    nota?: IntFieldUpdateOperationsInput | number
+    comentario?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    fisioterapeuta?: FisioterapeutaUpdateOneRequiredWithoutAvaliacoesNestedInput
+  }
+
+  export type AvaliacaoUncheckedUpdateWithoutAgendamentoInput = {
+    idAvaliacao?: IntFieldUpdateOperationsInput | number
+    idFisioterapeuta?: IntFieldUpdateOperationsInput | number
+    nota?: IntFieldUpdateOperationsInput | number
+    comentario?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgendamentoCreateWithoutAvaliacaoInput = {
+    dataHora: Date | string
+    status?: $Enums.StatusAgendamento
+    observacoes?: string | null
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    paciente: PacienteCreateNestedOneWithoutAgendamentosInput
+    fisioterapeuta: FisioterapeutaCreateNestedOneWithoutAgendamentosInput
+  }
+
+  export type AgendamentoUncheckedCreateWithoutAvaliacaoInput = {
+    idAgendamento?: number
+    idPaciente: number
+    idFisioterapeuta: number
+    dataHora: Date | string
+    status?: $Enums.StatusAgendamento
+    observacoes?: string | null
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AgendamentoCreateOrConnectWithoutAvaliacaoInput = {
+    where: AgendamentoWhereUniqueInput
+    create: XOR<AgendamentoCreateWithoutAvaliacaoInput, AgendamentoUncheckedCreateWithoutAvaliacaoInput>
+  }
+
+  export type FisioterapeutaCreateWithoutAvaliacoesInput = {
+    crefito: string
+    especialidade?: string | null
+    bio?: string | null
+    fotoPerfil?: string | null
+    fotoDocumentoCrefito?: string | null
+    valorAtendimento?: Decimal | DecimalJsLike | number | string | null
+    raioAtendimento?: number | null
+    statusVerificacao?: $Enums.StatusVerificacao
+    mediaAvaliacao?: number
+    totalAvaliacoes?: number
+    usuario: UsuarioCreateNestedOneWithoutFisioterapeutaInput
+    disponibilidades?: DisponibilidadeCreateNestedManyWithoutFisioterapeutaInput
+    agendamentos?: AgendamentoCreateNestedManyWithoutFisioterapeutaInput
+  }
+
+  export type FisioterapeutaUncheckedCreateWithoutAvaliacoesInput = {
+    idFisioterapeuta?: number
+    idUsuario: number
+    crefito: string
+    especialidade?: string | null
+    bio?: string | null
+    fotoPerfil?: string | null
+    fotoDocumentoCrefito?: string | null
+    valorAtendimento?: Decimal | DecimalJsLike | number | string | null
+    raioAtendimento?: number | null
+    statusVerificacao?: $Enums.StatusVerificacao
+    mediaAvaliacao?: number
+    totalAvaliacoes?: number
+    disponibilidades?: DisponibilidadeUncheckedCreateNestedManyWithoutFisioterapeutaInput
+    agendamentos?: AgendamentoUncheckedCreateNestedManyWithoutFisioterapeutaInput
+  }
+
+  export type FisioterapeutaCreateOrConnectWithoutAvaliacoesInput = {
+    where: FisioterapeutaWhereUniqueInput
+    create: XOR<FisioterapeutaCreateWithoutAvaliacoesInput, FisioterapeutaUncheckedCreateWithoutAvaliacoesInput>
+  }
+
+  export type AgendamentoUpsertWithoutAvaliacaoInput = {
+    update: XOR<AgendamentoUpdateWithoutAvaliacaoInput, AgendamentoUncheckedUpdateWithoutAvaliacaoInput>
+    create: XOR<AgendamentoCreateWithoutAvaliacaoInput, AgendamentoUncheckedCreateWithoutAvaliacaoInput>
+    where?: AgendamentoWhereInput
+  }
+
+  export type AgendamentoUpdateToOneWithWhereWithoutAvaliacaoInput = {
+    where?: AgendamentoWhereInput
+    data: XOR<AgendamentoUpdateWithoutAvaliacaoInput, AgendamentoUncheckedUpdateWithoutAvaliacaoInput>
+  }
+
+  export type AgendamentoUpdateWithoutAvaliacaoInput = {
+    dataHora?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    paciente?: PacienteUpdateOneRequiredWithoutAgendamentosNestedInput
+    fisioterapeuta?: FisioterapeutaUpdateOneRequiredWithoutAgendamentosNestedInput
+  }
+
+  export type AgendamentoUncheckedUpdateWithoutAvaliacaoInput = {
+    idAgendamento?: IntFieldUpdateOperationsInput | number
+    idPaciente?: IntFieldUpdateOperationsInput | number
+    idFisioterapeuta?: IntFieldUpdateOperationsInput | number
+    dataHora?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FisioterapeutaUpsertWithoutAvaliacoesInput = {
+    update: XOR<FisioterapeutaUpdateWithoutAvaliacoesInput, FisioterapeutaUncheckedUpdateWithoutAvaliacoesInput>
+    create: XOR<FisioterapeutaCreateWithoutAvaliacoesInput, FisioterapeutaUncheckedCreateWithoutAvaliacoesInput>
+    where?: FisioterapeutaWhereInput
+  }
+
+  export type FisioterapeutaUpdateToOneWithWhereWithoutAvaliacoesInput = {
+    where?: FisioterapeutaWhereInput
+    data: XOR<FisioterapeutaUpdateWithoutAvaliacoesInput, FisioterapeutaUncheckedUpdateWithoutAvaliacoesInput>
+  }
+
+  export type FisioterapeutaUpdateWithoutAvaliacoesInput = {
+    crefito?: StringFieldUpdateOperationsInput | string
+    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoPerfil?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoDocumentoCrefito?: NullableStringFieldUpdateOperationsInput | string | null
+    valorAtendimento?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
+    statusVerificacao?: EnumStatusVerificacaoFieldUpdateOperationsInput | $Enums.StatusVerificacao
+    mediaAvaliacao?: FloatFieldUpdateOperationsInput | number
+    totalAvaliacoes?: IntFieldUpdateOperationsInput | number
+    usuario?: UsuarioUpdateOneRequiredWithoutFisioterapeutaNestedInput
+    disponibilidades?: DisponibilidadeUpdateManyWithoutFisioterapeutaNestedInput
+    agendamentos?: AgendamentoUpdateManyWithoutFisioterapeutaNestedInput
+  }
+
+  export type FisioterapeutaUncheckedUpdateWithoutAvaliacoesInput = {
+    idFisioterapeuta?: IntFieldUpdateOperationsInput | number
+    idUsuario?: IntFieldUpdateOperationsInput | number
+    crefito?: StringFieldUpdateOperationsInput | string
+    especialidade?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoPerfil?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoDocumentoCrefito?: NullableStringFieldUpdateOperationsInput | string | null
+    valorAtendimento?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    raioAtendimento?: NullableIntFieldUpdateOperationsInput | number | null
+    statusVerificacao?: EnumStatusVerificacaoFieldUpdateOperationsInput | $Enums.StatusVerificacao
+    mediaAvaliacao?: FloatFieldUpdateOperationsInput | number
+    totalAvaliacoes?: IntFieldUpdateOperationsInput | number
+    disponibilidades?: DisponibilidadeUncheckedUpdateManyWithoutFisioterapeutaNestedInput
+    agendamentos?: AgendamentoUncheckedUpdateManyWithoutFisioterapeutaNestedInput
   }
 
   export type UsuarioCreateManyEnderecoInput = {
@@ -7841,6 +13791,154 @@ export namespace Prisma {
     nome?: StringFieldUpdateOperationsInput | string
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DisponibilidadeCreateManyFisioterapeutaInput = {
+    idDisponibilidade?: number
+    diaSemana: $Enums.DiaSemana
+    horaInicio: string
+    horaFim: string
+  }
+
+  export type AgendamentoCreateManyFisioterapeutaInput = {
+    idAgendamento?: number
+    idPaciente: number
+    dataHora: Date | string
+    status?: $Enums.StatusAgendamento
+    observacoes?: string | null
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AvaliacaoCreateManyFisioterapeutaInput = {
+    idAvaliacao?: number
+    idAgendamento: number
+    nota: number
+    comentario?: string | null
+    createdAt?: Date | string
+  }
+
+  export type DisponibilidadeUpdateWithoutFisioterapeutaInput = {
+    diaSemana?: EnumDiaSemanaFieldUpdateOperationsInput | $Enums.DiaSemana
+    horaInicio?: StringFieldUpdateOperationsInput | string
+    horaFim?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type DisponibilidadeUncheckedUpdateWithoutFisioterapeutaInput = {
+    idDisponibilidade?: IntFieldUpdateOperationsInput | number
+    diaSemana?: EnumDiaSemanaFieldUpdateOperationsInput | $Enums.DiaSemana
+    horaInicio?: StringFieldUpdateOperationsInput | string
+    horaFim?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type DisponibilidadeUncheckedUpdateManyWithoutFisioterapeutaInput = {
+    idDisponibilidade?: IntFieldUpdateOperationsInput | number
+    diaSemana?: EnumDiaSemanaFieldUpdateOperationsInput | $Enums.DiaSemana
+    horaInicio?: StringFieldUpdateOperationsInput | string
+    horaFim?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AgendamentoUpdateWithoutFisioterapeutaInput = {
+    dataHora?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    paciente?: PacienteUpdateOneRequiredWithoutAgendamentosNestedInput
+    avaliacao?: AvaliacaoUpdateOneWithoutAgendamentoNestedInput
+  }
+
+  export type AgendamentoUncheckedUpdateWithoutFisioterapeutaInput = {
+    idAgendamento?: IntFieldUpdateOperationsInput | number
+    idPaciente?: IntFieldUpdateOperationsInput | number
+    dataHora?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avaliacao?: AvaliacaoUncheckedUpdateOneWithoutAgendamentoNestedInput
+  }
+
+  export type AgendamentoUncheckedUpdateManyWithoutFisioterapeutaInput = {
+    idAgendamento?: IntFieldUpdateOperationsInput | number
+    idPaciente?: IntFieldUpdateOperationsInput | number
+    dataHora?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AvaliacaoUpdateWithoutFisioterapeutaInput = {
+    nota?: IntFieldUpdateOperationsInput | number
+    comentario?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    agendamento?: AgendamentoUpdateOneRequiredWithoutAvaliacaoNestedInput
+  }
+
+  export type AvaliacaoUncheckedUpdateWithoutFisioterapeutaInput = {
+    idAvaliacao?: IntFieldUpdateOperationsInput | number
+    idAgendamento?: IntFieldUpdateOperationsInput | number
+    nota?: IntFieldUpdateOperationsInput | number
+    comentario?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AvaliacaoUncheckedUpdateManyWithoutFisioterapeutaInput = {
+    idAvaliacao?: IntFieldUpdateOperationsInput | number
+    idAgendamento?: IntFieldUpdateOperationsInput | number
+    nota?: IntFieldUpdateOperationsInput | number
+    comentario?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgendamentoCreateManyPacienteInput = {
+    idAgendamento?: number
+    idFisioterapeuta: number
+    dataHora: Date | string
+    status?: $Enums.StatusAgendamento
+    observacoes?: string | null
+    expiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AgendamentoUpdateWithoutPacienteInput = {
+    dataHora?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    fisioterapeuta?: FisioterapeutaUpdateOneRequiredWithoutAgendamentosNestedInput
+    avaliacao?: AvaliacaoUpdateOneWithoutAgendamentoNestedInput
+  }
+
+  export type AgendamentoUncheckedUpdateWithoutPacienteInput = {
+    idAgendamento?: IntFieldUpdateOperationsInput | number
+    idFisioterapeuta?: IntFieldUpdateOperationsInput | number
+    dataHora?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    avaliacao?: AvaliacaoUncheckedUpdateOneWithoutAgendamentoNestedInput
+  }
+
+  export type AgendamentoUncheckedUpdateManyWithoutPacienteInput = {
+    idAgendamento?: IntFieldUpdateOperationsInput | number
+    idFisioterapeuta?: IntFieldUpdateOperationsInput | number
+    dataHora?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
+    observacoes?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

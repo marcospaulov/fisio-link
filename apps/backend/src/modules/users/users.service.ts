@@ -64,6 +64,27 @@ export class UsersService {
     return user;
   }
 
+  async findProfessionalById(idUsuario: number) {
+    const user = await this.prisma.usuario.findFirst({
+      where: { idUsuario, role: UserRole.FISIOTERAPEUTA },
+      include: {
+        endereco: true,
+        fisioterapeuta: {
+          include: {
+            disponibilidades: { orderBy: { diaSemana: 'asc' } },
+            avaliacoes: {
+              orderBy: { createdAt: 'desc' },
+              take: 10,
+            },
+          },
+        },
+      },
+    });
+
+    if (!user) throw new NotFoundException('Profissional não encontrado');
+    return user;
+  }
+
   async findProfessionals(filters: {
     especialidade?: string | null;
     cep?: string | null;
@@ -73,6 +94,8 @@ export class UsersService {
   }) {
     const conditions: Prisma.UsuarioWhereInput[] = [
       { fisioterapeuta: { isNot: null } },
+      // Só exibe profissionais aprovados
+      { fisioterapeuta: { is: { statusVerificacao: 'APROVADO' } } },
     ];
 
     if (filters.especialidade) {
@@ -92,10 +115,7 @@ export class UsersService {
       conditions.push({
         endereco: {
           is: {
-            cep: {
-              contains: filters.cep,
-              mode: 'insensitive',
-            },
+            cep: { contains: filters.cep, mode: 'insensitive' },
           },
         },
       });
@@ -104,11 +124,7 @@ export class UsersService {
     if (typeof filters.precoMax === 'number') {
       conditions.push({
         fisioterapeuta: {
-          is: {
-            valorAtendimento: {
-              lte: filters.precoMax,
-            },
-          },
+          is: { valorAtendimento: { lte: filters.precoMax } },
         },
       });
     }
@@ -120,21 +136,16 @@ export class UsersService {
 
     const orderBy: Prisma.UsuarioOrderByWithRelationInput[] = [];
     if (filters.ordenar === 'price') {
-      orderBy.push({
-        fisioterapeuta: {
-          valorAtendimento: 'asc',
-        },
-      });
+      orderBy.push({ fisioterapeuta: { valorAtendimento: 'asc' } });
+    } else if (filters.ordenar === 'rating') {
+      orderBy.push({ fisioterapeuta: { mediaAvaliacao: 'desc' } });
     } else {
       orderBy.push({ createdAt: 'desc' });
     }
 
     return await this.prisma.usuario.findMany({
       where,
-      include: {
-        endereco: true,
-        fisioterapeuta: true,
-      },
+      include: { endereco: true, fisioterapeuta: true },
       orderBy,
     });
   }

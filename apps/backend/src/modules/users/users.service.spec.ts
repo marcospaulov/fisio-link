@@ -86,7 +86,9 @@ describe('UsersService', () => {
 
       expect(result).toHaveLength(2);
       // Garante que o filtro de APROVADO está presente na query
-      const callArg = (prisma.usuario.findMany.mock.calls as unknown[][])[0]?.[0] as {
+      const callArg = (
+        prisma.usuario.findMany.mock.calls as unknown[][]
+      )[0]?.[0] as {
         where: {
           AND: Array<{
             fisioterapeuta?: { is?: { statusVerificacao?: string } };
@@ -104,7 +106,9 @@ describe('UsersService', () => {
 
       await service.findProfessionals({ especialidade: 'Ortopedia' });
 
-      const callArg = (prisma.usuario.findMany.mock.calls as unknown[][])[0]?.[0] as {
+      const callArg = (
+        prisma.usuario.findMany.mock.calls as unknown[][]
+      )[0]?.[0] as {
         where: {
           AND: Array<{ fisioterapeuta?: { is?: { especialidade?: unknown } } }>;
         };
@@ -120,7 +124,9 @@ describe('UsersService', () => {
 
       await service.findProfessionals({ precoMax: 200 });
 
-      const callArg = (prisma.usuario.findMany.mock.calls as unknown[][])[0]?.[0] as {
+      const callArg = (
+        prisma.usuario.findMany.mock.calls as unknown[][]
+      )[0]?.[0] as {
         where: {
           AND: Array<{
             fisioterapeuta?: { is?: { valorAtendimento?: unknown } };
@@ -138,7 +144,9 @@ describe('UsersService', () => {
 
       await service.findProfessionals({ ordenar: 'rating' });
 
-      const callArg = (prisma.usuario.findMany.mock.calls as unknown[][])[0]?.[0] as {
+      const callArg = (
+        prisma.usuario.findMany.mock.calls as unknown[][]
+      )[0]?.[0] as {
         orderBy: Array<{ fisioterapeuta?: { mediaAvaliacao?: string } }>;
       };
       const ordenaPorRating = callArg.orderBy.some(

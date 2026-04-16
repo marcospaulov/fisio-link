@@ -39,11 +39,11 @@ describe('DisponibilidadeService', () => {
         horaFim: '17:00',
       });
 
-      const result = await service.create('clerk_fisio', {
+      const result = (await service.create('clerk_fisio', {
         diaSemana: 'SEGUNDA',
         horaInicio: '08:00',
         horaFim: '17:00',
-      }) as {
+      })) as {
         idDisponibilidade: number;
         idFisioterapeuta: number;
         diaSemana: string;

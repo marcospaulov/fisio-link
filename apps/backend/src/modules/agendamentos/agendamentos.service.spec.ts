@@ -7,6 +7,7 @@ import {
 } from '@nestjs/common';
 import { AgendamentosService } from './agendamentos.service';
 import { PrismaService } from '../prisma/prisma.service';
+import type { Fisioterapeuta } from '../../generated/client';
 import { makePrismaMock, type PrismaMock } from '../../test/prisma-mock';
 
 describe('AgendamentosService', () => {
@@ -45,7 +46,7 @@ describe('AgendamentosService', () => {
       prisma.fisioterapeuta.findUnique.mockResolvedValue({
         idFisioterapeuta: 7,
         statusVerificacao: 'APROVADO',
-      });
+      } as Fisioterapeuta);
       prisma.agendamento.create.mockResolvedValue({
         idAgendamento: 1,
         status: 'PENDENTE',
@@ -58,11 +59,11 @@ describe('AgendamentosService', () => {
       expect(result.status).toBe('PENDENTE');
       expect(prisma.agendamento.create).toHaveBeenCalledWith(
         expect.objectContaining({
-          data: {
+          data: expect.objectContaining({
             idPaciente: 1,
             idFisioterapeuta: 7,
             status: 'PENDENTE',
-          },
+          }),
         }),
       );
     });

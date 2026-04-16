@@ -7,7 +7,11 @@ import {
 } from '@nestjs/common';
 import { AgendamentosService } from './agendamentos.service';
 import { PrismaService } from '../prisma/prisma.service';
-import type { Fisioterapeuta } from '../../generated/client';
+import type {
+  Agendamento,
+  Fisioterapeuta,
+  Prisma,
+} from '../../generated/client';
 import { makePrismaMock, type PrismaMock } from '../../test/prisma-mock';
 
 describe('AgendamentosService', () => {
@@ -47,25 +51,27 @@ describe('AgendamentosService', () => {
         idFisioterapeuta: 7,
         statusVerificacao: 'APROVADO',
       } as Fisioterapeuta);
-      prisma.agendamento.create.mockResolvedValue({
+      const agendamentoCreate = prisma.agendamento
+        .create as jest.MockedFunctionDeep<typeof prisma.agendamento.create>;
+      agendamentoCreate.mockResolvedValue({
         idAgendamento: 1,
         status: 'PENDENTE',
         idPaciente: 1,
         idFisioterapeuta: 7,
-      });
+      } as Agendamento);
 
       const result = await service.create(clerkId, dto);
 
       expect(result.status).toBe('PENDENTE');
-      expect(prisma.agendamento.create).toHaveBeenCalledWith(
-        expect.objectContaining({
-          data: expect.objectContaining({
-            idPaciente: 1,
-            idFisioterapeuta: 7,
-            status: 'PENDENTE',
-          }),
-        }),
-      );
+      expect(agendamentoCreate).toHaveBeenCalled();
+
+      const calledArgs = agendamentoCreate.mock
+        .calls[0][0] as Prisma.AgendamentoCreateArgs;
+      expect(calledArgs.data).toMatchObject({
+        idPaciente: 1,
+        idFisioterapeuta: 7,
+        status: 'PENDENTE',
+      });
     });
 
     it('deve lançar ForbiddenException quando usuário não é paciente', async () => {

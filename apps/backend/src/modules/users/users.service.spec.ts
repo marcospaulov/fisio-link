@@ -87,19 +87,10 @@ describe('UsersService', () => {
 
       expect(result).toHaveLength(2);
       // Garante que o filtro de APROVADO está presente na query
-      const callArg = (
-        prisma.usuario.findMany.mock.calls as unknown[][]
-      )[0]?.[0] as {
-        where: {
-          AND: Array<{
-            fisioterapeuta?: { is?: { statusVerificacao?: string } };
-          }>;
-        };
-      };
-      const temFiltroAprovado = callArg.where.AND.some(
-        (c) => c.fisioterapeuta?.is?.statusVerificacao === 'APROVADO',
+      expect(prisma.usuario.findMany.mock.calls[0]?.[0]).toHaveProperty(
+        'where.AND.1.fisioterapeuta.is.statusVerificacao',
+        'APROVADO',
       );
-      expect(temFiltroAprovado).toBe(true);
     });
 
     it('deve aplicar filtro de especialidade', async () => {
@@ -107,17 +98,9 @@ describe('UsersService', () => {
 
       await service.findProfessionals({ especialidade: 'Ortopedia' });
 
-      const callArg = (
-        prisma.usuario.findMany.mock.calls as unknown[][]
-      )[0]?.[0] as {
-        where: {
-          AND: Array<{ fisioterapeuta?: { is?: { especialidade?: unknown } } }>;
-        };
-      };
-      const temFiltroEspecialidade = callArg.where.AND.some(
-        (c) => c.fisioterapeuta?.is?.especialidade !== undefined,
+      expect(prisma.usuario.findMany.mock.calls[0]?.[0]).toHaveProperty(
+        'where.AND.2.fisioterapeuta.is.especialidade',
       );
-      expect(temFiltroEspecialidade).toBe(true);
     });
 
     it('deve aplicar filtro de preço máximo', async () => {
@@ -125,19 +108,9 @@ describe('UsersService', () => {
 
       await service.findProfessionals({ precoMax: 200 });
 
-      const callArg = (
-        prisma.usuario.findMany.mock.calls as unknown[][]
-      )[0]?.[0] as {
-        where: {
-          AND: Array<{
-            fisioterapeuta?: { is?: { valorAtendimento?: unknown } };
-          }>;
-        };
-      };
-      const temFiltroPreco = callArg.where.AND.some(
-        (c) => c.fisioterapeuta?.is?.valorAtendimento !== undefined,
+      expect(prisma.usuario.findMany.mock.calls[0]?.[0]).toHaveProperty(
+        'where.AND.2.fisioterapeuta.is.valorAtendimento',
       );
-      expect(temFiltroPreco).toBe(true);
     });
 
     it('deve ordenar por rating quando ordenar=rating', async () => {
@@ -145,15 +118,10 @@ describe('UsersService', () => {
 
       await service.findProfessionals({ ordenar: 'rating' });
 
-      const callArg = (
-        prisma.usuario.findMany.mock.calls as unknown[][]
-      )[0]?.[0] as {
-        orderBy: Array<{ fisioterapeuta?: { mediaAvaliacao?: string } }>;
-      };
-      const ordenaPorRating = callArg.orderBy.some(
-        (o) => o.fisioterapeuta?.mediaAvaliacao === 'desc',
+      expect(prisma.usuario.findMany.mock.calls[0]?.[0]).toHaveProperty(
+        'orderBy.0.fisioterapeuta.mediaAvaliacao',
+        'desc',
       );
-      expect(ordenaPorRating).toBe(true);
     });
   });
 

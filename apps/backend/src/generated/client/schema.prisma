@@ -7,11 +7,39 @@ datasource db {
   provider = "postgresql"
 }
 
+// ─── Enums ───────────────────────────────────────────────────────────────────
+
 enum UserRole {
   PACIENTE
   FISIOTERAPEUTA
   ADMIN
 }
+
+enum StatusVerificacao {
+  PENDENTE
+  APROVADO
+  REJEITADO
+}
+
+enum DiaSemana {
+  SEGUNDA
+  TERCA
+  QUARTA
+  QUINTA
+  SEXTA
+  SABADO
+  DOMINGO
+}
+
+enum StatusAgendamento {
+  PENDENTE
+  CONFIRMADO
+  CANCELADO
+  CONCLUIDO
+  EXPIRADO
+}
+
+// ─── Modelos ─────────────────────────────────────────────────────────────────
 
 model Usuario {
   idUsuario  Int      @id @default(autoincrement()) @map("id_usuario")
@@ -51,14 +79,23 @@ model Endereco {
 }
 
 model Fisioterapeuta {
-  idFisioterapeuta Int      @id @default(autoincrement()) @map("id_fisioterapeuta")
-  idUsuario        Int      @unique @map("id_usuario")
-  crefito          String   @unique
-  valorAtendimento Decimal? @map("valor_atendimento") @db.Decimal(10, 2)
-  raioAtendimento  Int?     @map("raio_atendimento")
-  especialidade    String?
+  idFisioterapeuta     Int               @id @default(autoincrement()) @map("id_fisioterapeuta")
+  idUsuario            Int               @unique @map("id_usuario")
+  crefito              String            @unique
+  especialidade        String?
+  bio                  String?
+  fotoPerfil           String?           @map("foto_perfil")
+  fotoDocumentoCrefito String?           @map("foto_documento_crefito")
+  valorAtendimento     Decimal?          @map("valor_atendimento") @db.Decimal(10, 2)
+  raioAtendimento      Int?              @map("raio_atendimento")
+  statusVerificacao    StatusVerificacao @default(PENDENTE) @map("status_verificacao")
+  mediaAvaliacao       Float             @default(0) @map("media_avaliacao")
+  totalAvaliacoes      Int               @default(0) @map("total_avaliacoes")
 
-  usuario Usuario @relation(fields: [idUsuario], references: [idUsuario], onDelete: Cascade)
+  usuario          Usuario           @relation(fields: [idUsuario], references: [idUsuario], onDelete: Cascade)
+  disponibilidades Disponibilidade[]
+  agendamentos     Agendamento[]
+  avaliacoes       Avaliacao[]
 
   @@map("fisioterapeutas")
 }
@@ -70,7 +107,55 @@ model Paciente {
   convenio   String?
   descricao  String?
 
-  usuario Usuario @relation(fields: [idUsuario], references: [idUsuario], onDelete: Cascade)
+  usuario      Usuario       @relation(fields: [idUsuario], references: [idUsuario], onDelete: Cascade)
+  agendamentos Agendamento[]
 
   @@map("pacientes")
+}
+
+model Disponibilidade {
+  idDisponibilidade Int       @id @default(autoincrement()) @map("id_disponibilidade")
+  idFisioterapeuta  Int       @map("id_fisioterapeuta")
+  diaSemana         DiaSemana @map("dia_semana")
+  horaInicio        String    @map("hora_inicio")
+  horaFim           String    @map("hora_fim")
+
+  fisioterapeuta Fisioterapeuta @relation(fields: [idFisioterapeuta], references: [idFisioterapeuta], onDelete: Cascade)
+
+  @@unique([idFisioterapeuta, diaSemana, horaInicio])
+  @@map("disponibilidades")
+}
+
+model Agendamento {
+  idAgendamento    Int               @id @default(autoincrement()) @map("id_agendamento")
+  idPaciente       Int               @map("id_paciente")
+  idFisioterapeuta Int               @map("id_fisioterapeuta")
+  dataHora         DateTime          @map("data_hora")
+  status           StatusAgendamento @default(PENDENTE)
+  observacoes      String?
+  expiresAt        DateTime?         @map("expires_at")
+
+  paciente       Paciente       @relation(fields: [idPaciente], references: [idPaciente])
+  fisioterapeuta Fisioterapeuta @relation(fields: [idFisioterapeuta], references: [idFisioterapeuta])
+  avaliacao      Avaliacao?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("agendamentos")
+}
+
+model Avaliacao {
+  idAvaliacao      Int     @id @default(autoincrement()) @map("id_avaliacao")
+  idAgendamento    Int     @unique @map("id_agendamento")
+  idFisioterapeuta Int     @map("id_fisioterapeuta")
+  nota             Int
+  comentario       String?
+
+  agendamento    Agendamento    @relation(fields: [idAgendamento], references: [idAgendamento])
+  fisioterapeuta Fisioterapeuta @relation(fields: [idFisioterapeuta], references: [idFisioterapeuta])
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("avaliacoes")
 }

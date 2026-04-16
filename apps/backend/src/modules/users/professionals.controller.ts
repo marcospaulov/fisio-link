@@ -1,4 +1,4 @@
-import { Controller, Get, Query } from '@nestjs/common';
+import { Controller, Get, Param, ParseIntPipe, Query } from '@nestjs/common';
 import { UsersService } from './users.service';
 
 @Controller('professionals')
@@ -20,5 +20,10 @@ export class ProfessionalsController {
       precoMax: precoMax ? Number(precoMax) : null,
       ordenar: ordenar ?? null,
     });
+  }
+
+  @Get(':id')
+  async findById(@Param('id', ParseIntPipe) id: number) {
+    return await this.usersService.findProfessionalById(id);
   }
 }

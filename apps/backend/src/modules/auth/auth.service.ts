@@ -13,7 +13,7 @@ import {
 } from '@clerk/backend';
 import { PrismaService } from '../prisma/prisma.service';
 import { ConfigService } from '@nestjs/config';
-import type { Prisma, Usuario } from '../../generated/client';
+import type { Usuario } from '../../generated/client';
 import type {
   AuthLoginDto,
   AuthRegisterDto,
@@ -191,50 +191,93 @@ export class AuthService {
       );
     }
 
-    const createData: Prisma.UsuarioCreateInput = {
-      clerkId,
-      email: payload.email.trim().toLowerCase(),
-      nome: payload.name.trim(),
-      role: payload.role,
-      telefone: payload.telefone || null,
-      endereco: {
-        create: {
-          cep: enderecoData.cep,
-          rua: enderecoData.rua,
-          numero: enderecoData.numero,
-          bairro: enderecoData.bairro,
-          cidade: enderecoData.cidade,
-          estado: enderecoData.estado,
-          complemento: enderecoData.complemento || null,
-          latitude: geoCoords?.latitude ?? null,
-          longitude: geoCoords?.longitude ?? null,
-        },
-      },
+    const email = payload.email.trim().toLowerCase();
+    const nome = payload.name.trim();
+    const telefone = payload.telefone || null;
+    const role = payload.role;
+
+    const enderecoDataPayload = {
+      cep: enderecoData.cep,
+      rua: enderecoData.rua,
+      numero: enderecoData.numero,
+      bairro: enderecoData.bairro,
+      cidade: enderecoData.cidade,
+      estado: enderecoData.estado,
+      complemento: enderecoData.complemento || null,
+      latitude: geoCoords?.latitude ?? null,
+      longitude: geoCoords?.longitude ?? null,
     };
 
-    if (payload.role === 'PACIENTE') {
-      createData.paciente = {
-        create: {
-          cpf: payload.cpf || null,
-          convenio: payload.convenio || null,
-          descricao: payload.cuidados || null,
-        },
-      };
-    }
+    const pacienteUpsert =
+      payload.role === 'PACIENTE'
+        ? {
+            create: {
+              cpf: payload.cpf || null,
+              convenio: payload.convenio || null,
+              descricao: payload.cuidados || null,
+            },
+            update: {
+              cpf: payload.cpf || null,
+              convenio: payload.convenio || null,
+              descricao: payload.cuidados || null,
+            },
+          }
+        : undefined;
 
-    if (payload.role === 'FISIOTERAPEUTA') {
-      createData.fisioterapeuta = {
-        create: {
-          crefito: payload.crefito || '',
-          especialidade: payload.especialidade || null,
-          valorAtendimento: this.parseDecimal(payload.valorSessao),
-          raioAtendimento: payload.raioAtendimento || null,
-        },
-      };
-    }
+    const fisioterapeutaUpsert =
+      payload.role === 'FISIOTERAPEUTA'
+        ? {
+            create: {
+              crefito: payload.crefito || '',
+              especialidade: payload.especialidade || null,
+              valorAtendimento: this.parseDecimal(payload.valorSessao),
+              raioAtendimento: payload.raioAtendimento || null,
+            },
+            update: {
+              crefito: payload.crefito || '',
+              especialidade: payload.especialidade || null,
+              valorAtendimento: this.parseDecimal(payload.valorSessao),
+              raioAtendimento: payload.raioAtendimento || null,
+            },
+          }
+        : undefined;
 
-    await this.prisma.usuario.create({
-      data: createData,
+    await this.prisma.usuario.upsert({
+      where: { clerkId },
+      create: {
+        clerkId,
+        email,
+        nome,
+        role,
+        telefone,
+        endereco: {
+          create: enderecoDataPayload,
+        },
+        ...(payload.role === 'PACIENTE'
+          ? { paciente: { create: pacienteUpsert?.create } }
+          : {}),
+        ...(payload.role === 'FISIOTERAPEUTA'
+          ? { fisioterapeuta: { create: fisioterapeutaUpsert?.create } }
+          : {}),
+      },
+      update: {
+        email,
+        nome,
+        role,
+        telefone,
+        endereco: {
+          upsert: {
+            create: enderecoDataPayload,
+            update: enderecoDataPayload,
+          },
+        },
+        ...(payload.role === 'PACIENTE'
+          ? { paciente: { upsert: pacienteUpsert! } }
+          : {}),
+        ...(payload.role === 'FISIOTERAPEUTA'
+          ? { fisioterapeuta: { upsert: fisioterapeutaUpsert! } }
+          : {}),
+      },
     });
   }
 

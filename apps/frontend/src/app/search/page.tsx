@@ -84,7 +84,7 @@ function BuscaContent() {
       if (maxDistance === null) return true;
 
       const professionalDistance = parseDistance(professional.distance);
-      return professionalDistance <= maxDistance;
+      return Number.isNaN(professionalDistance) ? true : professionalDistance <= maxDistance;
     });
 
     if (sortBy === "price") {

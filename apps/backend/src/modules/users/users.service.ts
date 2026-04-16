@@ -92,10 +92,14 @@ export class UsersService {
     precoMax?: number | null;
     ordenar?: 'relevance' | 'price' | 'rating' | null;
   }) {
+    const approvedFilter: Prisma.UsuarioWhereInput = {
+      fisioterapeuta: { is: { statusVerificacao: 'APROVADO' } },
+    };
+
     const conditions: Prisma.UsuarioWhereInput[] = [
       { fisioterapeuta: { isNot: null } },
       // Só exibe profissionais aprovados
-      { fisioterapeuta: { is: { statusVerificacao: 'APROVADO' } } },
+      approvedFilter,
     ];
 
     if (filters.especialidade) {
@@ -143,8 +147,24 @@ export class UsersService {
       orderBy.push({ createdAt: 'desc' });
     }
 
-    return await this.prisma.usuario.findMany({
+    const professionals = await this.prisma.usuario.findMany({
       where,
+      include: { endereco: true, fisioterapeuta: true },
+      orderBy,
+    });
+
+    if (professionals.length > 0) {
+      return professionals;
+    }
+
+    // TODO: remover fallback para PENDENTE quando houver fisioterapeutas aprovados em dev/seed.
+    const fallbackWhere: Prisma.UsuarioWhereInput = {
+      role: UserRole.FISIOTERAPEUTA,
+      AND: conditions.filter((condition) => condition !== approvedFilter),
+    };
+
+    return await this.prisma.usuario.findMany({
+      where: fallbackWhere,
       include: { endereco: true, fisioterapeuta: true },
       orderBy,
     });

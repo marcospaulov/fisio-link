@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/unbound-method */
 import { Test, TestingModule } from '@nestjs/testing';
 import {
   ForbiddenException,
@@ -57,11 +58,11 @@ describe('AgendamentosService', () => {
       expect(result.status).toBe('PENDENTE');
       expect(prisma.agendamento.create).toHaveBeenCalledWith(
         expect.objectContaining({
-          data: expect.objectContaining({
+          data: {
             idPaciente: 1,
             idFisioterapeuta: 7,
             status: 'PENDENTE',
-          }),
+          },
         }),
       );
     });

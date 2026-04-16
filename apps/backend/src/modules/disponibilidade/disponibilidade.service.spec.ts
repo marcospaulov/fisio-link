@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/unbound-method */
 import { Test, TestingModule } from '@nestjs/testing';
 import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { DisponibilidadeService } from './disponibilidade.service';
@@ -55,13 +56,13 @@ describe('DisponibilidadeService', () => {
       expect(result.horaInicio).toBe('08:00');
       expect(prisma.disponibilidade.upsert).toHaveBeenCalledWith(
         expect.objectContaining({
-          where: expect.objectContaining({
+          where: {
             idFisioterapeuta_diaSemana_horaInicio: {
               idFisioterapeuta: 7,
               diaSemana: 'SEGUNDA',
               horaInicio: '08:00',
             },
-          }),
+          },
         }),
       );
     });

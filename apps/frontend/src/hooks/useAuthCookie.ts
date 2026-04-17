@@ -95,7 +95,16 @@ async function getResponseErrorMessage(response: Response, fallbackMessage: stri
 export function useAuthCookie() {
     const [token, setTokenState] = useState<string | null>(null);
 
-    const readTokenFromCookies = useCallback(() => parseCookie(AUTH_TOKEN_COOKIE), []);
+    const readTokenFromCookies = useCallback(() => {
+        const savedToken = parseCookie(AUTH_TOKEN_COOKIE);
+        if (process.env.NODE_ENV === "development") {
+            console.debug(
+                "[AuthCookie] read token from cookie:",
+                savedToken ? `${savedToken.slice(0, 8)}...` : null,
+            );
+        }
+        return savedToken;
+    }, []);
 
     useEffect(() => {
         setTokenState(readTokenFromCookies());
@@ -142,6 +151,13 @@ export function useAuthCookie() {
             return;
         }
 
+        if (process.env.NODE_ENV === "development") {
+            console.debug(
+                "[AuthCookie] set token to cookie:",
+                `${newToken.slice(0, 8)}...`,
+            );
+        }
+
         document.cookie = `${AUTH_TOKEN_COOKIE}=${encodeURIComponent(newToken)}; path=/; max-age=${maxAgeInSeconds}; samesite=lax`;
         setTokenState(newToken);
         notifyTokenChanged(newToken);
@@ -150,6 +166,10 @@ export function useAuthCookie() {
     const removeToken = useCallback(() => {
         if (typeof document === "undefined") {
             return;
+        }
+
+        if (process.env.NODE_ENV === "development") {
+            console.debug("[AuthCookie] remove token from cookie");
         }
 
         document.cookie = `${AUTH_TOKEN_COOKIE}=; path=/; max-age=0; samesite=lax`;

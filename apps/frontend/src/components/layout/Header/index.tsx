@@ -33,6 +33,13 @@ export default function Header() {
     let ignore = false;
 
     const fetchUserRole = async () => {
+      if (process.env.NODE_ENV === "development") {
+        console.debug(
+          "[Header] fetching /auth/session with token:",
+          token ? `${token.slice(0, 8)}...` : null,
+        );
+      }
+
       try {
         const response = await fetch(`${getApiBaseUrl()}/auth/session`, {
           headers: {
@@ -41,6 +48,12 @@ export default function Header() {
         });
 
         if (!response.ok) {
+          if (process.env.NODE_ENV === "development") {
+            console.debug(
+              "[Header] /auth/session returned status",
+              response.status,
+            );
+          }
           throw new Error("Falha ao buscar sessão do usuário.");
         }
 
@@ -50,7 +63,10 @@ export default function Header() {
         if (!ignore) {
           setUserRole(normalizedRole);
         }
-      } catch {
+      } catch (error) {
+        if (process.env.NODE_ENV === "development") {
+          console.debug("[Header] error fetching session:", error);
+        }
         if (!ignore) {
           setUserRole(null);
         }

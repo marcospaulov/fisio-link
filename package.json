@@ -5,6 +5,9 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "docker-compose up"
+    "dev": "docker-compose up",
+    "backend:prisma:generate": "npm exec --workspace=apps/backend prisma generate -- --schema=prisma/schema.prisma",
+    "backend:install": "npm install --workspace=apps/backend",
+    "backend:lint": "npm run --workspace=apps/backend lint"
   }
 }

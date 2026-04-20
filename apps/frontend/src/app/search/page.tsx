@@ -13,7 +13,7 @@ import { useProfessionals } from "@/hooks/useProfessionals";
 type SortValue = "relevance" | "price" | "rating";
 
 const PRICE_MIN = 80;
-const PRICE_MAX = 450;
+const PRICE_MAX = 1000;
 
 function parsePrice(sessionPrice: string): number {
   const onlyDigits = sessionPrice.replace(/[^\d]/g, "");
@@ -102,7 +102,11 @@ function BuscaContent() {
 
   const onSpecialtyChange = (specialty: string) => {
     const params = new URLSearchParams(searchParams.toString());
-    params.set("especialidade", specialty);
+    if (specialty) {
+      params.set("especialidade", specialty);
+    } else {
+      params.delete("especialidade");
+    }
     router.replace(`${pathname}?${params.toString()}`);
   };
 

@@ -74,7 +74,7 @@ export const HEADER_NAV_ITEMS = {
     paciente: [
         { href: "/", label: "Início" },
         { href: "/search", label: "Busca" },
-        { href: "/dashboard", label: "Histórico" },
+        { href: "/historico", label: "Histórico" },
     ],
 } as const;
 

@@ -18,6 +18,11 @@ export function SpecialtyFilter({
         <div className="mb-6">
             <FilterLabel>{label}</FilterLabel>
             <div className="space-y-2">
+                <CheckboxItem
+                    label="Todas as Especialidades"
+                    checked={!selectedSpecialty}
+                    onChange={() => onSpecialtyChange("")}
+                />
                 {options.map((item) => (
                     <CheckboxItem
                         key={item}

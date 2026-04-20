@@ -36,6 +36,8 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
       title={modalContent.title}
       description={modalContent.description}
       size="sm"
+      closeOnOverlayClick={false}
+      closeOnEscape={false}
       contentClassName="space-y-6"
     >
       {isRegisterMode ? (

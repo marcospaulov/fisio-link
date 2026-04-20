@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import type { AuthResponse, LoginPayload, RegisterPayload } from "@/dtos";
-export { UserRole, isUserRole } from "@/dtos";
+import { UserRole, isUserRole, type AuthResponse, type LoginPayload, type RegisterPayload } from "@/dtos";
+export { UserRole, isUserRole };
 
 const AUTH_TOKEN_COOKIE = "fisiolink_auth_token";
+const AUTH_ROLE_COOKIE = "fisiolink_auth_role";
 const AUTH_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
 const AUTH_TOKEN_CHANGED_EVENT = "fisiolink-auth-token-changed";
 const BACKEND_CONNECTION_ERROR_MESSAGE = "Não foi possível conectar ao backend. Verifique se a API está online e tente novamente.";
@@ -94,6 +95,7 @@ async function getResponseErrorMessage(response: Response, fallbackMessage: stri
 
 export function useAuthCookie() {
     const [token, setTokenState] = useState<string | null>(null);
+    const [role, setRoleState] = useState<UserRole | null>(null);
 
     const readTokenFromCookies = useCallback(() => {
         const savedToken = parseCookie(AUTH_TOKEN_COOKIE);
@@ -106,9 +108,17 @@ export function useAuthCookie() {
         return savedToken;
     }, []);
 
+    const readRoleFromCookies = useCallback(() => {
+        const savedRole = parseCookie(AUTH_ROLE_COOKIE);
+        return isUserRole(savedRole) ? savedRole : null;
+    }, []);
+
     useEffect(() => {
+        // eslint-disable-next-line
         setTokenState(readTokenFromCookies());
-    }, [readTokenFromCookies]);
+        // eslint-disable-next-line
+        setRoleState(readRoleFromCookies());
+    }, [readTokenFromCookies, readRoleFromCookies]);
 
     useEffect(() => {
         if (typeof window === "undefined") {
@@ -119,6 +129,7 @@ export function useAuthCookie() {
             const customEvent = event as CustomEvent<{ token: string | null }>;
             const nextToken = customEvent.detail?.token ?? readTokenFromCookies();
             setTokenState(nextToken);
+            setRoleState(readRoleFromCookies());
         };
 
         window.addEventListener(AUTH_TOKEN_CHANGED_EVENT, handleTokenChanged as EventListener);
@@ -126,7 +137,7 @@ export function useAuthCookie() {
         return () => {
             window.removeEventListener(AUTH_TOKEN_CHANGED_EVENT, handleTokenChanged as EventListener);
         };
-    }, [readTokenFromCookies]);
+    }, [readTokenFromCookies, readRoleFromCookies]);
 
     const notifyTokenChanged = useCallback((nextToken: string | null) => {
         if (typeof window === "undefined") {
@@ -142,11 +153,13 @@ export function useAuthCookie() {
 
     const validateTokenInCookies = useCallback(() => {
         const savedToken = readTokenFromCookies();
+        const savedRole = readRoleFromCookies();
         setTokenState(savedToken);
+        setRoleState(savedRole);
         return Boolean(savedToken);
-    }, [readTokenFromCookies]);
+    }, [readTokenFromCookies, readRoleFromCookies]);
 
-    const setToken = useCallback((newToken: string, maxAgeInSeconds = AUTH_COOKIE_MAX_AGE_SECONDS) => {
+    const setToken = useCallback((newToken: string, newRole?: UserRole | null, maxAgeInSeconds = AUTH_COOKIE_MAX_AGE_SECONDS) => {
         if (typeof document === "undefined") {
             return;
         }
@@ -160,6 +173,12 @@ export function useAuthCookie() {
 
         document.cookie = `${AUTH_TOKEN_COOKIE}=${encodeURIComponent(newToken)}; path=/; max-age=${maxAgeInSeconds}; samesite=lax`;
         setTokenState(newToken);
+
+        if (newRole) {
+            document.cookie = `${AUTH_ROLE_COOKIE}=${encodeURIComponent(newRole)}; path=/; max-age=${maxAgeInSeconds}; samesite=lax`;
+            setRoleState(newRole);
+        }
+
         notifyTokenChanged(newToken);
     }, [notifyTokenChanged]);
 
@@ -173,7 +192,9 @@ export function useAuthCookie() {
         }
 
         document.cookie = `${AUTH_TOKEN_COOKIE}=; path=/; max-age=0; samesite=lax`;
+        document.cookie = `${AUTH_ROLE_COOKIE}=; path=/; max-age=0; samesite=lax`;
         setTokenState(null);
+        setRoleState(null);
         notifyTokenChanged(null);
     }, [notifyTokenChanged]);
 
@@ -203,7 +224,7 @@ export function useAuthCookie() {
                 throw new Error("Resposta de login sem token.");
             }
 
-            setToken(data.token);
+            setToken(data.token, data.role);
             return data;
         },
         [setToken],
@@ -235,7 +256,7 @@ export function useAuthCookie() {
                 throw new Error("Resposta de cadastro sem token.");
             }
 
-            setToken(data.token);
+            setToken(data.token, data.role);
             return data;
         },
         [setToken],
@@ -245,6 +266,7 @@ export function useAuthCookie() {
 
     return {
         token,
+        role,
         hasToken,
         validateTokenInCookies,
         login,

@@ -30,12 +30,20 @@ export const BUSCA_CONTENT = {
     title: "Filtros",
     specialty: {
       label: "Especialidade",
-      options: ["Traumato-Ortopedia", "Fisioterapia Esportiva", "RPG", "Geriatria"],
+      options: [
+        "Traumato-Ortopedia",
+        "Neurofuncional",
+        "Respiratória",
+        "Geriatria",
+        "Pediatria",
+        "Esportiva",
+        "Outra",
+      ],
     },
     price: {
       label: "Preço por Sessão",
       min: "R$ 80",
-      max: "R$ 450+",
+      max: "R$ 1000+",
     },
     distance: {
       label: "Distância Máxima",
@@ -48,7 +56,7 @@ export const BUSCA_CONTENT = {
     },
     cep: {
       label: "CEP ou Endereço",
-      placeholder: "Ex: 01310-100",
+      placeholder: "Ex: 01310100",
     },
     clearButton: "Limpar Filtros",
   },

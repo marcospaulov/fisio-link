@@ -55,7 +55,7 @@ export function SearchFilters({
                     minLabel={filters.price.min}
                     maxLabel={filters.price.max}
                     minValue={80}
-                    maxValue={450}
+                    maxValue={1000}
                     value={maxPrice}
                     onChange={onMaxPriceChange}
                 />

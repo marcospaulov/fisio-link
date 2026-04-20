@@ -116,7 +116,6 @@ export function useAuthCookie() {
     useEffect(() => {
         // eslint-disable-next-line
         setTokenState(readTokenFromCookies());
-        // eslint-disable-next-line
         setRoleState(readRoleFromCookies());
     }, [readTokenFromCookies, readRoleFromCookies]);
 

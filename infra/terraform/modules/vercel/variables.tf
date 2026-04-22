@@ -15,12 +15,6 @@ variable "environment" {
   default     = "production"
 }
 
-variable "github_repo" {
-  description = "Repositório GitHub no formato 'owner/repo' (ex: bhenriq9/fisiolink)"
-  type        = string
-  default     = "bhenriq9/fisiolink"
-}
-
 variable "database_url" {
   description = "Connection string do banco de dados PostgreSQL"
   type        = string

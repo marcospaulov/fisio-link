@@ -2,23 +2,18 @@
 # Módulo: Vercel
 # Provisiona os projetos backend e frontend no Vercel
 # com suas respectivas variáveis de ambiente
+# Nota: o git_repository é omitido intencionalmente.
+# O deploy já é gerenciado via Vercel CLI no GitHub Actions.
+# A integração GitHub pode ser vinculada manualmente no dashboard.
 # ============================================================
 
 # --- Projeto Backend (NestJS) ---
 resource "vercel_project" "backend" {
   name      = "${var.project_name}-backend"
   team_id   = var.team_id
-  framework = "nextjs" # Vercel usa nextjs framework mesmo para NestJS serverless
+  framework = "nextjs"
 
-  git_repository = {
-    type = "github"
-    repo = var.github_repo
-  }
-
-  root_directory        = "apps/backend"
-  install_command       = "npm ci"
-  build_command         = "npm run build -w backend"
-  output_directory      = "apps/backend/dist"
+  root_directory             = "apps/backend"
   serverless_function_region = "gru1" # São Paulo
 }
 
@@ -28,14 +23,7 @@ resource "vercel_project" "frontend" {
   team_id   = var.team_id
   framework = "nextjs"
 
-  git_repository = {
-    type = "github"
-    repo = var.github_repo
-  }
-
-  root_directory  = "apps/frontend"
-  install_command = "npm ci"
-  build_command   = "npm run build -w frontend"
+  root_directory             = "apps/frontend"
   serverless_function_region = "gru1" # São Paulo
 }
 

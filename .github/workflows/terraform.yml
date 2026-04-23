@@ -29,7 +29,7 @@ jobs:
     # =========================================================================
     env:
       # --- Vercel ---
-      TF_VAR_vercel_api_token: ${{ secrets.VERCEL_API_TOKEN }}
+      TF_VAR_vercel_api_token: ${{ secrets.VERCEL_TOKEN }}
       TF_VAR_vercel_team_id: ${{ vars.VERCEL_TEAM_ID }} # Pode ficar em branco (string vazia) para uso de conta pessoal
 
       # --- Supabase ---

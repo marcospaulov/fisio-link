@@ -28,7 +28,7 @@ jobs:
         working-directory: infra/terraform
     env:
       # --- Vercel ---
-      TF_VAR_vercel_api_token: ${{ secrets.VERCEL_API_TOKEN }}
+      TF_VAR_vercel_api_token: ${{ secrets.VERCEL_TOKEN }}
       TF_VAR_vercel_team_id: ${{ vars.VERCEL_ORG_ID }} # String vazia para conta pessoal
       # --- Supabase ---
       TF_VAR_supabase_access_token: ${{ secrets.SUPABASE_ACCESS_TOKEN }}

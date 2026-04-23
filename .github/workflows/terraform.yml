@@ -4,11 +4,13 @@ on:
   push:
     branches:
       - main
+      - developer
     paths:
       - 'infra/terraform/**'
   pull_request:
     branches:
       - main
+      - developer
     paths:
       - 'infra/terraform/**'
   workflow_dispatch: # Permite executar manualmente pelo painel do GitHub

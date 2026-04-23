@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - developer
+  workflow_dispatch: # Permite executar manualmente pelo painel do GitHub
 # Define variáveis de ambiente globais para o workflow
 env:
   NODE_VERSION: '22' # Versão LTS atual compatível com Prisma 7.6.0+
@@ -26,13 +27,20 @@ jobs:
       run:
         working-directory: infra/terraform
     env:
-      TF_VAR_vercel_api_token: ${{ secrets.TF_VAR_VERCEL_API_TOKEN }}
-      TF_VAR_vercel_team_id: ${{ secrets.TF_VAR_VERCEL_TEAM_ID }}
-      TF_VAR_supabase_access_token: ${{ secrets.TF_VAR_SUPABASE_ACCESS_TOKEN }}
-      TF_VAR_supabase_organization_id: ${{ secrets.TF_VAR_SUPABASE_ORGANIZATION_ID }}
-      TF_VAR_supabase_db_password: ${{ secrets.TF_VAR_SUPABASE_DB_PASSWORD }}
-      TF_VAR_clerk_publishable_key: ${{ secrets.TF_VAR_CLERK_PUBLISHABLE_KEY }}
-      TF_VAR_clerk_secret_key: ${{ secrets.TF_VAR_CLERK_SECRET_KEY }}
+      # --- Vercel ---
+      TF_VAR_vercel_api_token: ${{ secrets.VERCEL_API_TOKEN }}
+      TF_VAR_vercel_team_id: ${{ vars.VERCEL_ORG_ID }} # String vazia para conta pessoal
+      # --- Supabase ---
+      TF_VAR_supabase_access_token: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      TF_VAR_supabase_organization_id: ${{ secrets.SUPABASE_ORGANIZATION_ID }}
+      TF_VAR_supabase_db_password: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      TF_VAR_supabase_region: ${{ vars.SUPABASE_REGION || 'sa-east-1' }}
+      # --- Aplicação ---
+      TF_VAR_project_name: ${{ vars.PROJECT_NAME || 'fisiolink' }}
+      TF_VAR_environment: ${{ vars.ENVIRONMENT || 'production' }}
+      # --- Auth (Clerk) ---
+      TF_VAR_clerk_publishable_key: ${{ secrets.CLERK_PUBLISHABLE_KEY }}
+      TF_VAR_clerk_secret_key: ${{ secrets.CLERK_SECRET_KEY }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4

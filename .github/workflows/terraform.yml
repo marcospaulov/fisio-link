@@ -1,19 +1,11 @@
-name: "Terraform Infrastructure Deployment"
+name: "[DESATIVADO] Terraform Infrastructure Deployment"
+# ⚠️  WORKFLOW DESATIVADO
+# Este arquivo foi consolidado no deploy.yml como job 'terraform'.
+# Mantido aqui apenas como referência histórica.
+# Para executar o Terraform manualmente, use o workflow_dispatch do deploy.yml.
 
 on:
-  push:
-    branches:
-      - main
-      - developer
-    paths:
-      - 'infra/terraform/**'
-  pull_request:
-    branches:
-      - main
-      - developer
-    paths:
-      - 'infra/terraform/**'
-  workflow_dispatch: # Permite executar manualmente pelo painel do GitHub
+  workflow_dispatch: # Apenas execução manual (para uso emergencial)
 
 jobs:
   terraform:

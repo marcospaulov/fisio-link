@@ -109,8 +109,9 @@ export class AuthService {
       userId: clerkUser.id,
     });
 
-    const tokenResponse: Token = await this.clerkClient.sessions.getToken(
+    const tokenResponse: Token = await (this.clerkClient.sessions as any).getToken(
       session.id,
+      { expiresInSeconds: 86400 },
     );
     const token = tokenResponse.jwt;
 
@@ -149,8 +150,9 @@ export class AuthService {
       userId: clerkUser.id,
     });
 
-    const tokenResponse: Token = await this.clerkClient.sessions.getToken(
+    const tokenResponse: Token = await (this.clerkClient.sessions as any).getToken(
       session.id,
+      { expiresInSeconds: 86400 },
     );
     const token = tokenResponse.jwt;
 
@@ -387,7 +389,7 @@ export class AuthService {
   /**
    * Permite buscar os dados do usuário logado diretamente do banco local.
    */
-  async getLoggedUser(clerkId: string): Promise<Usuario | null> {
+  async getLoggedUser(clerkId: string) {
     return await this.prisma.usuario.findUnique({
       where: { clerkId },
       include: {

@@ -65,9 +65,9 @@ export class DashboardService {
   ) { }
 
   async getDashboardData(clerkId: string) {
-    const user = await this.authService.getLoggedUser(clerkId);
-    const name = user?.nome ?? 'Profissional';
-    const firstName = name.split(' ')[0] || name;
+    const user = await this.authService.getRawUser(clerkId);
+    const name: string = user?.nome ?? 'Profissional';
+    const firstName: string = name.split(' ')[0] ?? name;
     const startOfToday = new Date();
     startOfToday.setHours(0, 0, 0, 0);
 

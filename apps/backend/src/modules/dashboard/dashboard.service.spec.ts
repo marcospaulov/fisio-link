@@ -9,12 +9,12 @@ describe('DashboardService', () => {
   let prisma: PrismaMock;
 
   const authServiceMock = {
-    getLoggedUser: jest.fn(),
+    getRawUser: jest.fn(),
   };
 
   beforeEach(async () => {
     prisma = makePrismaMock();
-    authServiceMock.getLoggedUser.mockReset();
+    authServiceMock.getRawUser.mockReset();
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -28,10 +28,12 @@ describe('DashboardService', () => {
   });
 
   it('deve montar timeline e solicitações pendentes para fisioterapeuta', async () => {
-    authServiceMock.getLoggedUser.mockResolvedValue({
+    authServiceMock.getRawUser.mockResolvedValue({
       nome: 'Dra. Ana Silva',
       role: 'FISIOTERAPEUTA',
       fisioterapeuta: { idFisioterapeuta: 9 },
+      paciente: null,
+      endereco: null,
     });
 
     (prisma.agendamento.findMany as jest.Mock)
@@ -93,11 +95,12 @@ describe('DashboardService', () => {
   });
 
   it('deve montar timeline do paciente e não buscar solicitações pendentes', async () => {
-    authServiceMock.getLoggedUser.mockResolvedValue({
+    authServiceMock.getRawUser.mockResolvedValue({
       nome: 'João Paciente',
       role: 'PACIENTE',
       paciente: { idPaciente: 5 },
       fisioterapeuta: null,
+      endereco: null,
     });
     (prisma.agendamento.findMany as jest.Mock).mockResolvedValueOnce([
       {

@@ -389,6 +389,21 @@ export class AuthService {
   }
 
   /**
+   * Retorna o objeto bruto do Prisma para uso interno (ex: dashboard).
+   * Inclui as relações fisioterapeuta, paciente e endereco.
+   */
+  async getRawUser(clerkId: string) {
+    return await this.prisma.usuario.findUnique({
+      where: { clerkId },
+      include: {
+        fisioterapeuta: true,
+        paciente: true,
+        endereco: true,
+      },
+    });
+  }
+
+  /**
    * Permite buscar os dados do usuário logado diretamente do banco local.
    * Retorna um objeto normalizado com os campos esperados pelo frontend.
    */

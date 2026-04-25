@@ -45,15 +45,11 @@ Agendamento Inteligente
 
 Gateway de Pagamento e Split
 
-### RFN-001 Cadastro e Validação de Perfil (Fisioterapeuta)
+### RFN-001 Cadastro (Fisioterapeuta)
 
-- O sistema deve permitir que o profissional crie um perfil detalhado (foto, biografia, especialidades, raio de atendimento em km e valor da sessão). O perfil só ficará público após a validação automatizada ou manual do registro no CREFITO.
+- O sistema deve permitir que o profissional crie um perfil detalhado (biografia, especialidades, raio de atendimento em km e valor da sessão).
 
 Critérios de Aceitação:
-
-- O fisioterapeuta deve conseguir anexar uma foto do seu registro profissional.
-
-- O sistema deve bloquear a publicação do perfil caso o status da verificação seja "Pendente" ou "Rejeitado".
 
 - O profissional deve poder definir os horários e dias da semana em que está disponível para atendimentos.
 
@@ -67,8 +63,6 @@ Critérios de Aceitação:
 
 - O paciente deve conseguir selecionar um horário livre na agenda do profissional escolhido e enviar uma solicitação.
 
-- O profissional deve receber uma notificação (push/email) para aceitar ou recusar a solicitação em até 2 horas.
-
 ## Requisitos Não Funcionais
 
 Segurança e Privacidade de Dados
@@ -80,8 +74,6 @@ Disponibilidade
 ### RNF-001 - Segurança e Conformidade (LGPD)
 
 O sistema lidará com dados sensíveis de saúde e informações pessoais de pacientes. Toda a arquitetura de dados deve estar em conformidade estrita com a LGPD (Lei Geral de Proteção de Dados).
-
-Os dados de saúde (motivo da consulta, histórico) devem ser criptografados em repouso e em trânsito (TLS 1.2+).
 
 O sistema deve possuir logs de auditoria para rastrear quem acessou quais informações e quando.
 
@@ -95,11 +87,7 @@ O tempo de carregamento da lista de profissionais após uma busca por CEP não d
 
 Liquidez do Marketplace (Match Rate): Porcentagem de buscas feitas por pacientes que resultam em um agendamento confirmado.
 
-Gross Merchandise Volume (GMV): Valor financeiro total transacionado através da plataforma.
-
 Taxa de Retenção/Recorrência: Porcentagem de pacientes que agendam a segunda sessão com o mesmo fisioterapeuta.
-
-Customer Acquisition Cost (CAC): Custo para atrair um novo paciente e um novo fisioterapeuta.
 
 Tempo Médio de Ociosidade: Redução no percentual de horários vagos na agenda dos profissionais ativos na plataforma.
 
@@ -113,26 +101,18 @@ Restrições: A plataforma não fará intermediação de equipamentos de grande 
 
 ### Versão 1 (MVP - "Conectar e Agendar")
 
-Cadastro de profissionais com aprovação manual.
+Cadastro de profissionais e pacientes.
+
+### Versão 2 (Busca)
 
 Busca por especialidade e região.
 
-Agendamento de sessões com confirmação via WhatsApp integrado (sem pagamento via plataforma, acerto feito diretamente entre as partes).
-
 Perfil básico de avaliação (1 a 5 estrelas).
 
-### Versão 2 (Retenção e Monetização)
+### Versão 3 (Agendamento, IA e Terraform)
 
-Gateway de pagamento integrado in-app (cartão de crédito/Pix) com retenção da taxa (take rate) da plataforma e split automático para o profissional.
+Sistema de agendamento.
 
-Venda de pacotes de sessões recorrentes (ex: 10 sessões com desconto).
+Integração com a IA.
 
-Gestão de calendário avançada (sincronização com Google Calendar).
-
-### Versão 3 (Ecossistema de Saúde)
-
-Prontuário eletrônico básico integrado, onde o profissional pode registrar a evolução do paciente.
-
-Chat in-app seguro para comunicação entre paciente e fisioterapeuta.
-
-Roteirização inteligente (integração com Google Maps/Waze) sugerindo a melhor ordem de atendimento baseada no trânsito.
+Terraform.

@@ -111,7 +111,6 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
             return;
         }
 
-        // eslint-disable-next-line react-hooks/set-state-in-effect
         setForm({
             name: profile.name || "",
             email: profile.email || "",

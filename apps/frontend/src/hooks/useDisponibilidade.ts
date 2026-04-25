@@ -76,13 +76,13 @@ export function useDisponibilidade() {
         } finally {
             setIsLoading(false);
         }
-    }, [token]);
+    }, [isInitializing, showToast, token]);
 
     const addDisponibilidade = async (payload: CreateDisponibilidadePayload) => {
         if (!token) {
             const hasCookie = typeof document !== "undefined" && document.cookie.includes("fisiolink_auth_token");
             console.error("[useDisponibilidade] addDisponibilidade failed: No token in state.", { hasCookie });
-            
+
             const msg = "Sessão expirada ou não autenticado. Por favor, faça login novamente.";
             showToast(msg, "error");
             throw new Error(msg);

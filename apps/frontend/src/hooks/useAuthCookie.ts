@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
 
 import { UserRole, isUserRole, type AuthResponse, type LoginPayload, type RegisterPayload } from "@/dtos";
 import { getApiBaseUrl, isTokenExpired } from "@/utils/api";
@@ -28,6 +28,39 @@ function parseCookie(name: string): string | null {
     }
 
     return null;
+}
+
+function subscribeToAuthStore(onStoreChange: () => void) {
+    if (typeof window === "undefined") {
+        return () => undefined;
+    }
+
+    const handleStoreChange = () => {
+        onStoreChange();
+    };
+
+    window.addEventListener(AUTH_TOKEN_CHANGED_EVENT, handleStoreChange);
+
+    return () => {
+        window.removeEventListener(AUTH_TOKEN_CHANGED_EVENT, handleStoreChange);
+    };
+}
+
+function getTokenSnapshot() {
+    return parseCookie(AUTH_TOKEN_COOKIE);
+}
+
+function getRoleSnapshot() {
+    const savedRole = parseCookie(AUTH_ROLE_COOKIE);
+    return isUserRole(savedRole) ? savedRole : null;
+}
+
+function getHydrationSnapshot() {
+    return true;
+}
+
+function getServerHydrationSnapshot() {
+    return false;
 }
 
 
@@ -93,12 +126,8 @@ async function getResponseErrorMessage(response: Response, fallbackMessage: stri
 }
 
 export function useAuthCookie() {
-    const [token, setTokenState] = useState<string | null>(null);
-    const [role, setRoleState] = useState<UserRole | null>(null);
-    const [isInitializing, setIsInitializing] = useState(true);
-
     const readTokenFromCookies = useCallback(() => {
-        const savedToken = parseCookie(AUTH_TOKEN_COOKIE);
+        const savedToken = getTokenSnapshot();
         if (process.env.NODE_ENV === "development") {
             console.debug(
                 "[AuthCookie] reading cookie:",
@@ -109,46 +138,16 @@ export function useAuthCookie() {
     }, []);
 
     const readRoleFromCookies = useCallback(() => {
-        const savedRole = parseCookie(AUTH_ROLE_COOKIE);
-        return isUserRole(savedRole) ? savedRole : null;
+        return getRoleSnapshot();
     }, []);
-
-    useEffect(() => {
-        const savedToken = readTokenFromCookies();
-        if (savedToken !== token) {
-            if (process.env.NODE_ENV === "development") {
-                console.debug("[AuthCookie] syncing token state with cookie", {
-                    cookieExists: Boolean(savedToken),
-                    stateExists: Boolean(token)
-                });
-            }
-            setTokenState(savedToken);
-        }
-        const savedRole = readRoleFromCookies();
-        if (savedRole !== role) {
-            setRoleState(savedRole);
-        }
-        setIsInitializing(false);
-    }, [readTokenFromCookies, readRoleFromCookies, token, role]);
-
-    useEffect(() => {
-        if (typeof window === "undefined") {
-            return;
-        }
-
-        const handleTokenChanged = (event: Event) => {
-            const customEvent = event as CustomEvent<{ token: string | null }>;
-            const nextToken = customEvent.detail?.token ?? readTokenFromCookies();
-            setTokenState(nextToken);
-            setRoleState(readRoleFromCookies());
-        };
-
-        window.addEventListener(AUTH_TOKEN_CHANGED_EVENT, handleTokenChanged as EventListener);
-
-        return () => {
-            window.removeEventListener(AUTH_TOKEN_CHANGED_EVENT, handleTokenChanged as EventListener);
-        };
-    }, [readTokenFromCookies, readRoleFromCookies]);
+    const token = useSyncExternalStore(subscribeToAuthStore, getTokenSnapshot, () => null);
+    const role = useSyncExternalStore(subscribeToAuthStore, getRoleSnapshot, () => null);
+    const isHydrated = useSyncExternalStore(
+        subscribeToAuthStore,
+        getHydrationSnapshot,
+        getServerHydrationSnapshot,
+    );
+    const isInitializing = !isHydrated;
 
     const notifyTokenChanged = useCallback((nextToken: string | null) => {
         if (typeof window === "undefined") {
@@ -177,11 +176,9 @@ export function useAuthCookie() {
         }
 
         document.cookie = `${AUTH_TOKEN_COOKIE}=${encodeURIComponent(newToken)}; path=/; max-age=${maxAgeInSeconds}; samesite=lax`;
-        setTokenState(newToken);
 
         if (newRole) {
             document.cookie = `${AUTH_ROLE_COOKIE}=${encodeURIComponent(newRole)}; path=/; max-age=${maxAgeInSeconds}; samesite=lax`;
-            setRoleState(newRole);
         }
 
         notifyTokenChanged(newToken);
@@ -198,8 +195,6 @@ export function useAuthCookie() {
 
         document.cookie = `${AUTH_TOKEN_COOKIE}=; path=/; max-age=0; samesite=lax`;
         document.cookie = `${AUTH_ROLE_COOKIE}=; path=/; max-age=0; samesite=lax`;
-        setTokenState(null);
-        setRoleState(null);
         notifyTokenChanged(null);
     }, [notifyTokenChanged]);
 
@@ -218,16 +213,18 @@ export function useAuthCookie() {
             if (process.env.NODE_ENV === "development") {
                 console.warn("[AuthCookie] token cookie MISSING but state exists, clearing state...");
             }
-            setTokenState(null);
-            setRoleState(null);
+            notifyTokenChanged(null);
             return false;
         }
 
         const savedRole = readRoleFromCookies();
-        setTokenState(savedToken);
-        setRoleState(savedRole);
+
+        if (savedToken !== token || savedRole !== role) {
+            notifyTokenChanged(savedToken);
+        }
+
         return Boolean(savedToken);
-    }, [readTokenFromCookies, readRoleFromCookies, removeToken, token]);
+    }, [notifyTokenChanged, readRoleFromCookies, readTokenFromCookies, removeToken, role, token]);
 
     const login = useCallback(
         async (payload: LoginPayload): Promise<AuthResponse> => {

@@ -115,7 +115,7 @@ export function useSettingsProfile() {
         } finally {
             setIsLoading(false);
         }
-    }, [hasToken, token]);
+    }, [hasToken, isInitializing, token]);
 
     useEffect(() => {
         validateTokenInCookies();

@@ -93,7 +93,6 @@ export default function DashboardPatientsPage() {
         if (isAuthInitializing) return;
 
         if (role !== "FISIOTERAPEUTA") {
-            setIsLoading(false);
             return;
         }
 
@@ -124,8 +123,9 @@ export default function DashboardPatientsPage() {
     }, [fetchAgendamentos, role, isAuthInitializing]);
 
     const patients = useMemo(() => buildPatientsFromAppointments(appointments), [appointments]);
+    const isPageLoading = isAuthInitializing || (role === "FISIOTERAPEUTA" && isLoading);
 
-    if (isLoading || isAuthInitializing) {
+    if (isPageLoading) {
         return (
             <div className="bg-neutral-canvas border border-neutral-border rounded-xl p-6 flex items-center gap-3 text-neutral-text-muted">
                 <Loader2 className="w-5 h-5 animate-spin" />
@@ -172,51 +172,51 @@ export default function DashboardPatientsPage() {
                             const whatsappUrl = getWhatsAppUrl(patient.telefone);
 
                             return (
-                        <article
-                            key={patient.idPaciente}
-                            className="bg-neutral-canvas border border-neutral-border rounded-xl p-5 shadow-sm"
-                        >
-                            <h2 className="text-base font-bold text-neutral-text-strong">{patient.nome}</h2>
+                                <article
+                                    key={patient.idPaciente}
+                                    className="bg-neutral-canvas border border-neutral-border rounded-xl p-5 shadow-sm"
+                                >
+                                    <h2 className="text-base font-bold text-neutral-text-strong">{patient.nome}</h2>
 
-                            <div className="mt-3 space-y-2 text-sm text-neutral-text-muted">
-                                <p className="flex items-center gap-2">
-                                    <Mail className="w-4 h-4" />
-                                    <span>{patient.email}</span>
-                                </p>
-                                <p className="flex items-center gap-2">
-                                    <Phone className="w-4 h-4" />
-                                    <span>{patient.telefone}</span>
-                                </p>
-                                <p className="flex items-center gap-2">
-                                    <CalendarCheck2 className="w-4 h-4" />
-                                    <span>
-                                        {patient.sessoesConcluidas} sessão(ões) concluída(s) · última em {formatDate(patient.ultimaConsulta)}
-                                    </span>
-                                </p>
-                            </div>
+                                    <div className="mt-3 space-y-2 text-sm text-neutral-text-muted">
+                                        <p className="flex items-center gap-2">
+                                            <Mail className="w-4 h-4" />
+                                            <span>{patient.email}</span>
+                                        </p>
+                                        <p className="flex items-center gap-2">
+                                            <Phone className="w-4 h-4" />
+                                            <span>{patient.telefone}</span>
+                                        </p>
+                                        <p className="flex items-center gap-2">
+                                            <CalendarCheck2 className="w-4 h-4" />
+                                            <span>
+                                                {patient.sessoesConcluidas} sessão(ões) concluída(s) · última em {formatDate(patient.ultimaConsulta)}
+                                            </span>
+                                        </p>
+                                    </div>
 
-                            <div className="mt-4">
-                                {whatsappUrl ? (
-                                    <a
-                                        href={whatsappUrl}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-status-success hover:bg-[#20bd5c] text-white text-sm font-bold transition-colors"
-                                    >
-                                        <MessageCircle className="w-4 h-4" />
-                                        WhatsApp
-                                    </a>
-                                ) : (
-                                    <button
-                                        disabled
-                                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-status-success text-white text-sm font-bold opacity-60 cursor-not-allowed"
-                                    >
-                                        <MessageCircle className="w-4 h-4" />
-                                        WhatsApp
-                                    </button>
-                                )}
-                            </div>
-                        </article>
+                                    <div className="mt-4">
+                                        {whatsappUrl ? (
+                                            <a
+                                                href={whatsappUrl}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-status-success hover:bg-[#20bd5c] text-white text-sm font-bold transition-colors"
+                                            >
+                                                <MessageCircle className="w-4 h-4" />
+                                                WhatsApp
+                                            </a>
+                                        ) : (
+                                            <button
+                                                disabled
+                                                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-status-success text-white text-sm font-bold opacity-60 cursor-not-allowed"
+                                            >
+                                                <MessageCircle className="w-4 h-4" />
+                                                WhatsApp
+                                            </button>
+                                        )}
+                                    </div>
+                                </article>
                             );
                         })()
                     ))}

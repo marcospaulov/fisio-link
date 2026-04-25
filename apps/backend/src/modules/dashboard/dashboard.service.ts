@@ -80,6 +80,8 @@ export class DashboardService {
       timeLabel: string;
       patientName: string;
       details: string;
+      location?: string;
+      patientPhone?: string;
       isCurrent: boolean;
     }> = [];
 
@@ -99,6 +101,7 @@ export class DashboardService {
               usuario: {
                 select: {
                   nome: true,
+                  telefone: true,
                   endereco: {
                     select: {
                       rua: true,
@@ -125,6 +128,7 @@ export class DashboardService {
         patientName: appointment.paciente?.usuario?.nome ?? 'Paciente',
         details: appointment.observacoes?.trim() || 'Sessão confirmada',
         location: formatAddress(appointment.paciente?.usuario?.endereco),
+        patientPhone: appointment.paciente?.usuario?.telefone ?? undefined,
         isCurrent: isAppointmentCurrent(appointment.dataHora),
       }));
     } else if (user?.role === 'PACIENTE' && user.paciente) {

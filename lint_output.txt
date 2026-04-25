@@ -1,0 +1,80 @@
+
+> frontend@0.1.0 lint
+> eslint
+
+
+/home/marcspc/www/fisiolink/apps/frontend/src/components/agendamentos/organisms/AppointmentsList.tsx
+  25:9  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/marcspc/www/fisiolink/apps/frontend/src/components/agendamentos/organisms/AppointmentsList.tsx:25:9
+  23 |
+  24 |     useEffect(() => {
+> 25 |         loadAppointments();
+     |         ^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  26 |     }, [role]);
+  27 |
+  28 |     const handleAction = async (id: number, status: "CONFIRMADO" | "CANCELADO") => {  react-hooks/set-state-in-effect
+  26:8  warning  React Hook useEffect has a missing dependency: 'loadAppointments'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               react-hooks/exhaustive-deps
+
+/home/marcspc/www/fisiolink/apps/frontend/src/components/agendamentos/organisms/BookingFlow.tsx
+  38:17  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/marcspc/www/fisiolink/apps/frontend/src/components/agendamentos/organisms/BookingFlow.tsx:38:17
+  36 |             const isSessionValid = validateTokenInCookies();
+  37 |             if (!isSessionValid) {
+> 38 |                 setStep("error");
+     |                 ^^^^^^^ Avoid calling setState() directly within an effect
+  39 |             }
+  40 |         }
+  41 |     }, [isOpen, validateTokenInCookies]);  react-hooks/set-state-in-effect
+  50:18  warning  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+
+/home/marcspc/www/fisiolink/apps/frontend/src/components/dashboard/organisms/DisponibilidadeManager.tsx
+  31:18  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/marcspc/www/fisiolink/apps/frontend/src/components/perfil/organisms/ProfileBookingCard.tsx
+  12:10  warning  'parse' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+  13:10  warning  'ptBR' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+  67:17  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/marcspc/www/fisiolink/apps/frontend/src/components/perfil/organisms/ProfileBookingCard.tsx:67:17
+  65 |             const currentSlotIsValid = filteredTimeSlots.some(s => s.id === selectedSlotId);
+  66 |             if (!currentSlotIsValid) {
+> 67 |                 setSelectedSlotId(filteredTimeSlots[0].id);
+     |                 ^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  68 |             }
+  69 |         } else {
+  70 |             setSelectedSlotId(null);  react-hooks/set-state-in-effect
+
+/home/marcspc/www/fisiolink/apps/frontend/src/utils/api.ts
+  137:50  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  200:55  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  216:18  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 11 problems (6 errors, 5 warnings)
+
+npm error Lifecycle script `lint` failed with error:
+npm error code 1
+npm error path /home/marcspc/www/fisiolink/apps/frontend
+npm error workspace frontend@0.1.0
+npm error location /home/marcspc/www/fisiolink/apps/frontend
+npm error command failed
+npm error command sh -c eslint

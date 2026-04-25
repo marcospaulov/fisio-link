@@ -20,4 +20,5 @@ apps/frontend/node_modules
 *.tfvars
 !*.tfvars.example
 .terraform.lock.hcl
-infra/terraform/tfplan
+infra/terraform/tfplan
+a.txt

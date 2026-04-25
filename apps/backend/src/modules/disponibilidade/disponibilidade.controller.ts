@@ -35,6 +35,16 @@ export class DisponibilidadeController {
     return await this.disponibilidadeService.findMe(req.user.clerkId);
   }
 
+  /** GET /disponibilidade/profissional/:idFisioterapeuta — grade pública do fisio para agendamento */
+  @Get('profissional/:idFisioterapeuta')
+  async findByProfessional(
+    @Param('idFisioterapeuta', ParseIntPipe) idFisioterapeuta: number,
+  ) {
+    return await this.disponibilidadeService.findByFisioterapeuta(
+      idFisioterapeuta,
+    );
+  }
+
   /** DELETE /disponibilidade/:id — remove um slot */
   @Delete(':id')
   async remove(

@@ -29,7 +29,7 @@ export class DashboardService {
   constructor(
     private readonly authService: AuthService,
     private readonly prisma: PrismaService,
-  ) { }
+  ) {}
 
   async getDashboardData(clerkId: string) {
     const user = await this.authService.getLoggedUser(clerkId);
@@ -38,25 +38,25 @@ export class DashboardService {
     const pendingRequests =
       user?.role === 'FISIOTERAPEUTA' && user.fisioterapeuta
         ? await this.prisma.agendamento.findMany({
-          where: {
-            idFisioterapeuta: user.fisioterapeuta.idFisioterapeuta,
-            status: 'PENDENTE',
-          },
-          include: {
-            paciente: {
-              include: {
-                usuario: {
-                  select: {
-                    nome: true,
+            where: {
+              idFisioterapeuta: user.fisioterapeuta.idFisioterapeuta,
+              status: 'PENDENTE',
+            },
+            include: {
+              paciente: {
+                include: {
+                  usuario: {
+                    select: {
+                      nome: true,
+                    },
                   },
                 },
               },
             },
-          },
-          orderBy: {
-            dataHora: 'asc',
-          },
-        })
+            orderBy: {
+              dataHora: 'asc',
+            },
+          })
         : [];
 
     return {

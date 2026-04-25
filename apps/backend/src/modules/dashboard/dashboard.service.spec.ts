@@ -43,15 +43,18 @@ describe('DashboardService', () => {
         ]);
 
         const result = await service.getDashboardData('clerk_fisio');
+        const findManyCalls = (prisma.agendamento.findMany as jest.Mock).mock.calls;
 
-        expect(prisma.agendamento.findMany).toHaveBeenCalledWith(
-            expect.objectContaining({
-                where: {
-                    idFisioterapeuta: 9,
-                    status: 'PENDENTE',
-                },
-            }),
-        );
+        expect(findManyCalls).toEqual([
+            [
+                expect.objectContaining({
+                    where: {
+                        idFisioterapeuta: 9,
+                        status: 'PENDENTE',
+                    },
+                }),
+            ],
+        ]);
         expect(result.pendingRequests).toEqual([
             expect.objectContaining({
                 id: '42',
@@ -70,8 +73,9 @@ describe('DashboardService', () => {
         });
 
         const result = await service.getDashboardData('clerk_paciente');
+        const findManyCalls = (prisma.agendamento.findMany as jest.Mock).mock.calls;
 
-        expect(prisma.agendamento.findMany).not.toHaveBeenCalled();
+        expect(findManyCalls).toHaveLength(0);
         expect(result.pendingRequests).toEqual([]);
     });
 });

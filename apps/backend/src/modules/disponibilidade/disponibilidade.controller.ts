@@ -18,7 +18,7 @@ import type { CreateDisponibilidadeDto } from './dto/disponibilidade.dto';
 export class DisponibilidadeController {
   constructor(
     private readonly disponibilidadeService: DisponibilidadeService,
-  ) { }
+  ) {}
 
   /** POST /disponibilidade — adiciona ou atualiza um slot */
   @Post()

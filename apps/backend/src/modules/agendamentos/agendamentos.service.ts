@@ -15,7 +15,7 @@ const EXPIRACAO_HORAS = 2;
 
 @Injectable()
 export class AgendamentosService {
-  constructor(private readonly prisma: PrismaService) { }
+  constructor(private readonly prisma: PrismaService) {}
 
   /** Paciente cria um agendamento */
   async create(clerkId: string, dto: CreateAgendamentoDto) {

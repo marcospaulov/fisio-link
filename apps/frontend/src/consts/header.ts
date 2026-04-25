@@ -35,6 +35,7 @@ export const HEADER_CONTENT = {
             cuidados: "Cuidados especiais",
             crefito: "Número do CREFITO",
             especialidade: "Especialidade principal",
+            bio: "Bio profissional",
             raioAtendimento: "Raio de atendimento (km)",
             valorSessao: "Valor da sessão",
             cep: "CEP",

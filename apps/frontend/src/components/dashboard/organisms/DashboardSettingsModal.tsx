@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
-import { BadgeCheck, ClipboardList, House, UserRound } from "lucide-react";
+import { BadgeCheck, ClipboardList, House, Sparkles, UserRound } from "lucide-react";
 
 import Modal from "@/components/ui/Modal";
 import { HEADER_CONTENT } from "@/consts/header";
@@ -17,6 +17,7 @@ type FormState = {
     name: string;
     email: string;
     telefone: string;
+    bio: string;
     password: string;
     role: UserRole;
     cpf: string;
@@ -35,10 +36,19 @@ type FormState = {
     complemento: string;
 };
 
+type GenerateBioFormState = {
+    nome: string;
+    especialidade: string;
+    anoFormacao: string;
+    instituicaoEnsino: string;
+    tempoExperiencia: string;
+};
+
 const INITIAL_FORM: FormState = {
     name: "",
     email: "",
     telefone: "",
+    bio: "",
     password: "",
     role: UserRole.FISIOTERAPEUTA,
     cpf: "",
@@ -57,12 +67,24 @@ const INITIAL_FORM: FormState = {
     complemento: "",
 };
 
+const INITIAL_GENERATE_BIO_FORM: GenerateBioFormState = {
+    nome: "",
+    especialidade: "",
+    anoFormacao: "",
+    instituicaoEnsino: "",
+    tempoExperiencia: "",
+};
+
 export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModalProps) {
-    const { profile, isLoading, error, isSaving, saveError, updateProfile } = useSettingsProfile();
+    const { profile, isLoading, error, isSaving, saveError, updateProfile, generateProfessionalBio } = useSettingsProfile();
     const [form, setForm] = useState<FormState>(INITIAL_FORM);
     const [successMessage, setSuccessMessage] = useState<string | null>(null);
     const [step, setStep] = useState(1);
     const [stepError, setStepError] = useState<string | null>(null);
+    const [isGenerateBioModalOpen, setIsGenerateBioModalOpen] = useState(false);
+    const [generateBioForm, setGenerateBioForm] = useState<GenerateBioFormState>(INITIAL_GENERATE_BIO_FORM);
+    const [generateBioError, setGenerateBioError] = useState<string | null>(null);
+    const [isGeneratingBio, setIsGeneratingBio] = useState(false);
     const hasInitializedForOpenRef = useRef(false);
 
     const labels = HEADER_CONTENT.authModal.fields;
@@ -94,6 +116,7 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
             name: profile.name || "",
             email: profile.email || "",
             telefone: profile.telefone || "",
+            bio: profile.bio || "",
             password: "",
             role: profile.role,
             cpf: profile.cpf || "",
@@ -220,6 +243,7 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
                 name: form.name,
                 email: form.email,
                 telefone: form.telefone || undefined,
+                bio: form.bio || undefined,
                 password: form.password || undefined,
                 role: form.role,
                 cpf: form.cpf || undefined,
@@ -244,6 +268,56 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
             setSuccessMessage("Configurações atualizadas com sucesso.");
         } catch {
             setSuccessMessage(null);
+        }
+    };
+
+    const setGenerateBioField = <K extends keyof GenerateBioFormState>(field: K, value: GenerateBioFormState[K]) => {
+        setGenerateBioForm((current) => ({ ...current, [field]: value }));
+        setGenerateBioError(null);
+    };
+
+    const openGenerateBioModal = () => {
+        setGenerateBioForm({
+            nome: form.name,
+            especialidade: form.especialidade,
+            anoFormacao: "",
+            instituicaoEnsino: "",
+            tempoExperiencia: "",
+        });
+        setGenerateBioError(null);
+        setIsGenerateBioModalOpen(true);
+    };
+
+    const handleGenerateBio = async (event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+
+        if (!generateBioForm.nome.trim() || !generateBioForm.especialidade.trim()) {
+            setGenerateBioError("Preencha ao menos nome e especialidade para gerar a bio.");
+            return;
+        }
+
+        setIsGeneratingBio(true);
+        setGenerateBioError(null);
+
+        try {
+            const generatedBio = await generateProfessionalBio({
+                nome: generateBioForm.nome,
+                especialidade: generateBioForm.especialidade,
+                anoFormacao: generateBioForm.anoFormacao,
+                instituicaoEnsino: generateBioForm.instituicaoEnsino,
+                tempoExperiencia: generateBioForm.tempoExperiencia,
+            });
+
+            setField("bio", generatedBio);
+            setSuccessMessage("Bio gerada com sucesso.");
+        } catch (generationError) {
+            setGenerateBioError(
+                generationError instanceof Error
+                    ? generationError.message
+                    : "Não foi possível gerar a bio agora.",
+            );
+        } finally {
+            setIsGeneratingBio(false);
         }
     };
 
@@ -357,6 +431,25 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
                             className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
                         />
                     </label>
+                    <label className="space-y-2 text-sm font-medium text-neutral-text-strong sm:col-span-2">
+                        <span>{labels.bio}</span>
+                        <textarea
+                            value={form.bio}
+                            onChange={(event) => setField("bio", event.target.value)}
+                            className="min-h-28 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+                            placeholder="Conte um pouco sobre sua atuação e sua abordagem no atendimento."
+                        />
+                    </label>
+                    <div className="sm:col-span-2">
+                        <button
+                            type="button"
+                            onClick={openGenerateBioModal}
+                            className="inline-flex items-center gap-2 rounded-lg border border-brand-primary/30 bg-brand-primary/5 px-4 py-2 text-sm font-semibold text-brand-primary transition-colors hover:bg-brand-primary/10"
+                        >
+                            <Sparkles className="h-4 w-4" aria-hidden="true" />
+                            Gerar bio com IA
+                        </button>
+                    </div>
                 </div>
             );
         }
@@ -439,6 +532,7 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
                     <>
                         <p><span className="font-semibold">CREFITO:</span> {form.crefito}</p>
                         <p><span className="font-semibold">Especialidade:</span> {form.especialidade}</p>
+                        <p><span className="font-semibold">Bio:</span> {form.bio || "-"}</p>
                         <p><span className="font-semibold">Raio:</span> {form.raioAtendimento} km</p>
                         <p><span className="font-semibold">Valor da sessão:</span> {form.valorSessao}</p>
                     </>
@@ -451,77 +545,153 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
     };
 
     return (
-        <Modal
-            open={open}
-            onClose={onClose}
-            title="Configurações"
-            description="Atualize os dados do seu perfil sem sair do dashboard."
-            size="xl"
-            closeOnOverlayClick={false}
-            panelClassName="border border-slate-200"
-            contentClassName="bg-slate-50"
-        >
-            {isLoading ? (
-                <p className="text-sm text-neutral-text-muted">Carregando configurações...</p>
-            ) : error ? (
-                <p className="rounded-lg border border-status-error/30 bg-status-error/10 p-3 text-sm text-status-error">{error}</p>
-            ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="grid grid-cols-2 gap-2 rounded-xl bg-white p-2 shadow-sm ring-1 ring-slate-200 sm:grid-cols-4">
-                        {[
-                            { label: stepper.account, icon: UserRound },
-                            { label: stepper.profile, icon: BadgeCheck },
-                            { label: stepper.address, icon: House },
-                            { label: stepper.review, icon: ClipboardList },
-                        ].map((item, index) => (
+        <>
+            <Modal
+                open={open}
+                onClose={onClose}
+                title="Configurações"
+                description="Atualize os dados do seu perfil sem sair do dashboard."
+                size="xl"
+                closeOnOverlayClick={false}
+                panelClassName="border border-slate-200"
+                contentClassName="bg-slate-50"
+            >
+                {isLoading ? (
+                    <p className="text-sm text-neutral-text-muted">Carregando configurações...</p>
+                ) : error ? (
+                    <p className="rounded-lg border border-status-error/30 bg-status-error/10 p-3 text-sm text-status-error">{error}</p>
+                ) : (
+                    <form onSubmit={handleSubmit} className="space-y-4">
+                        <div className="grid grid-cols-2 gap-2 rounded-xl bg-white p-2 shadow-sm ring-1 ring-slate-200 sm:grid-cols-4">
+                            {[
+                                { label: stepper.account, icon: UserRound },
+                                { label: stepper.profile, icon: BadgeCheck },
+                                { label: stepper.address, icon: House },
+                                { label: stepper.review, icon: ClipboardList },
+                            ].map((item, index) => (
+                                <button
+                                    key={item.label}
+                                    type="button"
+                                    onClick={() => handleStepChange(index + 1)}
+                                    className={[
+                                        "flex items-center justify-center gap-2 rounded-lg border px-3 py-2 text-center text-xs font-semibold transition-colors",
+                                        step === index + 1
+                                            ? "border-brand-primary bg-brand-primary/10 text-brand-primary shadow-sm"
+                                            : "border-neutral-border bg-white text-neutral-text-muted hover:border-brand-primary/30 hover:text-brand-primary",
+                                    ].join(" ")}
+                                >
+                                    <item.icon className="h-4 w-4" aria-hidden="true" />
+                                    {item.label}
+                                </button>
+                            ))}
+                        </div>
+
+                        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+                            {renderStep()}
+                        </section>
+
+                        {stepError && (
+                            <p className="rounded-lg border border-status-error/30 bg-status-error/10 p-3 text-sm text-status-error">
+                                {stepError}
+                            </p>
+                        )}
+                        {saveError && (
+                            <p className="rounded-lg border border-status-error/30 bg-status-error/10 p-3 text-sm text-status-error">
+                                {saveError}
+                            </p>
+                        )}
+                        {successMessage && (
+                            <p className="rounded-lg border border-status-success/30 bg-status-success/10 p-3 text-sm text-status-success">
+                                {successMessage}
+                            </p>
+                        )}
+
+                        <div className="flex justify-end">
                             <button
-                                key={item.label}
-                                type="button"
-                                onClick={() => handleStepChange(index + 1)}
-                                className={[
-                                    "flex items-center justify-center gap-2 rounded-lg border px-3 py-2 text-center text-xs font-semibold transition-colors",
-                                    step === index + 1
-                                        ? "border-brand-primary bg-brand-primary/10 text-brand-primary shadow-sm"
-                                        : "border-neutral-border bg-white text-neutral-text-muted hover:border-brand-primary/30 hover:text-brand-primary",
-                                ].join(" ")}
+                                type="submit"
+                                disabled={isSaving}
+                                className="rounded-lg bg-brand-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-primary-hover disabled:opacity-60"
                             >
-                                <item.icon className="h-4 w-4" aria-hidden="true" />
-                                {item.label}
+                                {isSaving ? "Salvando..." : "Salvar"}
                             </button>
-                        ))}
+                        </div>
+                    </form>
+                )}
+            </Modal>
+
+            <Modal
+                open={isGenerateBioModalOpen}
+                onClose={() => setIsGenerateBioModalOpen(false)}
+                title="Gerar bio com IA"
+                description="Preencha os dados abaixo para solicitar uma sugestão de bio profissional."
+                size="lg"
+                closeOnOverlayClick={false}
+                closeOnEscape={false}
+                panelClassName="border border-slate-200"
+                contentClassName="bg-slate-50"
+            >
+                <form onSubmit={handleGenerateBio} className="space-y-4">
+                    <div className="grid gap-4 sm:grid-cols-2">
+                        <label className="space-y-2 text-sm font-medium text-neutral-text-strong sm:col-span-2">
+                            <span>Nome</span>
+                            <input
+                                value={generateBioForm.nome}
+                                onChange={(event) => setGenerateBioField("nome", event.target.value)}
+                                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2"
+                            />
+                        </label>
+                        <label className="space-y-2 text-sm font-medium text-neutral-text-strong sm:col-span-2">
+                            <span>Especialidade</span>
+                            <input
+                                value={generateBioForm.especialidade}
+                                onChange={(event) => setGenerateBioField("especialidade", event.target.value)}
+                                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2"
+                            />
+                        </label>
+                        <label className="space-y-2 text-sm font-medium text-neutral-text-strong">
+                            <span>Ano de formação</span>
+                            <input
+                                value={generateBioForm.anoFormacao}
+                                onChange={(event) => setGenerateBioField("anoFormacao", event.target.value)}
+                                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2"
+                            />
+                        </label>
+                        <label className="space-y-2 text-sm font-medium text-neutral-text-strong">
+                            <span>Instituição de ensino</span>
+                            <input
+                                value={generateBioForm.instituicaoEnsino}
+                                onChange={(event) => setGenerateBioField("instituicaoEnsino", event.target.value)}
+                                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2"
+                            />
+                        </label>
+                        <label className="space-y-2 text-sm font-medium text-neutral-text-strong sm:col-span-2">
+                            <span>Tempo de experiência</span>
+                            <input
+                                value={generateBioForm.tempoExperiencia}
+                                onChange={(event) => setGenerateBioField("tempoExperiencia", event.target.value)}
+                                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2"
+                            />
+                        </label>
                     </div>
 
-                    <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-                        {renderStep()}
-                    </section>
-
-                    {stepError && (
+                    {generateBioError && (
                         <p className="rounded-lg border border-status-error/30 bg-status-error/10 p-3 text-sm text-status-error">
-                            {stepError}
-                        </p>
-                    )}
-                    {saveError && (
-                        <p className="rounded-lg border border-status-error/30 bg-status-error/10 p-3 text-sm text-status-error">
-                            {saveError}
-                        </p>
-                    )}
-                    {successMessage && (
-                        <p className="rounded-lg border border-status-success/30 bg-status-success/10 p-3 text-sm text-status-success">
-                            {successMessage}
+                            {generateBioError}
                         </p>
                     )}
 
-                    <div className="flex justify-end">
+                    <div className="flex justify-end gap-3">
                         <button
                             type="submit"
-                            disabled={isSaving}
-                            className="rounded-lg bg-brand-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-primary-hover disabled:opacity-60"
+                            disabled={isGeneratingBio}
+                            className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-primary-hover disabled:opacity-60"
                         >
-                            {isSaving ? "Salvando..." : "Salvar"}
+                            <Sparkles className="h-4 w-4" aria-hidden="true" />
+                            {isGeneratingBio ? "Gerando..." : "Gerar bio"}
                         </button>
                     </div>
                 </form>
-            )}
-        </Modal>
+            </Modal>
+        </>
     );
 }

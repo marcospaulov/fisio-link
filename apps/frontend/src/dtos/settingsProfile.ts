@@ -15,6 +15,7 @@ export type SettingsProfileDto = {
     name: string;
     email: string;
     telefone?: string;
+    bio?: string;
     cpf?: string;
     convenio?: string;
     cuidados?: string;
@@ -29,6 +30,7 @@ export type SettingsProfileUpdateDto = {
     name?: string;
     email?: string;
     telefone?: string;
+    bio?: string;
     password?: string;
     role?: UserRole;
     cpf?: string;

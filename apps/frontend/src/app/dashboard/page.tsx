@@ -11,6 +11,7 @@ import { useDashboardData } from "@/hooks/useDashboardData";
 import { AppointmentsList } from "@/components/agendamentos/organisms/AppointmentsList";
 import { useAuthCookie } from "@/hooks/useAuthCookie";
 import { useAgendamentos } from "@/hooks/useAgendamentos";
+import { StatusAgendamento } from "@/dtos";
 
 
 export default function DashboardPage() {
@@ -74,21 +75,19 @@ export default function DashboardPage() {
           <div className="flex gap-2">
             <button
               onClick={() => setActiveView("timeline")}
-              className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
-                activeView === "timeline"
+              className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${activeView === "timeline"
                   ? "bg-brand-primary text-white"
                   : "bg-neutral-canvas border border-neutral-border text-neutral-text-muted hover:border-brand-primary hover:text-brand-primary"
-              }`}
+                }`}
             >
               Principal
             </button>
             <button
               onClick={() => setActiveView("tabela")}
-              className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
-                activeView === "tabela"
+              className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${activeView === "tabela"
                   ? "bg-brand-primary text-white"
                   : "bg-neutral-canvas border border-neutral-border text-neutral-text-muted hover:border-brand-primary hover:text-brand-primary"
-              }`}
+                }`}
             >
               Tabela
             </button>
@@ -104,9 +103,14 @@ export default function DashboardPage() {
             <div className="bg-neutral-canvas rounded-xl p-6 shadow-sm border border-neutral-border flex-1">
               <AppointmentsList
                 role={isProfessional ? "FISIOTERAPEUTA" : "PACIENTE"}
-                hiddenStatuses={isProfessional ? ["PENDENTE"] : []}
-                visibleFilters={isProfessional ? ["CONFIRMADO", "CANCELADO", "CONCLUIDO", "EXPIRADO"] : undefined}
-                defaultFilter={isProfessional ? "CONFIRMADO" : "ALL"}
+                hiddenStatuses={isProfessional ? [StatusAgendamento.PENDENTE] : []}
+                visibleFilters={isProfessional ? [
+                  StatusAgendamento.CONFIRMADO,
+                  StatusAgendamento.CANCELADO,
+                  StatusAgendamento.CONCLUIDO,
+                  StatusAgendamento.EXPIRADO,
+                ] : undefined}
+                defaultFilter={isProfessional ? StatusAgendamento.CONFIRMADO : "ALL"}
               />
             </div>
           )}

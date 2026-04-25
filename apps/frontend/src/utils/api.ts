@@ -1,4 +1,4 @@
-import { DEFAULT_PROFILE_BOOKING, type ProfileData, type ProfileBooking, type ProfileCalendarDay, type ProfileTimeSlot } from "@/consts/perfil";
+import { DEFAULT_PROFILE_BOOKING, type ProfileData, type ProfileBooking, type ProfileCalendarDay, type ProfileTimeSlot, type ProfileReview } from "@/consts/perfil";
 import type { Professional } from "@/consts/search";
 import { UserRole, isUserRole, type Agendamento, type Disponibilidade } from "@/dtos";
 import { format, addDays, startOfToday, getDay } from "date-fns";
@@ -660,7 +660,7 @@ export function normalizeProfileResponse(payload: unknown, profileId: string): P
         .filter((item: unknown): item is { id: string; name: string; price: string } => Boolean(item));
 
     const reviews = (Array.isArray(therapist?.avaliacoes) ? therapist.avaliacoes : [])
-        .map((item, index) => {
+        .map((item, index): ProfileReview | null => {
             const nota = asNumber(item?.nota);
             if (nota === null) {
                 return null;
@@ -673,7 +673,7 @@ export function normalizeProfileResponse(payload: unknown, profileId: string): P
                 createdAt: asString(item?.createdAt) ?? undefined,
             };
         })
-        .filter((item): item is { id: string; nota: number; comentario?: string; createdAt?: string } => item !== null);
+        .filter((item): item is ProfileReview => item !== null);
 
     return {
         id,

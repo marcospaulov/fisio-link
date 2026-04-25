@@ -5,9 +5,11 @@ import { RequestAvatar } from "@/components/dashboard/atoms/RequestAvatar";
 
 type PendingRequestCardProps = {
     request: DashboardRequest;
+    isSubmitting?: boolean;
+    onAction?: (requestId: string, status: "CONFIRMADO" | "CANCELADO") => void;
 };
 
-export function PendingRequestCard({ request }: PendingRequestCardProps) {
+export function PendingRequestCard({ request, isSubmitting = false, onAction }: PendingRequestCardProps) {
     return (
         <div className="p-4 rounded-xl bg-neutral-surface border border-neutral-border">
             <div className="flex items-start gap-3 mb-4">
@@ -22,10 +24,18 @@ export function PendingRequestCard({ request }: PendingRequestCardProps) {
                 </div>
             </div>
             <div className="grid grid-cols-2 gap-2">
-                <button className="py-2 bg-neutral-border hover:bg-status-error/10 hover:text-status-error text-neutral-text-strong rounded-lg text-xs font-bold transition-all">
+                <button
+                    onClick={() => onAction?.(request.id, "CANCELADO")}
+                    disabled={isSubmitting}
+                    className="py-2 bg-neutral-border hover:bg-status-error/10 hover:text-status-error text-neutral-text-strong rounded-lg text-xs font-bold transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                >
                     {DASHBOARD_CONTENT.requests.reject}
                 </button>
-                <button className="py-2 bg-brand-primary hover:bg-brand-primary-hover text-neutral-text-strong rounded-lg text-xs font-bold transition-all shadow-sm">
+                <button
+                    onClick={() => onAction?.(request.id, "CONFIRMADO")}
+                    disabled={isSubmitting}
+                    className="py-2 bg-brand-primary hover:bg-brand-primary-hover text-neutral-text-strong rounded-lg text-xs font-bold transition-all shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+                >
                     {DASHBOARD_CONTENT.requests.accept}
                 </button>
             </div>

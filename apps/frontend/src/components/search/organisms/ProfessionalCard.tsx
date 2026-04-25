@@ -5,12 +5,15 @@ import { type Professional, BUSCA_CONTENT } from "@/consts/search";
 import { AvailabilityDot } from "../atoms/AvailabilityDot";
 import { InfoBadge } from "../atoms/InfoBadge";
 import { RatingBadge } from "../atoms/RatingBadge";
+import { useAuthCookie, UserRole } from "@/hooks/useAuthCookie";
+import { Calendar } from "lucide-react";
 
 type ProfessionalCardProps = {
     professional: Professional;
+    onScheduleClick?: (professional: Professional) => void;
 };
 
-export function ProfessionalCard({ professional }: ProfessionalCardProps) {
+export function ProfessionalCard({ professional, onScheduleClick }: ProfessionalCardProps) {
     const { feed } = BUSCA_CONTENT;
     const {
         name,
@@ -27,6 +30,9 @@ export function ProfessionalCard({ professional }: ProfessionalCardProps) {
         serviceType,
         id,
     } = professional;
+
+    const { role } = useAuthCookie();
+    const isPatient = role === UserRole.PACIENTE;
 
     return (
         <article className="bg-neutral-canvas rounded-2xl border border-neutral-border p-5 flex flex-col sm:flex-row gap-6 hover:shadow-premium hover:border-brand-primary/30 transition-all group">
@@ -59,9 +65,28 @@ export function ProfessionalCard({ professional }: ProfessionalCardProps) {
                         )}
                         {serviceType && <InfoBadge label={feed.serviceType} value={serviceType} />}
                     </div>
-                    <Link href={`/perfil/${id}`} className="bg-brand-primary hover:bg-brand-primary-hover text-neutral-text-strong px-6 py-2.5 rounded-xl font-bold text-sm transition-all shadow-soft min-w-full md:min-w-fit active:scale-95 inline-flex items-center justify-center">
-                        {feed.viewProfile}
-                    </Link>
+                    <div className="flex flex-col md:flex-row gap-3 w-full md:w-auto">
+                        <Link
+                            href={`/perfil/${id}`}
+                            className={`px-6 py-2.5 rounded-xl font-bold text-sm transition-all active:scale-95 inline-flex items-center justify-center ${isPatient
+                                    ? "bg-neutral-surface hover:bg-neutral-border text-neutral-text-strong border border-neutral-border"
+                                    : "bg-brand-primary hover:bg-brand-primary-hover text-neutral-text-strong shadow-soft"
+                                }`}
+                        >
+                            {feed.viewProfile}
+                        </Link>
+
+                        {isPatient && (
+                            <button
+                                type="button"
+                                onClick={() => onScheduleClick?.(professional)}
+                                className="bg-brand-primary hover:bg-brand-primary-hover text-neutral-text-strong px-6 py-2.5 rounded-xl font-bold text-sm transition-all shadow-soft active:scale-95 inline-flex items-center justify-center gap-2 group/btn"
+                            >
+                                <Calendar className="w-4 h-4 text-brand-primary-dark group-hover:scale-110 transition-transform" />
+                                {feed.scheduleAppointment}
+                            </button>
+                        )}
+                    </div>
                 </div>
             </div>
         </article>

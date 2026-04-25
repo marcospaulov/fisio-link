@@ -1,5 +1,6 @@
 export type Professional = {
   id: string;
+  databaseId: number;
   name: string;
   specialties: string;
   image: string;
@@ -55,7 +56,7 @@ export const BUSCA_CONTENT = {
       ],
     },
     cep: {
-      label: "CEP ou Endereço",
+      label: "CEP",
       placeholder: "Ex: 01310100",
     },
     clearButton: "Limpar Filtros",
@@ -81,6 +82,7 @@ export const BUSCA_CONTENT = {
     nextSlot: "Próximo horário",
     serviceType: "Atendimento",
     viewProfile: "Ver Perfil",
+    scheduleAppointment: "Agendar",
     availableNow: "Disponível agora",
   },
 };

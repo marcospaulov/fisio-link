@@ -10,7 +10,7 @@ export function HeaderActions() {
     const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
     const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
     const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
-    const { hasToken, removeToken, validateTokenInCookies } = useAuthCookie();
+    const { hasToken, isInitializing, removeToken, validateTokenInCookies } = useAuthCookie();
     const userMenuRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
@@ -68,6 +68,10 @@ export function HeaderActions() {
         setIsUserMenuOpen(false);
         setIsSettingsModalOpen(true);
     };
+
+    if (isInitializing) {
+        return <div className="flex items-center gap-4 h-10 w-24" />; // Placeholder skeleton
+    }
 
     return (
         <div className="flex items-center gap-4">

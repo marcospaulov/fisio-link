@@ -1,6 +1,9 @@
+import { useState } from "react";
+
 import { type Professional, BUSCA_CONTENT } from "@/consts/search";
 import { ArrowDown } from "lucide-react";
 import { ProfessionalCardSkeleton } from "../atoms/ProfessionalCardSkeleton";
+import { SearchBookingModal } from "./SearchBookingModal";
 import { ProfessionalCard } from "./ProfessionalCard";
 
 type SortValue = "relevance" | "price" | "rating";
@@ -25,6 +28,17 @@ export function ProfessionalFeed({
     onSortChange,
 }: ProfessionalFeedProps) {
     const { feed } = BUSCA_CONTENT;
+    const [selectedProfessional, setSelectedProfessional] = useState<Professional | null>(null);
+    const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+
+    const handleOpenBooking = (professional: Professional) => {
+        setSelectedProfessional(professional);
+        setIsBookingModalOpen(true);
+    };
+
+    const handleCloseBooking = () => {
+        setIsBookingModalOpen(false);
+    };
 
     return (
         <section className="flex-1">
@@ -75,7 +89,11 @@ export function ProfessionalFeed({
                 <>
                     <div className="space-y-4">
                         {professionals.map((professional) => (
-                            <ProfessionalCard key={professional.id} professional={professional} />
+                            <ProfessionalCard
+                                key={professional.id}
+                                professional={professional}
+                                onScheduleClick={handleOpenBooking}
+                            />
                         ))}
                     </div>
                     <div className="mt-12 text-center pb-8">
@@ -86,6 +104,12 @@ export function ProfessionalFeed({
                     </div>
                 </>
             )}
+
+            <SearchBookingModal
+                open={isBookingModalOpen}
+                onClose={handleCloseBooking}
+                professional={selectedProfessional}
+            />
         </section>
     );
 }

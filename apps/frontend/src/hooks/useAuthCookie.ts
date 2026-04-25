@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { UserRole, isUserRole, type AuthResponse, type LoginPayload, type RegisterPayload } from "@/dtos";
+import { getApiBaseUrl, isTokenExpired } from "@/utils/api";
 export { UserRole, isUserRole };
 
 const AUTH_TOKEN_COOKIE = "fisiolink_auth_token";
@@ -29,9 +30,7 @@ function parseCookie(name: string): string | null {
     return null;
 }
 
-function getApiBaseUrl(): string {
-    return process.env.NEXT_PUBLIC_API_URL!;
-}
+
 
 function stripHtmlTags(value: string): string {
     return value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
@@ -96,13 +95,14 @@ async function getResponseErrorMessage(response: Response, fallbackMessage: stri
 export function useAuthCookie() {
     const [token, setTokenState] = useState<string | null>(null);
     const [role, setRoleState] = useState<UserRole | null>(null);
+    const [isInitializing, setIsInitializing] = useState(true);
 
     const readTokenFromCookies = useCallback(() => {
         const savedToken = parseCookie(AUTH_TOKEN_COOKIE);
         if (process.env.NODE_ENV === "development") {
             console.debug(
-                "[AuthCookie] read token from cookie:",
-                savedToken ? `${savedToken.slice(0, 8)}...` : null,
+                "[AuthCookie] reading cookie:",
+                savedToken ? `${savedToken.slice(0, 8)}...` : "null",
             );
         }
         return savedToken;
@@ -114,10 +114,22 @@ export function useAuthCookie() {
     }, []);
 
     useEffect(() => {
-        // eslint-disable-next-line
-        setTokenState(readTokenFromCookies());
-        setRoleState(readRoleFromCookies());
-    }, [readTokenFromCookies, readRoleFromCookies]);
+        const savedToken = readTokenFromCookies();
+        if (savedToken !== token) {
+            if (process.env.NODE_ENV === "development") {
+                console.debug("[AuthCookie] syncing token state with cookie", {
+                    cookieExists: Boolean(savedToken),
+                    stateExists: Boolean(token)
+                });
+            }
+            setTokenState(savedToken);
+        }
+        const savedRole = readRoleFromCookies();
+        if (savedRole !== role) {
+            setRoleState(savedRole);
+        }
+        setIsInitializing(false);
+    }, [readTokenFromCookies, readRoleFromCookies, token, role]);
 
     useEffect(() => {
         if (typeof window === "undefined") {
@@ -150,13 +162,7 @@ export function useAuthCookie() {
         );
     }, []);
 
-    const validateTokenInCookies = useCallback(() => {
-        const savedToken = readTokenFromCookies();
-        const savedRole = readRoleFromCookies();
-        setTokenState(savedToken);
-        setRoleState(savedRole);
-        return Boolean(savedToken);
-    }, [readTokenFromCookies, readRoleFromCookies]);
+
 
     const setToken = useCallback((newToken: string, newRole?: UserRole | null, maxAgeInSeconds = AUTH_COOKIE_MAX_AGE_SECONDS) => {
         if (typeof document === "undefined") {
@@ -196,6 +202,32 @@ export function useAuthCookie() {
         setRoleState(null);
         notifyTokenChanged(null);
     }, [notifyTokenChanged]);
+
+    const validateTokenInCookies = useCallback(() => {
+        const savedToken = readTokenFromCookies();
+
+        if (savedToken && isTokenExpired(savedToken)) {
+            if (process.env.NODE_ENV === "development") {
+                console.warn("[AuthCookie] token found in cookies is EXPIRED, clearing session...");
+            }
+            removeToken();
+            return false;
+        }
+
+        if (!savedToken && token) {
+            if (process.env.NODE_ENV === "development") {
+                console.warn("[AuthCookie] token cookie MISSING but state exists, clearing state...");
+            }
+            setTokenState(null);
+            setRoleState(null);
+            return false;
+        }
+
+        const savedRole = readRoleFromCookies();
+        setTokenState(savedToken);
+        setRoleState(savedRole);
+        return Boolean(savedToken);
+    }, [readTokenFromCookies, readRoleFromCookies, removeToken, token]);
 
     const login = useCallback(
         async (payload: LoginPayload): Promise<AuthResponse> => {
@@ -267,6 +299,7 @@ export function useAuthCookie() {
         token,
         role,
         hasToken,
+        isInitializing,
         validateTokenInCookies,
         login,
         register,

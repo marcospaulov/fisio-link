@@ -61,7 +61,8 @@ function BuscaContent() {
       ? sortFromQuery
       : "relevance";
 
-  const maxPriceFromQuery = Number(searchParams.get("precoMax"));
+  const maxPriceParam = searchParams.get("precoMax");
+  const maxPriceFromQuery = maxPriceParam ? Number(maxPriceParam) : Number.NaN;
   const maxPrice = Number.isFinite(maxPriceFromQuery)
     ? Math.min(Math.max(maxPriceFromQuery, PRICE_MIN), PRICE_MAX)
     : PRICE_MAX;
@@ -135,6 +136,8 @@ function BuscaContent() {
   };
 
   const onMaxPriceChange = (value: number) => {
+    if (value === maxPrice) return;
+
     const params = new URLSearchParams(searchParams.toString());
     if (value >= PRICE_MAX) {
       params.delete("precoMax");

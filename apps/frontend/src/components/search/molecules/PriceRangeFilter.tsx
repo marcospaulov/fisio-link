@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 import { FilterLabel } from "../atoms/FilterLabel";
 
 type PriceRangeFilterProps = {
@@ -19,6 +21,20 @@ export function PriceRangeFilter({
     value,
     onChange,
 }: PriceRangeFilterProps) {
+    const [draftValue, setDraftValue] = useState(value);
+
+    useEffect(() => {
+        setDraftValue(value);
+    }, [value]);
+
+    const commitValue = () => {
+        if (draftValue !== value) {
+            onChange(draftValue);
+        }
+    };
+
+    const progress = ((draftValue - minValue) / (maxValue - minValue)) * 100;
+
     return (
         <div className="mb-6">
             <FilterLabel>{label}</FilterLabel>
@@ -27,13 +43,23 @@ export function PriceRangeFilter({
                 min={minValue}
                 max={maxValue}
                 step={10}
-                value={value}
-                onChange={(e) => onChange(Number(e.target.value))}
-                className="w-full h-2 bg-neutral-border rounded-lg appearance-none cursor-pointer accent-brand-primary"
+                value={draftValue}
+                onChange={(e) => setDraftValue(Number(e.target.value))}
+                onMouseUp={commitValue}
+                onTouchEnd={commitValue}
+                onKeyUp={commitValue}
+                onBlur={commitValue}
+                className="price-range-thumb w-full h-2 bg-neutral-border rounded-lg appearance-none cursor-pointer"
+                style={{
+                    backgroundSize: `${progress}% 100%`,
+                }}
+                aria-valuemin={minValue}
+                aria-valuemax={maxValue}
+                aria-valuenow={draftValue}
             />
             <div className="flex justify-between mt-2 text-xs text-neutral-text-muted">
                 <span>{minLabel}</span>
-                <span>{`R$ ${value}`}</span>
+                <span>{`R$ ${draftValue}`}</span>
             </div>
             <div className="text-xs text-neutral-text-muted mt-1">
                 Máximo disponível: {maxLabel}

@@ -39,6 +39,24 @@ function isAppointmentCurrent(date: Date) {
   return now >= start && now < end;
 }
 
+function formatAddress(address?: {
+  rua?: string | null;
+  numero?: string | null;
+  bairro?: string | null;
+  cidade?: string | null;
+  estado?: string | null;
+} | null) {
+  if (!address) return undefined;
+
+  const line1 = [address.rua, address.numero].filter(Boolean).join(', ');
+  const line2 = [address.bairro, address.cidade, address.estado]
+    .filter(Boolean)
+    .join(' - ');
+  const formatted = [line1, line2].filter(Boolean).join(' · ');
+
+  return formatted || undefined;
+}
+
 @Injectable()
 export class DashboardService {
   constructor(
@@ -81,6 +99,15 @@ export class DashboardService {
               usuario: {
                 select: {
                   nome: true,
+                  endereco: {
+                    select: {
+                      rua: true,
+                      numero: true,
+                      bairro: true,
+                      cidade: true,
+                      estado: true,
+                    },
+                  },
                 },
               },
             },
@@ -97,6 +124,7 @@ export class DashboardService {
         timeLabel: formatTimelineTime(appointment.dataHora),
         patientName: appointment.paciente?.usuario?.nome ?? 'Paciente',
         details: appointment.observacoes?.trim() || 'Sessão confirmada',
+        location: formatAddress(appointment.paciente?.usuario?.endereco),
         isCurrent: isAppointmentCurrent(appointment.dataHora),
       }));
     } else if (user?.role === 'PACIENTE' && user.paciente) {

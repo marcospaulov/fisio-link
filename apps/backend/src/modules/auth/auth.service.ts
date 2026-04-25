@@ -390,9 +390,10 @@ export class AuthService {
 
   /**
    * Permite buscar os dados do usuário logado diretamente do banco local.
+   * Retorna um objeto normalizado com os campos esperados pelo frontend.
    */
   async getLoggedUser(clerkId: string) {
-    return await this.prisma.usuario.findUnique({
+    const usuario = await this.prisma.usuario.findUnique({
       where: { clerkId },
       include: {
         fisioterapeuta: true,
@@ -400,5 +401,39 @@ export class AuthService {
         endereco: true,
       },
     });
+
+    if (!usuario) {
+      return null;
+    }
+
+    return {
+      role: usuario.role,
+      name: usuario.nome,
+      email: usuario.email,
+      telefone: usuario.telefone ?? undefined,
+      // Campos de paciente
+      cpf: usuario.paciente?.cpf ?? undefined,
+      convenio: usuario.paciente?.convenio ?? undefined,
+      cuidados: usuario.paciente?.descricao ?? undefined,
+      // Campos de fisioterapeuta
+      crefito: usuario.fisioterapeuta?.crefito ?? undefined,
+      especialidade: usuario.fisioterapeuta?.especialidade ?? undefined,
+      raioAtendimento: usuario.fisioterapeuta?.raioAtendimento ?? undefined,
+      valorSessao: usuario.fisioterapeuta?.valorAtendimento
+        ? String(usuario.fisioterapeuta.valorAtendimento)
+        : undefined,
+      // Endereço
+      endereco: usuario.endereco
+        ? {
+            cep: usuario.endereco.cep,
+            rua: usuario.endereco.rua,
+            numero: usuario.endereco.numero,
+            bairro: usuario.endereco.bairro,
+            cidade: usuario.endereco.cidade,
+            estado: usuario.endereco.estado,
+            complemento: usuario.endereco.complemento ?? undefined,
+          }
+        : undefined,
+    };
   }
 }

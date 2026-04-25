@@ -10,10 +10,10 @@ import {
   type Session,
   type Token,
   type User,
+  type ClerkClient,
 } from '@clerk/backend';
 import { PrismaService } from '../prisma/prisma.service';
 import { ConfigService } from '@nestjs/config';
-import type { Usuario } from '../../generated/client';
 import type {
   AuthLoginDto,
   AuthRegisterDto,
@@ -29,7 +29,7 @@ interface DecodedToken {
 
 @Injectable()
 export class AuthService {
-  private clerkClient: ReturnType<typeof createClerkClient>;
+  private clerkClient: ClerkClient;
   private readonly logger = new Logger(AuthService.name);
 
   constructor(
@@ -109,9 +109,10 @@ export class AuthService {
       userId: clerkUser.id,
     });
 
-    const tokenResponse: Token = await (this.clerkClient.sessions as any).getToken(
+    const tokenResponse: Token = await this.clerkClient.sessions.getToken(
       session.id,
-      { expiresInSeconds: 86400 },
+      undefined,
+      86400,
     );
     const token = tokenResponse.jwt;
 
@@ -150,9 +151,10 @@ export class AuthService {
       userId: clerkUser.id,
     });
 
-    const tokenResponse: Token = await (this.clerkClient.sessions as any).getToken(
+    const tokenResponse: Token = await this.clerkClient.sessions.getToken(
       session.id,
-      { expiresInSeconds: 86400 },
+      undefined,
+      86400,
     );
     const token = tokenResponse.jwt;
 

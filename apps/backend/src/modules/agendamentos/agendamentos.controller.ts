@@ -19,7 +19,7 @@ import type {
 @Controller('agendamentos')
 @UseGuards(AuthGuard)
 export class AgendamentosController {
-  constructor(private readonly agendamentosService: AgendamentosService) { }
+  constructor(private readonly agendamentosService: AgendamentosService) {}
 
   /** POST /agendamentos — paciente solicita sessão */
   @Post()

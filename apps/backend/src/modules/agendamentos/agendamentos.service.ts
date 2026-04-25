@@ -111,7 +111,7 @@ export class AgendamentosService {
     });
   }
 
-  /** Fisioterapeuta aceita ou recusa; paciente pode cancelar */
+  /** Fisioterapeuta aceita, conclui ou cancela; paciente pode cancelar */
   async updateStatus(
     clerkId: string,
     idAgendamento: number,
@@ -140,6 +140,20 @@ export class AgendamentosService {
     // Paciente só pode cancelar
     if (isPaciente && dto.status !== 'CANCELADO') {
       throw new ForbiddenException('Paciente só pode cancelar agendamentos.');
+    }
+
+    if (dto.status === 'CONCLUIDO') {
+      if (!isFisio) {
+        throw new ForbiddenException(
+          'Apenas o fisioterapeuta pode concluir agendamentos.',
+        );
+      }
+
+      if (agendamento.status !== 'CONFIRMADO') {
+        throw new BadRequestException(
+          'Somente agendamentos confirmados podem ser concluídos.',
+        );
+      }
     }
 
     // Expiração: se pendente e já passou do prazo, marca como expirado

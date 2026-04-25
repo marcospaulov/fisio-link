@@ -8,7 +8,7 @@ import type { CreateDisponibilidadeDto } from './dto/disponibilidade.dto';
 
 @Injectable()
 export class DisponibilidadeService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
   private async getFisioByClerkId(clerkId: string) {
     const usuario = await this.prisma.usuario.findUnique({

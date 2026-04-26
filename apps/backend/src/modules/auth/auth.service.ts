@@ -215,35 +215,35 @@ export class AuthService {
     const pacienteUpsert =
       payload.role === 'PACIENTE'
         ? {
-          create: {
-            cpf: payload.cpf || null,
-            convenio: payload.convenio || null,
-            descricao: payload.cuidados || null,
-          },
-          update: {
-            cpf: payload.cpf || null,
-            convenio: payload.convenio || null,
-            descricao: payload.cuidados || null,
-          },
-        }
+            create: {
+              cpf: payload.cpf || null,
+              convenio: payload.convenio || null,
+              descricao: payload.cuidados || null,
+            },
+            update: {
+              cpf: payload.cpf || null,
+              convenio: payload.convenio || null,
+              descricao: payload.cuidados || null,
+            },
+          }
         : undefined;
 
     const fisioterapeutaUpsert =
       payload.role === 'FISIOTERAPEUTA'
         ? {
-          create: {
-            crefito: payload.crefito || '',
-            especialidade: payload.especialidade || null,
-            valorAtendimento: this.parseDecimal(payload.valorSessao),
-            raioAtendimento: payload.raioAtendimento || null,
-          },
-          update: {
-            crefito: payload.crefito || '',
-            especialidade: payload.especialidade || null,
-            valorAtendimento: this.parseDecimal(payload.valorSessao),
-            raioAtendimento: payload.raioAtendimento || null,
-          },
-        }
+            create: {
+              crefito: payload.crefito || '',
+              especialidade: payload.especialidade || null,
+              valorAtendimento: this.parseDecimal(payload.valorSessao),
+              raioAtendimento: payload.raioAtendimento || null,
+            },
+            update: {
+              crefito: payload.crefito || '',
+              especialidade: payload.especialidade || null,
+              valorAtendimento: this.parseDecimal(payload.valorSessao),
+              raioAtendimento: payload.raioAtendimento || null,
+            },
+          }
         : undefined;
 
     await this.prisma.usuario.upsert({
@@ -441,14 +441,14 @@ export class AuthService {
       // Endereço
       endereco: usuario.endereco
         ? {
-          cep: usuario.endereco.cep,
-          rua: usuario.endereco.rua,
-          numero: usuario.endereco.numero,
-          bairro: usuario.endereco.bairro,
-          cidade: usuario.endereco.cidade,
-          estado: usuario.endereco.estado,
-          complemento: usuario.endereco.complemento ?? undefined,
-        }
+            cep: usuario.endereco.cep,
+            rua: usuario.endereco.rua,
+            numero: usuario.endereco.numero,
+            bairro: usuario.endereco.bairro,
+            cidade: usuario.endereco.cidade,
+            estado: usuario.endereco.estado,
+            complemento: usuario.endereco.complemento ?? undefined,
+          }
         : undefined,
     };
   }

@@ -1,4 +1,9 @@
-import { Injectable, Logger, NotFoundException, InternalServerErrorException } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  NotFoundException,
+  InternalServerErrorException,
+} from '@nestjs/common';
 import { GoogleGenAI } from '@google/genai';
 import type { Prisma } from '../../generated/client';
 import { PrismaService } from '../prisma/prisma.service';
@@ -27,7 +32,9 @@ export class UsersService {
     if (process.env.GEMINI_API_KEY) {
       this.ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
     } else {
-      this.logger.warn('GEMINI_API_KEY not found in environment. AI features will not work.');
+      this.logger.warn(
+        'GEMINI_API_KEY not found in environment. AI features will not work.',
+      );
     }
   }
 
@@ -203,8 +210,10 @@ export class UsersService {
     if (user.role !== UserRole.FISIOTERAPEUTA || data.telefone !== undefined) {
       await this.prisma.usuario.update({
         where: { clerkId },
-        data: { 
-          ...(user.role !== UserRole.FISIOTERAPEUTA ? { role: UserRole.FISIOTERAPEUTA } : {}),
+        data: {
+          ...(user.role !== UserRole.FISIOTERAPEUTA
+            ? { role: UserRole.FISIOTERAPEUTA }
+            : {}),
           ...(data.telefone !== undefined ? { telefone: data.telefone } : {}),
         },
       });
@@ -252,8 +261,10 @@ export class UsersService {
     if (user.role !== UserRole.PACIENTE || data.telefone !== undefined) {
       await this.prisma.usuario.update({
         where: { clerkId },
-        data: { 
-          ...(user.role !== UserRole.PACIENTE ? { role: UserRole.PACIENTE } : {}),
+        data: {
+          ...(user.role !== UserRole.PACIENTE
+            ? { role: UserRole.PACIENTE }
+            : {}),
           ...(data.telefone !== undefined ? { telefone: data.telefone } : {}),
         },
       });
@@ -280,7 +291,9 @@ export class UsersService {
    */
   async generateProfessionalBio(payload: GenerateBioDto) {
     if (!this.ai) {
-      throw new InternalServerErrorException('O serviço de inteligência artificial não está configurado.');
+      throw new InternalServerErrorException(
+        'O serviço de inteligência artificial não está configurado.',
+      );
     }
 
     try {
@@ -302,14 +315,23 @@ A bio deve ter no máximo 3 parágrafos curtos, transmitindo confiança, empatia
       });
 
       return { bio: response.text };
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error('Erro ao gerar bio com IA', error);
-      let errorMessage = 'Não foi possível gerar a BIO com IA. Verifique se a chave é válida e tente novamente.';
-      
-      if (error?.status === 429 || error?.message?.toLowerCase().includes('quota') || error?.message?.toLowerCase().includes('exhausted')) {
-        errorMessage = 'Não foi possível gerar a BIO com IA. O limite de uso gratuito da API foi atingido.';
+      let errorMessage =
+        'Não foi possível gerar a BIO com IA. Verifique se a chave é válida e tente novamente.';
+
+      const isRateLimit =
+        typeof error === 'object' &&
+        error !== null &&
+        'status' in error &&
+        (error as { status: number }).status === 429;
+      const msg = error instanceof Error ? error.message.toLowerCase() : '';
+
+      if (isRateLimit || msg.includes('quota') || msg.includes('exhausted')) {
+        errorMessage =
+          'Não foi possível gerar a BIO com IA. O limite de uso gratuito da API foi atingido.';
       }
-      
+
       throw new InternalServerErrorException(errorMessage);
     }
   }

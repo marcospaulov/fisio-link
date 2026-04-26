@@ -12,7 +12,7 @@ describe('DisponibilidadeService', () => {
   const fisioUsuario = {
     clerkId: 'clerk_fisio',
     fisioterapeuta: { idFisioterapeuta: 7 },
-  } as any;
+  } as never;
 
   beforeEach(async () => {
     prisma = makePrismaMock();
@@ -71,7 +71,7 @@ describe('DisponibilidadeService', () => {
       prisma.usuario.findUnique.mockResolvedValue({
         clerkId: 'clerk_paciente',
         fisioterapeuta: null,
-      } as any);
+      } as never);
 
       await expect(
         service.create('clerk_paciente', {
@@ -113,7 +113,7 @@ describe('DisponibilidadeService', () => {
           horaInicio: '13:00',
           horaFim: '17:00',
         },
-      ] as any);
+      ] as never);
 
       const result = await service.findMe('clerk_fisio');
 
@@ -132,10 +132,10 @@ describe('DisponibilidadeService', () => {
       prisma.disponibilidade.findUnique.mockResolvedValue({
         idDisponibilidade: 1,
         idFisioterapeuta: 7,
-      } as any);
+      } as never);
       prisma.disponibilidade.delete.mockResolvedValue({
         idDisponibilidade: 1,
-      } as any);
+      } as never);
 
       const result = await service.remove('clerk_fisio', 1);
 
@@ -159,7 +159,7 @@ describe('DisponibilidadeService', () => {
       prisma.disponibilidade.findUnique.mockResolvedValue({
         idDisponibilidade: 1,
         idFisioterapeuta: 99, // pertence a outro fisio
-      } as any);
+      } as never);
 
       await expect(service.remove('clerk_fisio', 1)).rejects.toThrow(
         ForbiddenException,

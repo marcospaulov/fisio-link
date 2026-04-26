@@ -39,13 +39,15 @@ function isAppointmentCurrent(date: Date) {
   return now >= start && now < end;
 }
 
-function formatAddress(address?: {
-  rua?: string | null;
-  numero?: string | null;
-  bairro?: string | null;
-  cidade?: string | null;
-  estado?: string | null;
-} | null) {
+function formatAddress(
+  address?: {
+    rua?: string | null;
+    numero?: string | null;
+    bairro?: string | null;
+    cidade?: string | null;
+    estado?: string | null;
+  } | null,
+) {
   if (!address) return undefined;
 
   const line1 = [address.rua, address.numero].filter(Boolean).join(', ');
@@ -62,7 +64,7 @@ export class DashboardService {
   constructor(
     private readonly authService: AuthService,
     private readonly prisma: PrismaService,
-  ) { }
+  ) {}
 
   async getDashboardData(clerkId: string) {
     const user = await this.authService.getRawUser(clerkId);
@@ -171,25 +173,25 @@ export class DashboardService {
     const pendingRequests =
       user?.role === 'FISIOTERAPEUTA' && user.fisioterapeuta
         ? await this.prisma.agendamento.findMany({
-          where: {
-            idFisioterapeuta: user.fisioterapeuta.idFisioterapeuta,
-            status: 'PENDENTE',
-          },
-          include: {
-            paciente: {
-              include: {
-                usuario: {
-                  select: {
-                    nome: true,
+            where: {
+              idFisioterapeuta: user.fisioterapeuta.idFisioterapeuta,
+              status: 'PENDENTE',
+            },
+            include: {
+              paciente: {
+                include: {
+                  usuario: {
+                    select: {
+                      nome: true,
+                    },
                   },
                 },
               },
             },
-          },
-          orderBy: {
-            dataHora: 'asc',
-          },
-        })
+            orderBy: {
+              dataHora: 'asc',
+            },
+          })
         : [];
 
     return {

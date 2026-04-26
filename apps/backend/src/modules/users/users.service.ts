@@ -1,7 +1,9 @@
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException, InternalServerErrorException } from '@nestjs/common';
+import { GoogleGenAI } from '@google/genai';
 import type { Prisma } from '../../generated/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { UserRole } from '../../generated/client';
+import { GenerateBioDto } from './users.controller';
 
 export interface EnderecoData {
   cep: string;
@@ -19,8 +21,15 @@ export interface EnderecoData {
 @Injectable()
 export class UsersService {
   private readonly logger = new Logger(UsersService.name);
+  private ai: GoogleGenAI | null = null;
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) {
+    if (process.env.GEMINI_API_KEY) {
+      this.ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+    } else {
+      this.logger.warn('GEMINI_API_KEY not found in environment. AI features will not work.');
+    }
+  }
 
   /**
    * Atualiza ou cria os dados de endereço do usuário
@@ -176,8 +185,10 @@ export class UsersService {
   async updateFisioterapeutaDetail(
     clerkId: string,
     data: {
+      telefone?: string;
       crefito: string;
       especialidade?: string;
+      bio?: string;
       valorAtendimento?: number;
       raioAtendimento?: number;
     },
@@ -189,11 +200,13 @@ export class UsersService {
 
     if (!user) throw new NotFoundException('Usuário não encontrado');
 
-    if (user.role !== UserRole.FISIOTERAPEUTA) {
-      // Força a role se necessário
+    if (user.role !== UserRole.FISIOTERAPEUTA || data.telefone !== undefined) {
       await this.prisma.usuario.update({
         where: { clerkId },
-        data: { role: UserRole.FISIOTERAPEUTA },
+        data: { 
+          ...(user.role !== UserRole.FISIOTERAPEUTA ? { role: UserRole.FISIOTERAPEUTA } : {}),
+          ...(data.telefone !== undefined ? { telefone: data.telefone } : {}),
+        },
       });
     }
 
@@ -202,6 +215,7 @@ export class UsersService {
       update: {
         crefito: data.crefito,
         especialidade: data.especialidade,
+        bio: data.bio,
         valorAtendimento: data.valorAtendimento,
         raioAtendimento: data.raioAtendimento,
       },
@@ -209,6 +223,7 @@ export class UsersService {
         idUsuario: user.idUsuario,
         crefito: data.crefito,
         especialidade: data.especialidade,
+        bio: data.bio,
         valorAtendimento: data.valorAtendimento,
         raioAtendimento: data.raioAtendimento,
       },
@@ -221,6 +236,7 @@ export class UsersService {
   async updatePacienteDetail(
     clerkId: string,
     data: {
+      telefone?: string;
       cpf?: string;
       convenio?: string;
       descricao?: string;
@@ -233,10 +249,13 @@ export class UsersService {
 
     if (!user) throw new NotFoundException('Usuário não encontrado');
 
-    if (user.role !== UserRole.PACIENTE) {
+    if (user.role !== UserRole.PACIENTE || data.telefone !== undefined) {
       await this.prisma.usuario.update({
         where: { clerkId },
-        data: { role: UserRole.PACIENTE },
+        data: { 
+          ...(user.role !== UserRole.PACIENTE ? { role: UserRole.PACIENTE } : {}),
+          ...(data.telefone !== undefined ? { telefone: data.telefone } : {}),
+        },
       });
     }
 
@@ -254,5 +273,44 @@ export class UsersService {
         descricao: data.descricao,
       },
     });
+  }
+
+  /**
+   * Gera uma bio profissional para o fisioterapeuta utilizando IA
+   */
+  async generateProfessionalBio(payload: GenerateBioDto) {
+    if (!this.ai) {
+      throw new InternalServerErrorException('O serviço de inteligência artificial não está configurado.');
+    }
+
+    try {
+      const prompt = `Você é um especialista em marketing para fisioterapeutas. Crie uma bio profissional e engajadora em primeira pessoa para um fisioterapeuta com as seguintes informações:
+Nome: ${payload.nome}
+Especialidade: ${payload.especialidade}
+Ano de Formação: ${payload.ano_formacao || 'Não informado'}
+Instituição de Ensino: ${payload.instituicao_ensino || 'Não informado'}
+Tempo de Experiência: ${payload.tempo_experiencia || 'Não informado'}
+
+A bio deve ter no máximo 3 parágrafos curtos, transmitindo confiança, empatia e profissionalismo. Retorne apenas o texto da bio, sem usar aspas ou markdown desnecessário.`;
+
+      const response = await this.ai.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: prompt,
+        config: {
+          temperature: 0.7,
+        },
+      });
+
+      return { bio: response.text };
+    } catch (error: any) {
+      this.logger.error('Erro ao gerar bio com IA', error);
+      let errorMessage = 'Não foi possível gerar a BIO com IA. Verifique se a chave é válida e tente novamente.';
+      
+      if (error?.status === 429 || error?.message?.toLowerCase().includes('quota') || error?.message?.toLowerCase().includes('exhausted')) {
+        errorMessage = 'Não foi possível gerar a BIO com IA. O limite de uso gratuito da API foi atingido.';
+      }
+      
+      throw new InternalServerErrorException(errorMessage);
+    }
   }
 }

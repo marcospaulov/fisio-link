@@ -309,6 +309,7 @@ export function DashboardSettingsModal({ open, onClose }: DashboardSettingsModal
 
             setField("bio", generatedBio);
             setSuccessMessage("Bio gerada com sucesso.");
+            setIsGenerateBioModalOpen(false);
         } catch (generationError) {
             setGenerateBioError(
                 generationError instanceof Error

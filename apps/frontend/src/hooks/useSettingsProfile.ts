@@ -172,7 +172,7 @@ export function useSettingsProfile() {
                         crefito: payload.crefito,
                         especialidade: payload.especialidade,
                         raioAtendimento: payload.raioAtendimento,
-                        valorSessao: payload.valorSessao,
+                        valorAtendimento: payload.valorSessao ? Number(payload.valorSessao) : undefined,
                     };
 
                 const updateResponse = await fetch(`${getApiBaseUrl()}${profileEndpoint}`, {

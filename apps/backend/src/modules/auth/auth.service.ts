@@ -433,6 +433,7 @@ export class AuthService {
       // Campos de fisioterapeuta
       crefito: usuario.fisioterapeuta?.crefito ?? undefined,
       especialidade: usuario.fisioterapeuta?.especialidade ?? undefined,
+      bio: usuario.fisioterapeuta?.bio ?? undefined,
       raioAtendimento: usuario.fisioterapeuta?.raioAtendimento ?? undefined,
       valorSessao: usuario.fisioterapeuta?.valorAtendimento
         ? String(usuario.fisioterapeuta.valorAtendimento)

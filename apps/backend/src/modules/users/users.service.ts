@@ -80,7 +80,8 @@ export class UsersService {
 
     if (user.paciente) {
       if (user.paciente.cpf) user.paciente.cpf = decryptData(user.paciente.cpf);
-      if (user.paciente.descricao) user.paciente.descricao = decryptData(user.paciente.descricao);
+      if (user.paciente.descricao)
+        user.paciente.descricao = decryptData(user.paciente.descricao);
     }
 
     return user;
@@ -187,7 +188,7 @@ export class UsersService {
             cep: true,
             latitude: true,
             longitude: true,
-          }
+          },
         },
         fisioterapeuta: true,
       },

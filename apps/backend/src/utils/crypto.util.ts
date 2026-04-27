@@ -2,7 +2,9 @@ import * as crypto from 'crypto';
 
 const ALGORITHM = 'aes-256-cbc';
 // Ensure secret key is a 32-byte hex string (64 characters)
-const SECRET_KEY = process.env.ENCRYPTION_KEY || '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
+const SECRET_KEY =
+  process.env.ENCRYPTION_KEY ||
+  '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 
 export function encryptData(text: string): string {
   try {

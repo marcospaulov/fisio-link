@@ -14,14 +14,14 @@ import { DisponibilidadeService } from './disponibilidade.service';
 import type { CreateDisponibilidadeDto } from './dto/disponibilidade.dto';
 
 @Controller('disponibilidade')
-@UseGuards(AuthGuard)
 export class DisponibilidadeController {
   constructor(
     private readonly disponibilidadeService: DisponibilidadeService,
-  ) {}
+  ) { }
 
   /** POST /disponibilidade — adiciona ou atualiza um slot */
   @Post()
+  @UseGuards(AuthGuard)
   async create(
     @Request() req: { user: { clerkId: string } },
     @Body() body: CreateDisponibilidadeDto,
@@ -31,6 +31,7 @@ export class DisponibilidadeController {
 
   /** GET /disponibilidade/me — grade do fisio logado */
   @Get('me')
+  @UseGuards(AuthGuard)
   async findMe(@Request() req: { user: { clerkId: string } }) {
     return await this.disponibilidadeService.findMe(req.user.clerkId);
   }
@@ -47,6 +48,7 @@ export class DisponibilidadeController {
 
   /** DELETE /disponibilidade/:id — remove um slot */
   @Delete(':id')
+  @UseGuards(AuthGuard)
   async remove(
     @Request() req: { user: { clerkId: string } },
     @Param('id', ParseIntPipe) id: number,

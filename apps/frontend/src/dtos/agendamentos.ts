@@ -50,6 +50,7 @@ export interface Agendamento {
         usuario: {
             nome: string;
             email: string;
+            telefone?: string;
         };
     };
     avaliacao?: AvaliacaoAgendamento;

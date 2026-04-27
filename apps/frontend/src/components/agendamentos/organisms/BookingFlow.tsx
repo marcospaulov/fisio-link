@@ -59,7 +59,7 @@ export function BookingFlow({
 
     const handleViewAppointments = () => {
         onClose();
-        router.push("/dashboard");
+        router.push("/historico");
     };
 
     const isSessionExpired = isAuthError || (step === "error" && !error && !isLoading);
@@ -125,7 +125,7 @@ export function BookingFlow({
                     <div className="space-y-2">
                         <h3 className="text-xl font-extrabold text-neutral-text-strong">Solicitação Enviada!</h3>
                         <p className="text-sm text-neutral-text-muted px-4">
-                            Sua solicitação foi enviada para <strong>{professionalName}</strong>. 
+                            Sua solicitação foi enviada para <strong>{professionalName}</strong>.
                             Você será notificado assim que ela for confirmada.
                         </p>
                     </div>
@@ -160,7 +160,7 @@ export function BookingFlow({
                     <div className="w-16 h-16 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto">
                         <AlertCircle className="w-10 h-10" />
                     </div>
-                    
+
                     {isSessionExpired ? (
                         <>
                             <div className="space-y-2">

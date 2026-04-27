@@ -138,7 +138,9 @@ export function useAgendamentos() {
                     removeToken();
                     throw new Error("Sessão expirada. Por favor, faça login novamente.");
                 }
-                throw new Error("Erro ao atualizar status");
+                const errorData = await response.json().catch(() => null);
+                const detail = errorData?.message || `HTTP ${response.status}`;
+                throw new Error(`Erro ao atualizar status: ${detail}`);
             }
         } catch (err) {
             const message = err instanceof Error ? err.message : "Erro desconhecido";

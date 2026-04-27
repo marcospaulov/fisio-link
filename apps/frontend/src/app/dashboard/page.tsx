@@ -21,8 +21,6 @@ export default function DashboardPage() {
   const [isUpdatingRequest, setIsUpdatingRequest] = useState(false);
   const [activeView, setActiveView] = useState<"timeline" | "tabela">("timeline");
 
-  console.log(role)
-
   const isProfessional = role === "FISIOTERAPEUTA";
 
   const handlePendingRequestAction = async (
@@ -76,8 +74,8 @@ export default function DashboardPage() {
             <button
               onClick={() => setActiveView("timeline")}
               className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${activeView === "timeline"
-                  ? "bg-brand-primary text-white"
-                  : "bg-neutral-canvas border border-neutral-border text-neutral-text-muted hover:border-brand-primary hover:text-brand-primary"
+                ? "bg-brand-primary text-white"
+                : "bg-neutral-canvas border border-neutral-border text-neutral-text-muted hover:border-brand-primary hover:text-brand-primary"
                 }`}
             >
               Principal
@@ -85,8 +83,8 @@ export default function DashboardPage() {
             <button
               onClick={() => setActiveView("tabela")}
               className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${activeView === "tabela"
-                  ? "bg-brand-primary text-white"
-                  : "bg-neutral-canvas border border-neutral-border text-neutral-text-muted hover:border-brand-primary hover:text-brand-primary"
+                ? "bg-brand-primary text-white"
+                : "bg-neutral-canvas border border-neutral-border text-neutral-text-muted hover:border-brand-primary hover:text-brand-primary"
                 }`}
             >
               Tabela

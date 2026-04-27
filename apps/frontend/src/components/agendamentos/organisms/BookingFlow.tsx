@@ -28,6 +28,7 @@ export function BookingFlow({
     const { createAgendamento, isLoading, error, isAuthError } = useAgendamentos();
     const { validateTokenInCookies } = useAuthCookie();
     const [step, setStep] = useState<"confirm" | "success" | "error">("confirm");
+    const [professionalPhone, setProfessionalPhone] = useState<string | null>(null);
     const router = useRouter();
 
     // Verificação proativa de sessão ao abrir o modal
@@ -43,10 +44,13 @@ export function BookingFlow({
 
     const handleConfirm = async () => {
         try {
-            await createAgendamento({
+            const result = await createAgendamento({
                 idFisioterapeuta: professionalId,
                 dataHora: date,
             });
+            if (result?.fisioterapeuta?.usuario?.telefone) {
+                setProfessionalPhone(result.fisioterapeuta.usuario.telefone);
+            }
             setStep("success");
         } catch {
             setStep("error");
@@ -127,6 +131,14 @@ export function BookingFlow({
                     </div>
 
                     <div className="flex flex-col gap-3 pt-4">
+                        {professionalPhone && (
+                            <button
+                                onClick={() => window.open(`https://wa.me/55${professionalPhone.replace(/\D/g, '')}?text=Olá! Acabei de enviar uma solicitação de agendamento pelo Fisiolink para o dia ${new Date(date).toLocaleString('pt-BR')}. Gostaria de confirmar o acerto.`, '_blank')}
+                                className="w-full py-3 bg-[#25D366] text-white rounded-xl text-sm font-bold shadow-lg shadow-[#25D366]/20 hover:bg-[#128C7E] transition-all flex items-center justify-center gap-2"
+                            >
+                                Confirmar Acerto no WhatsApp
+                            </button>
+                        )}
                         <button
                             onClick={handleViewAppointments}
                             className="w-full py-3 bg-brand-primary text-white rounded-xl text-sm font-bold shadow-lg shadow-brand-primary/20 hover:bg-brand-primary-dark transition-all"

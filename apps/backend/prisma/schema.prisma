@@ -88,7 +88,7 @@ model Fisioterapeuta {
   fotoDocumentoCrefito String?        @map("foto_documento_crefito")
   valorAtendimento  Decimal?          @map("valor_atendimento") @db.Decimal(10, 2)
   raioAtendimento   Int?              @map("raio_atendimento")
-  statusVerificacao StatusVerificacao @default(APROVADO) @map("status_verificacao")
+  statusVerificacao StatusVerificacao @default(PENDENTE) @map("status_verificacao")
   mediaAvaliacao    Float             @default(0) @map("media_avaliacao")
   totalAvaliacoes   Int               @default(0) @map("total_avaliacoes")
 

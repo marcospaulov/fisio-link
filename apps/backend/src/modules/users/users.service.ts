@@ -9,6 +9,7 @@ import type { Prisma } from '../../generated/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { UserRole } from '../../generated/client';
 import { GenerateBioDto } from './users.controller';
+import { encryptData, decryptData } from '../../utils/crypto.util';
 
 export interface EnderecoData {
   cep: string;
@@ -75,6 +76,11 @@ export class UsersService {
 
     if (!user) {
       throw new NotFoundException('Usuário não encontrado');
+    }
+
+    if (user.paciente) {
+      if (user.paciente.cpf) user.paciente.cpf = decryptData(user.paciente.cpf);
+      if (user.paciente.descricao) user.paciente.descricao = decryptData(user.paciente.descricao);
     }
 
     return user;
@@ -165,25 +171,30 @@ export class UsersService {
 
     const professionals = await this.prisma.usuario.findMany({
       where,
-      include: { endereco: true, fisioterapeuta: true },
+      select: {
+        idUsuario: true,
+        nome: true,
+        role: true,
+        createdAt: true,
+        updatedAt: true,
+        endereco: {
+          select: {
+            idEndereco: true,
+            pais: true,
+            estado: true,
+            cidade: true,
+            bairro: true,
+            cep: true,
+            latitude: true,
+            longitude: true,
+          }
+        },
+        fisioterapeuta: true,
+      },
       orderBy,
     });
 
-    if (professionals.length > 0) {
-      return professionals;
-    }
-
-    // TODO: remover fallback para PENDENTE quando houver fisioterapeutas aprovados em dev/seed.
-    const fallbackWhere: Prisma.UsuarioWhereInput = {
-      role: UserRole.FISIOTERAPEUTA,
-      AND: conditions.filter((condition) => condition !== approvedFilter),
-    };
-
-    return await this.prisma.usuario.findMany({
-      where: fallbackWhere,
-      include: { endereco: true, fisioterapeuta: true },
-      orderBy,
-    });
+    return professionals;
   }
 
   /**
@@ -273,15 +284,15 @@ export class UsersService {
     return await this.prisma.paciente.upsert({
       where: { idUsuario: user.idUsuario },
       update: {
-        cpf: data.cpf,
+        cpf: data.cpf ? encryptData(data.cpf) : undefined,
         convenio: data.convenio,
-        descricao: data.descricao,
+        descricao: data.descricao ? encryptData(data.descricao) : undefined,
       },
       create: {
         idUsuario: user.idUsuario,
-        cpf: data.cpf,
+        cpf: data.cpf ? encryptData(data.cpf) : undefined,
         convenio: data.convenio,
-        descricao: data.descricao,
+        descricao: data.descricao ? encryptData(data.descricao) : undefined,
       },
     });
   }

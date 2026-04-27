@@ -48,6 +48,7 @@ Gateway de Pagamento e Split
 ### RFN-001 Cadastro (Fisioterapeuta)
 
 - O sistema deve permitir que o profissional crie um perfil detalhado (biografia, especialidades, raio de atendimento em km e valor da sessão).
+- *Atualização de Negócio:* A Validação do CREFITO foi movida para um status de 'Aprovação Manual Obrigatória' no banco de dados. Nenhum profissional aparece nas buscas até ser validado.
 
 Critérios de Aceitação:
 
@@ -74,6 +75,7 @@ Disponibilidade
 ### RNF-001 - Segurança e Conformidade (LGPD)
 
 O sistema lidará com dados sensíveis de saúde e informações pessoais de pacientes. Toda a arquitetura de dados deve estar em conformidade estrita com a LGPD (Lei Geral de Proteção de Dados).
+- *Atualização LGPD:* Travas de privacidade da LGPD foram aplicadas à rota de busca (ocultando telefone, e-mail e endereço detalhado), e os dados sensíveis dos pacientes (CPF e motivo da consulta) são criptografados em repouso.
 
 O sistema deve possuir logs de auditoria para rastrear quem acessou quais informações e quando.
 

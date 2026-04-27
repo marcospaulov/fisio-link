@@ -55,6 +55,13 @@ export class DisponibilidadeService {
     });
   }
 
+  async findByFisioterapeuta(idFisioterapeuta: number) {
+    return await this.prisma.disponibilidade.findMany({
+      where: { idFisioterapeuta },
+      orderBy: [{ diaSemana: 'asc' }, { horaInicio: 'asc' }],
+    });
+  }
+
   async remove(clerkId: string, idDisponibilidade: number) {
     const fisio = await this.getFisioByClerkId(clerkId);
 

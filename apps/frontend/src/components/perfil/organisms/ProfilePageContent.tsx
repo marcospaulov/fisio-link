@@ -7,7 +7,6 @@ import Header from "@/components/layout/Header";
 import { ProfileAboutSection } from "@/components/perfil/organisms/ProfileAboutSection";
 import { ProfileBookingCard } from "@/components/perfil/organisms/ProfileBookingCard";
 import { ProfileHero } from "@/components/perfil/organisms/ProfileHero";
-import { ProfileServicesSection } from "@/components/perfil/organisms/ProfileServicesSection";
 import { PROFILE_CONTENT } from "@/consts/perfil";
 import { useProfile } from "@/hooks/useProfile";
 
@@ -23,7 +22,7 @@ export function ProfilePageContent({ profileId }: ProfilePageContentProps) {
     return (
         <>
             <Header />
-            <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+            <main className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 py-8">
                 {isLoading ? (
                     <div className="bg-neutral-canvas border border-neutral-border rounded-xl p-6 text-neutral-text-muted">
                         {PROFILE_CONTENT.states.loading}
@@ -46,18 +45,17 @@ export function ProfilePageContent({ profileId }: ProfilePageContentProps) {
                     <>
                         <ProfileHero professional={profile.professional} />
 
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                            <div className="lg:col-span-7 space-y-6">
-                                <ProfileAboutSection bio={profile.bio} details={profile.details} />
-                                <ProfileServicesSection services={profile.services} />
+                        <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_380px] gap-6 xl:gap-8 items-start">
+                            <div className="space-y-6">
+                                <ProfileAboutSection bio={profile.bio} details={profile.details} reviews={profile.reviews} />
                             </div>
 
-                            <div className="lg:col-span-5">
+                            <div className="xl:w-95 xl:justify-self-end">
                                 <ProfileBookingCard
-                                    monthLabel={profile.booking.monthLabel}
-                                    weekDays={profile.booking.weekDays}
-                                    days={profile.booking.days}
-                                    timeSlots={profile.booking.timeSlots}
+                                    professionalId={profile.professional.databaseId}
+                                    professionalName={profile.professional.name}
+                                    specialty={profile.professional.title}
+                                    price={profile.services[0]?.price || "R$ 0,00"}
                                 />
                             </div>
                         </div>

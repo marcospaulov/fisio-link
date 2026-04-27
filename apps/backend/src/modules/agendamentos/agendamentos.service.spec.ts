@@ -18,6 +18,17 @@ describe('AgendamentosService', () => {
   let service: AgendamentosService;
   let prisma: PrismaMock;
 
+  const mockUsuarioFindUnique = (value: unknown) =>
+    (prisma.usuario.findUnique as jest.Mock).mockResolvedValue(value);
+  const mockFisioterapeutaFindUnique = (value: unknown) =>
+    (prisma.fisioterapeuta.findUnique as jest.Mock).mockResolvedValue(value);
+  const mockAgendamentoFindMany = (value: unknown) =>
+    (prisma.agendamento.findMany as jest.Mock).mockResolvedValue(value);
+  const mockAgendamentoFindUnique = (value: unknown) =>
+    (prisma.agendamento.findUnique as jest.Mock).mockResolvedValue(value);
+  const mockAgendamentoUpdate = (value: unknown) =>
+    (prisma.agendamento.update as jest.Mock).mockResolvedValue(value);
+
   beforeEach(async () => {
     prisma = makePrismaMock();
 
@@ -42,12 +53,12 @@ describe('AgendamentosService', () => {
     };
 
     it('deve criar agendamento quando paciente e fisio são válidos', async () => {
-      prisma.usuario.findUnique.mockResolvedValue({
+      mockUsuarioFindUnique({
         clerkId,
         role: 'PACIENTE',
         paciente: { idPaciente: 1 },
       });
-      prisma.fisioterapeuta.findUnique.mockResolvedValue({
+      mockFisioterapeutaFindUnique({
         idFisioterapeuta: 7,
         statusVerificacao: 'APROVADO',
       } as Fisioterapeuta);
@@ -75,7 +86,7 @@ describe('AgendamentosService', () => {
     });
 
     it('deve lançar ForbiddenException quando usuário não é paciente', async () => {
-      prisma.usuario.findUnique.mockResolvedValue({
+      mockUsuarioFindUnique({
         clerkId,
         role: 'FISIOTERAPEUTA',
         paciente: null,
@@ -87,12 +98,12 @@ describe('AgendamentosService', () => {
     });
 
     it('deve lançar NotFoundException quando fisioterapeuta não existe', async () => {
-      prisma.usuario.findUnique.mockResolvedValue({
+      mockUsuarioFindUnique({
         clerkId,
         role: 'PACIENTE',
         paciente: { idPaciente: 1 },
       });
-      prisma.fisioterapeuta.findUnique.mockResolvedValue(null);
+      mockFisioterapeutaFindUnique(null);
 
       await expect(service.create(clerkId, dto)).rejects.toThrow(
         NotFoundException,
@@ -100,12 +111,12 @@ describe('AgendamentosService', () => {
     });
 
     it('deve lançar BadRequestException quando fisioterapeuta não está aprovado', async () => {
-      prisma.usuario.findUnique.mockResolvedValue({
+      mockUsuarioFindUnique({
         clerkId,
         role: 'PACIENTE',
         paciente: { idPaciente: 1 },
       });
-      prisma.fisioterapeuta.findUnique.mockResolvedValue({
+      mockFisioterapeutaFindUnique({
         idFisioterapeuta: 7,
         statusVerificacao: 'PENDENTE',
       });
@@ -116,12 +127,12 @@ describe('AgendamentosService', () => {
     });
 
     it('deve lançar BadRequestException para dataHora inválida', async () => {
-      prisma.usuario.findUnique.mockResolvedValue({
+      mockUsuarioFindUnique({
         clerkId,
         role: 'PACIENTE',
         paciente: { idPaciente: 1 },
       });
-      prisma.fisioterapeuta.findUnique.mockResolvedValue({
+      mockFisioterapeutaFindUnique({
         idFisioterapeuta: 7,
         statusVerificacao: 'APROVADO',
       });
@@ -136,10 +147,10 @@ describe('AgendamentosService', () => {
 
   describe('findByPaciente', () => {
     it('deve retornar histórico do paciente logado', async () => {
-      prisma.usuario.findUnique.mockResolvedValue({
+      mockUsuarioFindUnique({
         paciente: { idPaciente: 1 },
       });
-      prisma.agendamento.findMany.mockResolvedValue([
+      mockAgendamentoFindMany([
         { idAgendamento: 1, status: 'CONFIRMADO' },
         { idAgendamento: 2, status: 'PENDENTE' },
       ]);
@@ -156,7 +167,7 @@ describe('AgendamentosService', () => {
     });
 
     it('deve lançar ForbiddenException quando usuário não é paciente', async () => {
-      prisma.usuario.findUnique.mockResolvedValue({
+      mockUsuarioFindUnique({
         paciente: null,
       });
 
@@ -178,8 +189,8 @@ describe('AgendamentosService', () => {
     };
 
     it('fisioterapeuta deve poder confirmar agendamento', async () => {
-      prisma.agendamento.findUnique.mockResolvedValue(agendamentoBase);
-      prisma.agendamento.update.mockResolvedValue({
+      mockAgendamentoFindUnique(agendamentoBase);
+      mockAgendamentoUpdate({
         ...agendamentoBase,
         status: 'CONFIRMADO',
       });
@@ -192,8 +203,8 @@ describe('AgendamentosService', () => {
     });
 
     it('fisioterapeuta deve poder cancelar agendamento', async () => {
-      prisma.agendamento.findUnique.mockResolvedValue(agendamentoBase);
-      prisma.agendamento.update.mockResolvedValue({
+      mockAgendamentoFindUnique(agendamentoBase);
+      mockAgendamentoUpdate({
         ...agendamentoBase,
         status: 'CANCELADO',
       });
@@ -205,9 +216,26 @@ describe('AgendamentosService', () => {
       expect(result.status).toBe('CANCELADO');
     });
 
+    it('fisioterapeuta deve poder concluir agendamento confirmado', async () => {
+      mockAgendamentoFindUnique({
+        ...agendamentoBase,
+        status: 'CONFIRMADO',
+      });
+      mockAgendamentoUpdate({
+        ...agendamentoBase,
+        status: 'CONCLUIDO',
+      });
+
+      const result = await service.updateStatus('clerk_fisio', 1, {
+        status: 'CONCLUIDO',
+      });
+
+      expect(result.status).toBe('CONCLUIDO');
+    });
+
     it('paciente deve poder apenas cancelar', async () => {
-      prisma.agendamento.findUnique.mockResolvedValue(agendamentoBase);
-      prisma.agendamento.update.mockResolvedValue({
+      mockAgendamentoFindUnique(agendamentoBase);
+      mockAgendamentoUpdate({
         ...agendamentoBase,
         status: 'CANCELADO',
       });
@@ -220,15 +248,34 @@ describe('AgendamentosService', () => {
     });
 
     it('paciente não deve poder confirmar agendamento', async () => {
-      prisma.agendamento.findUnique.mockResolvedValue(agendamentoBase);
+      mockAgendamentoFindUnique(agendamentoBase);
 
       await expect(
         service.updateStatus('clerk_paciente', 1, { status: 'CONFIRMADO' }),
       ).rejects.toThrow(ForbiddenException);
     });
 
+    it('paciente não deve poder concluir agendamento', async () => {
+      mockAgendamentoFindUnique({
+        ...agendamentoBase,
+        status: 'CONFIRMADO',
+      });
+
+      await expect(
+        service.updateStatus('clerk_paciente', 1, { status: 'CONCLUIDO' }),
+      ).rejects.toThrow(ForbiddenException);
+    });
+
+    it('não deve concluir agendamento ainda pendente', async () => {
+      mockAgendamentoFindUnique(agendamentoBase);
+
+      await expect(
+        service.updateStatus('clerk_fisio', 1, { status: 'CONCLUIDO' }),
+      ).rejects.toThrow(BadRequestException);
+    });
+
     it('deve lançar ForbiddenException para usuário sem relação com o agendamento', async () => {
-      prisma.agendamento.findUnique.mockResolvedValue(agendamentoBase);
+      mockAgendamentoFindUnique(agendamentoBase);
 
       await expect(
         service.updateStatus('clerk_outro', 1, { status: 'CANCELADO' }),
@@ -241,8 +288,8 @@ describe('AgendamentosService', () => {
         status: 'PENDENTE',
         expiresAt: new Date(Date.now() - 1000), // já expirou
       };
-      prisma.agendamento.findUnique.mockResolvedValue(expirado);
-      prisma.agendamento.update.mockResolvedValue({
+      mockAgendamentoFindUnique(expirado);
+      mockAgendamentoUpdate({
         ...expirado,
         status: 'EXPIRADO',
       });
@@ -255,7 +302,7 @@ describe('AgendamentosService', () => {
     });
 
     it('deve lançar NotFoundException para agendamento inexistente', async () => {
-      prisma.agendamento.findUnique.mockResolvedValue(null);
+      mockAgendamentoFindUnique(null);
 
       await expect(
         service.updateStatus('clerk_fisio', 999, { status: 'CONFIRMADO' }),

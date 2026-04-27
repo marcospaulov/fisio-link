@@ -44,10 +44,25 @@ export function ProfileHero({ professional }: ProfileHeroProps) {
                 </div>
 
                 <div className="flex gap-3 mb-2 w-full md:w-auto">
-                    <button className="w-full md:w-auto px-6 py-2.5 bg-brand-primary hover:bg-brand-primary-hover text-neutral-text-strong rounded-lg font-bold transition-all shadow-md flex items-center justify-center gap-2">
-                        <ProfileIcon name={PROFILE_CONTENT.hero.messageIcon} />
-                        {professional.messageLabel}
-                    </button>
+                    {professional.messageUrl ? (
+                        <a
+                            href={professional.messageUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="w-full md:w-auto px-6 py-2.5 bg-brand-primary hover:bg-brand-primary-hover text-neutral-text-strong rounded-lg font-bold transition-all shadow-md flex items-center justify-center gap-2"
+                        >
+                            <ProfileIcon name={PROFILE_CONTENT.hero.messageIcon} />
+                            {professional.messageLabel}
+                        </a>
+                    ) : (
+                        <button
+                            disabled
+                            className="w-full md:w-auto px-6 py-2.5 bg-brand-primary text-neutral-text-strong rounded-lg font-bold transition-all shadow-md flex items-center justify-center gap-2 opacity-60 cursor-not-allowed"
+                        >
+                            <ProfileIcon name={PROFILE_CONTENT.hero.messageIcon} />
+                            {professional.messageLabel}
+                        </button>
+                    )}
                 </div>
             </div>
         </section>

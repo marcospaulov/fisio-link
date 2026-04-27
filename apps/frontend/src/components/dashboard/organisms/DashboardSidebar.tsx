@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 
 import { DashboardIcon } from "@/components/dashboard/atoms/DashboardIcon";
 import { DashboardSettingsModal } from "@/components/dashboard/organisms/DashboardSettingsModal";
@@ -20,6 +20,8 @@ export function DashboardSidebar() {
         router.push("/");
     }, [removeToken, router]);
 
+    const pathname = usePathname();
+
     return (
         <aside className="fixed left-0 top-0 h-full flex flex-col p-4 z-40 bg-neutral-canvas w-64 border-r border-neutral-border text-sm tracking-wide">
             <div className="mb-8 px-4">
@@ -34,21 +36,12 @@ export function DashboardSidebar() {
                         href={item.href}
                         label={item.label}
                         icon={item.icon}
-                        isActive={item.isActive}
+                        isActive={pathname === item.href}
                     />
                 ))}
             </nav>
 
             <div className="mt-auto space-y-1 border-t border-neutral-border pt-4">
-                <button
-                    aria-label={sidebar.actions.newSchedule}
-                    title={sidebar.actions.newSchedule}
-                    className="w-full mb-4 bg-brand-primary hover:bg-brand-primary-hover text-neutral-text-strong font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all active:scale-95 shadow-soft"
-                >
-                    <DashboardIcon name={sidebar.actions.addIcon} className="h-5 w-5" aria-hidden="true" />
-                    <span>{sidebar.actions.newSchedule}</span>
-                </button>
-
                 <button
                     type="button"
                     onClick={() => setIsSettingsOpen(true)}

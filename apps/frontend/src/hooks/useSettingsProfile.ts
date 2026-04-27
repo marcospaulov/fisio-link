@@ -14,10 +14,24 @@ import { getApiBaseUrl } from "@/utils/api";
 export type SettingsProfile = SettingsProfileDto;
 export type SettingsProfileUpdatePayload = SettingsProfileUpdateDto;
 
+export type GenerateProfessionalBioPayload = {
+    nome: string;
+    especialidade: string;
+    anoFormacao?: string;
+    instituicaoEnsino?: string;
+    tempoExperiencia?: string;
+};
+
 const SESSION_ENDPOINT = "/auth/session";
 const PACIENTE_PROFILE_ENDPOINT = "/users/profile/paciente";
 const FISIOTERAPEUTA_PROFILE_ENDPOINT = "/users/profile/fisioterapeuta";
 const ADDRESS_PROFILE_ENDPOINT = "/users/profile/endereco";
+// TODO(backend): implement this route and return the generated bio as either
+// 1) plain string body,
+// 2) JSON { bio: string },
+// 3) JSON { content: string }, or
+// 4) JSON { data: { bio: string } }.
+const GENERATE_BIO_ENDPOINT = "/users/profile/fisioterapeuta/bio/ai";
 
 async function parseJsonResponse<T>(response: Response): Promise<T | null> {
     const text = await response.text();
@@ -38,6 +52,7 @@ function normalizeProfile(data: SettingsProfileResponseDto): SettingsProfile {
         name: data.name || "",
         email: data.email || "",
         telefone: data.telefone,
+        bio: data.bio,
         cpf: data.cpf,
         convenio: data.convenio,
         cuidados: data.cuidados,
@@ -50,7 +65,7 @@ function normalizeProfile(data: SettingsProfileResponseDto): SettingsProfile {
 }
 
 export function useSettingsProfile() {
-    const { token, hasToken, validateTokenInCookies } = useAuthCookie();
+    const { token, hasToken, isInitializing, validateTokenInCookies } = useAuthCookie();
     const [profile, setProfile] = useState<SettingsProfile | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -58,6 +73,10 @@ export function useSettingsProfile() {
     const [saveError, setSaveError] = useState<string | null>(null);
 
     const fetchProfile = useCallback(async () => {
+        if (isInitializing) {
+            return;
+        }
+
         if (!hasToken || !token) {
             setProfile(null);
             setIsLoading(false);
@@ -96,7 +115,7 @@ export function useSettingsProfile() {
         } finally {
             setIsLoading(false);
         }
-    }, [hasToken, token]);
+    }, [hasToken, isInitializing, token]);
 
     useEffect(() => {
         validateTokenInCookies();
@@ -149,10 +168,11 @@ export function useSettingsProfile() {
                     }
                     : {
                         telefone: payload.telefone,
+                        bio: payload.bio,
                         crefito: payload.crefito,
                         especialidade: payload.especialidade,
                         raioAtendimento: payload.raioAtendimento,
-                        valorSessao: payload.valorSessao,
+                        valorAtendimento: payload.valorSessao ? Number(payload.valorSessao) : undefined,
                     };
 
                 const updateResponse = await fetch(`${getApiBaseUrl()}${profileEndpoint}`, {
@@ -218,6 +238,71 @@ export function useSettingsProfile() {
         [hasToken, token],
     );
 
+    const generateProfessionalBio = useCallback(
+        async (payload: GenerateProfessionalBioPayload) => {
+            if (!hasToken || !token) {
+                throw new Error("Você precisa estar autenticado para gerar a bio.");
+            }
+
+            const response = await fetch(`${getApiBaseUrl()}${GENERATE_BIO_ENDPOINT}`, {
+                method: "POST",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    nome: payload.nome,
+                    especialidade: payload.especialidade,
+                    ano_formacao: payload.anoFormacao,
+                    instituicao_ensino: payload.instituicaoEnsino,
+                    tempo_experiencia: payload.tempoExperiencia,
+                }),
+            });
+
+            const rawBody = await response.text();
+
+            let generatedBio: string | null = null;
+            let apiMessage: string | null = null;
+
+            if (rawBody.trim().length > 0) {
+                try {
+                    const parsed = JSON.parse(rawBody) as unknown;
+
+                    if (typeof parsed === "string") {
+                        generatedBio = parsed.trim();
+                    } else if (parsed && typeof parsed === "object") {
+                        const record = parsed as Record<string, unknown>;
+
+                        apiMessage = typeof record.message === "string" ? record.message : null;
+
+                        generatedBio =
+                            (typeof record.bio === "string" ? record.bio : null) ||
+                            (typeof record.content === "string" ? record.content : null) ||
+                            (record.data && typeof record.data === "object" && typeof (record.data as Record<string, unknown>).bio === "string"
+                                ? ((record.data as Record<string, unknown>).bio as string)
+                                : null);
+                    }
+                } catch {
+                    generatedBio = rawBody.trim();
+                }
+            }
+
+            if (!response.ok) {
+                throw new Error(apiMessage || "A funcionalidade de IA ainda não está disponível no backend.");
+            }
+
+            if (!generatedBio || generatedBio.trim().length === 0) {
+                throw new Error("A rota de IA não retornou uma bio válida.");
+            }
+
+            const normalizedBio = generatedBio.trim();
+            setProfile((current) => (current ? { ...current, bio: normalizedBio } : current));
+
+            return normalizedBio;
+        },
+        [hasToken, token],
+    );
+
     return {
         profile,
         isLoading,
@@ -225,6 +310,7 @@ export function useSettingsProfile() {
         isSaving,
         saveError,
         updateProfile,
+        generateProfessionalBio,
         refetch: fetchProfile,
     };
 }

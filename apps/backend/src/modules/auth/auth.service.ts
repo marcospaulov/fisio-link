@@ -10,10 +10,10 @@ import {
   type Session,
   type Token,
   type User,
+  type ClerkClient,
 } from '@clerk/backend';
 import { PrismaService } from '../prisma/prisma.service';
 import { ConfigService } from '@nestjs/config';
-import type { Usuario } from '../../generated/client';
 import type {
   AuthLoginDto,
   AuthRegisterDto,
@@ -29,7 +29,7 @@ interface DecodedToken {
 
 @Injectable()
 export class AuthService {
-  private clerkClient: ReturnType<typeof createClerkClient>;
+  private clerkClient: ClerkClient;
   private readonly logger = new Logger(AuthService.name);
 
   constructor(
@@ -111,6 +111,8 @@ export class AuthService {
 
     const tokenResponse: Token = await this.clerkClient.sessions.getToken(
       session.id,
+      undefined,
+      86400,
     );
     const token = tokenResponse.jwt;
 
@@ -151,6 +153,8 @@ export class AuthService {
 
     const tokenResponse: Token = await this.clerkClient.sessions.getToken(
       session.id,
+      undefined,
+      86400,
     );
     const token = tokenResponse.jwt;
 
@@ -385,9 +389,10 @@ export class AuthService {
   }
 
   /**
-   * Permite buscar os dados do usuário logado diretamente do banco local.
+   * Retorna o objeto bruto do Prisma para uso interno (ex: dashboard).
+   * Inclui as relações fisioterapeuta, paciente e endereco.
    */
-  async getLoggedUser(clerkId: string): Promise<Usuario | null> {
+  async getRawUser(clerkId: string) {
     return await this.prisma.usuario.findUnique({
       where: { clerkId },
       include: {
@@ -396,5 +401,55 @@ export class AuthService {
         endereco: true,
       },
     });
+  }
+
+  /**
+   * Permite buscar os dados do usuário logado diretamente do banco local.
+   * Retorna um objeto normalizado com os campos esperados pelo frontend.
+   */
+  async getLoggedUser(clerkId: string) {
+    const usuario = await this.prisma.usuario.findUnique({
+      where: { clerkId },
+      include: {
+        fisioterapeuta: true,
+        paciente: true,
+        endereco: true,
+      },
+    });
+
+    if (!usuario) {
+      return null;
+    }
+
+    return {
+      role: usuario.role,
+      name: usuario.nome,
+      email: usuario.email,
+      telefone: usuario.telefone ?? undefined,
+      // Campos de paciente
+      cpf: usuario.paciente?.cpf ?? undefined,
+      convenio: usuario.paciente?.convenio ?? undefined,
+      cuidados: usuario.paciente?.descricao ?? undefined,
+      // Campos de fisioterapeuta
+      crefito: usuario.fisioterapeuta?.crefito ?? undefined,
+      especialidade: usuario.fisioterapeuta?.especialidade ?? undefined,
+      bio: usuario.fisioterapeuta?.bio ?? undefined,
+      raioAtendimento: usuario.fisioterapeuta?.raioAtendimento ?? undefined,
+      valorSessao: usuario.fisioterapeuta?.valorAtendimento
+        ? String(usuario.fisioterapeuta.valorAtendimento)
+        : undefined,
+      // Endereço
+      endereco: usuario.endereco
+        ? {
+            cep: usuario.endereco.cep,
+            rua: usuario.endereco.rua,
+            numero: usuario.endereco.numero,
+            bairro: usuario.endereco.bairro,
+            cidade: usuario.endereco.cidade,
+            estado: usuario.endereco.estado,
+            complemento: usuario.endereco.complemento ?? undefined,
+          }
+        : undefined,
+    };
   }
 }

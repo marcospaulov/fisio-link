@@ -1,0 +1,79 @@
+name: "[DESATIVADO] Terraform Infrastructure Deployment"
+# ⚠️  WORKFLOW DESATIVADO
+# Este arquivo foi consolidado no deploy.yml como job 'terraform'.
+# Mantido aqui apenas como referência histórica.
+# Para executar o Terraform manualmente, use o workflow_dispatch do deploy.yml.
+
+on:
+  workflow_dispatch: # Apenas execução manual (para uso emergencial)
+
+jobs:
+  terraform:
+    name: "Terraform Init, Plan, and Apply"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/terraform
+
+    # =========================================================================
+    # INJEÇÃO DE SEGREDOS E VARIÁVEIS NO TERRAFORM
+    # O Terraform lê automaticamente variáveis de ambiente que começam com "TF_VAR_"
+    # Com isso, você NÃO precisa do arquivo fisico "terraform.tfvars" no CI/CD.
+    # Certifique-se de cadastrar estes valores em Settings -> Secrets and variables -> Actions
+    # =========================================================================
+    env:
+      # --- Vercel ---
+      TF_VAR_vercel_api_token: ${{ secrets.VERCEL_TOKEN }}
+      TF_VAR_vercel_team_id: ${{ vars.VERCEL_TEAM_ID }} # Pode ficar em branco (string vazia) para uso de conta pessoal
+
+      # --- Supabase ---
+      TF_VAR_supabase_access_token: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      TF_VAR_supabase_organization_id: ${{ secrets.SUPABASE_ORGANIZATION_ID }}
+      TF_VAR_supabase_db_password: ${{ secrets.SUPABASE_DB_PASSWORD }} # Caso precise gerar automaticamente, o GitHub precisa tratar strings vazias ou omitir
+      TF_VAR_supabase_region: ${{ vars.SUPABASE_REGION || 'sa-east-1' }}
+
+      # --- Aplicação ---
+      TF_VAR_project_name: ${{ vars.PROJECT_NAME || 'fisiolink' }}
+      TF_VAR_environment: ${{ vars.ENVIRONMENT || 'production' }}
+
+      # --- Auth (Clerk) ---
+      TF_VAR_clerk_publishable_key: ${{ secrets.CLERK_PUBLISHABLE_KEY }}
+      TF_VAR_clerk_secret_key: ${{ secrets.CLERK_SECRET_KEY }}
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # IMPORTANTE: Para rodar no GitHub Actions de forma persistente,
+      # configure um backend remoto (como Terraform Cloud, AWS S3, etc)
+      # Se for usar Terraform Cloud, precisa do respectivo token de autenticação:
+      # TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.6.0" # ou superior, de acordo com o seu versions.tf
+
+      - name: Terraform Format
+        id: fmt
+        run: terraform fmt -check
+        continue-on-error: true
+
+      - name: Terraform Init
+        id: init
+        run: terraform init
+
+      - name: Terraform Validate
+        id: validate
+        run: terraform validate -no-color
+
+      - name: Terraform Plan
+        id: plan
+        # Executado apenas em Pull Requests. Quando for evento de PUSH na branch Main, ele fará o apply diretamente em sequência, o que vai recriar o plan implicitamente durante o apply.
+        # Alternativamente, você pode criar um "tfplan" e aplicar:
+        run: terraform plan -no-color -out=tfplan
+
+      - name: Terraform Apply
+        # Aplica automaticamente se o evento for 'push' ou se foi disparado manualmente na branch 'main'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+        run: terraform apply -auto-approve tfplan

@@ -5,7 +5,7 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { UserRole } from '../../generated/client';
+import { StatusAgendamento, UserRole } from '../../generated/client';
 import type {
   CreateAgendamentoDto,
   UpdateStatusAgendamentoDto,
@@ -15,7 +15,52 @@ const EXPIRACAO_HORAS = 2;
 
 @Injectable()
 export class AgendamentosService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
+
+  /** Lista horários ocupados para um profissional em um intervalo. */
+  async findOccupiedSlots(
+    idFisioterapeuta: number,
+    range?: { from?: string; to?: string },
+  ) {
+    const now = new Date();
+    const from = range?.from ? new Date(range.from) : now;
+    const to = range?.to
+      ? new Date(range.to)
+      : new Date(now.getTime() + 180 * 24 * 60 * 60 * 1000);
+
+    if (isNaN(from.getTime()) || isNaN(to.getTime())) {
+      throw new BadRequestException('Intervalo de datas inválido.');
+    }
+
+    if (from > to) {
+      throw new BadRequestException(
+        'Parâmetro "from" deve ser menor que "to".',
+      );
+    }
+
+    const agendamentos = await this.prisma.agendamento.findMany({
+      where: {
+        idFisioterapeuta,
+        dataHora: {
+          gte: from,
+          lte: to,
+        },
+        status: {
+          in: [StatusAgendamento.PENDENTE, StatusAgendamento.CONFIRMADO],
+        },
+      },
+      select: {
+        idAgendamento: true,
+        dataHora: true,
+        status: true,
+      },
+      orderBy: {
+        dataHora: 'asc',
+      },
+    });
+
+    return agendamentos;
+  }
 
   /** Paciente cria um agendamento */
   async create(clerkId: string, dto: CreateAgendamentoDto) {
@@ -111,7 +156,7 @@ export class AgendamentosService {
     });
   }
 
-  /** Fisioterapeuta aceita ou recusa; paciente pode cancelar */
+  /** Fisioterapeuta aceita, conclui ou cancela; paciente pode cancelar */
   async updateStatus(
     clerkId: string,
     idAgendamento: number,
@@ -140,6 +185,20 @@ export class AgendamentosService {
     // Paciente só pode cancelar
     if (isPaciente && dto.status !== 'CANCELADO') {
       throw new ForbiddenException('Paciente só pode cancelar agendamentos.');
+    }
+
+    if (dto.status === 'CONCLUIDO') {
+      if (!isFisio) {
+        throw new ForbiddenException(
+          'Apenas o fisioterapeuta pode concluir agendamentos.',
+        );
+      }
+
+      if (agendamento.status !== 'CONFIRMADO') {
+        throw new BadRequestException(
+          'Somente agendamentos confirmados podem ser concluídos.',
+        );
+      }
     }
 
     // Expiração: se pendente e já passou do prazo, marca como expirado

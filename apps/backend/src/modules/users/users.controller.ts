@@ -2,6 +2,7 @@ import {
   Controller,
   Get,
   Patch,
+  Post,
   Body,
   UseGuards,
   Request,
@@ -10,15 +11,26 @@ import { AuthGuard } from '../auth/guards/auth.guard';
 import { UsersService } from './users.service';
 import type { EnderecoData } from './users.service';
 
+export class GenerateBioDto {
+  nome!: string;
+  especialidade!: string;
+  ano_formacao?: string;
+  instituicao_ensino?: string;
+  tempo_experiencia?: string;
+}
+
 type UpdateFisioterapeutaDto = {
   crefito: string;
+  telefone?: string;
   especialidade?: string;
   valorAtendimento?: number;
   raioAtendimento?: number;
+  bio?: string;
 };
 
 type UpdatePacienteDto = {
   cpf?: string;
+  telefone?: string;
   convenio?: string;
   descricao?: string;
 };
@@ -55,6 +67,15 @@ export class UsersController {
     @Body() body: EnderecoData,
   ) {
     return await this.usersService.updateEndereco(req.user.clerkId, body);
+  }
+
+  @Post('profile/fisioterapeuta/bio/ai')
+  @UseGuards(AuthGuard)
+  async generateBio(
+    @Request() req: { user: { clerkId: string } },
+    @Body() body: GenerateBioDto,
+  ) {
+    return await this.usersService.generateProfessionalBio(body);
   }
 
   @Get('me')

@@ -13,6 +13,7 @@ export type DashboardAppointment = {
     patientName: string;
     details: string;
     location?: string;
+    patientPhone?: string;
     isCurrent?: boolean;
 };
 
@@ -58,9 +59,9 @@ export type DashboardData = {
 };
 
 const DASHBOARD_SIDEBAR_NAV_ITEMS: readonly DashboardSidebarNavItem[] = [
-    { href: "/dashboard", label: "Agenda do dia", icon: "calendar_month", isActive: true },
-    { href: "#", label: "Pacientes", icon: "group" },
-    { href: "#", label: "Financeiro", icon: "payments" },
+    { href: "/dashboard", label: "Agenda do dia", icon: "calendar_month" },
+    { href: "/dashboard/disponibilidade", label: "Horários", icon: "schedule" },
+    { href: "/dashboard/pacientes", label: "Pacientes", icon: "group" },
 ];
 
 export const DASHBOARD_CONTENT = {

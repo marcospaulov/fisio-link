@@ -42,7 +42,7 @@ describe('UsersService', () => {
     };
 
     it('deve retornar perfil completo do profissional com disponibilidades e avaliações', async () => {
-      prisma.usuario.findFirst.mockResolvedValue(profissionalCompleto);
+      prisma.usuario.findFirst.mockResolvedValue(profissionalCompleto as never);
 
       const result = await service.findProfessionalById(42);
 
@@ -81,7 +81,7 @@ describe('UsersService', () => {
       prisma.usuario.findMany.mockResolvedValue([
         { idUsuario: 1, fisioterapeuta: { statusVerificacao: 'APROVADO' } },
         { idUsuario: 2, fisioterapeuta: { statusVerificacao: 'APROVADO' } },
-      ]);
+      ] as never);
 
       const result = await service.findProfessionals({});
 
@@ -135,7 +135,7 @@ describe('UsersService', () => {
         paciente: { idPaciente: 1 },
         fisioterapeuta: null,
         endereco: null,
-      });
+      } as never);
 
       const result = await service.getProfile('clerk_123');
 

@@ -11,6 +11,7 @@ export type ProfileIconName =
 
 export type ProfileProfessional = {
     id: string;
+    databaseId: number;
     name: string;
     title: string;
     location: string;
@@ -21,12 +22,20 @@ export type ProfileProfessional = {
     verificationLabel: string;
     verificationIcon: ProfileIconName;
     messageLabel: string;
+    messageUrl?: string;
 };
 
 export type ProfileDetail = {
     id: string;
     label: string;
     value: string;
+};
+
+export type ProfileReview = {
+    id: string;
+    nota: number;
+    comentario?: string;
+    createdAt?: string;
 };
 
 export type ProfileBooking = {
@@ -41,6 +50,7 @@ export type ProfileData = {
     bio: string;
     professional: ProfileProfessional;
     details: ProfileDetail[];
+    reviews: ProfileReview[];
     services: ProfileService[];
     booking: ProfileBooking;
 };
@@ -63,6 +73,7 @@ export type ProfileTimeSlot = {
     label: string;
     isAvailable: boolean;
     isSelected?: boolean;
+    dayOfWeek: number;
 };
 
 export const PROFILE_CONTENT = {
@@ -117,11 +128,11 @@ export const DEFAULT_PROFILE_BOOKING: ProfileBooking = {
         { id: "30", label: "30", isAvailable: false },
     ],
     timeSlots: [
-        { id: "09:00", label: "09:00", isAvailable: true, isSelected: true },
-        { id: "10:30", label: "10:30", isAvailable: true },
-        { id: "14:00", label: "14:00", isAvailable: true },
-        { id: "15:30", label: "15:30", isAvailable: true },
-        { id: "17:00", label: "17:00", isAvailable: true },
-        { id: "18:30", label: "18:30", isAvailable: false },
+        { id: "09:00", label: "09:00", isAvailable: true, isSelected: true, dayOfWeek: 1 },
+        { id: "10:30", label: "10:30", isAvailable: true, dayOfWeek: 1 },
+        { id: "14:00", label: "14:00", isAvailable: true, dayOfWeek: 2 },
+        { id: "15:30", label: "15:30", isAvailable: true, dayOfWeek: 2 },
+        { id: "17:00", label: "17:00", isAvailable: true, dayOfWeek: 3 },
+        { id: "18:30", label: "18:30", isAvailable: false, dayOfWeek: 3 },
     ],
 };

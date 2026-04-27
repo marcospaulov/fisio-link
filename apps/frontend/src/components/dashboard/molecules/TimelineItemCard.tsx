@@ -5,7 +5,35 @@ type TimelineItemCardProps = {
     appointment: DashboardAppointment;
 };
 
+function getWhatsAppUrl(phone?: string): string | null {
+    if (!phone) return null;
+
+    const digits = phone.replace(/\D/g, "");
+    if (digits.length < 10) return null;
+
+    if (digits.length === 10 || digits.length === 11) {
+        return `https://wa.me/55${digits}`;
+    }
+
+    if (digits.startsWith("55")) {
+        return `https://wa.me/${digits}`;
+    }
+
+    return null;
+}
+
+function getMapsUrl(address?: string): string | null {
+    if (!address) return null;
+
+    const trimmedAddress = address.trim();
+    if (!trimmedAddress) return null;
+
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(trimmedAddress)}`;
+}
+
 export function TimelineItemCard({ appointment }: TimelineItemCardProps) {
+    const whatsappUrl = getWhatsAppUrl(appointment.patientPhone);
+    const mapsUrl = getMapsUrl(appointment.location);
     const wrapperClasses = appointment.isCurrent
         ? "border-2 border-brand-primary/50 bg-brand-primary/10"
         : "border border-neutral-border bg-neutral-surface hover:bg-neutral-surface-hover";
@@ -50,14 +78,45 @@ export function TimelineItemCard({ appointment }: TimelineItemCardProps) {
 
                 {appointment.isCurrent ? (
                     <div className="flex gap-2">
-                        <button className="flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-neutral-text-strong px-4 py-2 rounded-lg text-sm font-bold transition-all w-full xl:w-auto">
-                            <DashboardIcon name="near_me" className="h-4 w-4" aria-hidden="true" />
-                            {DASHBOARD_CONTENT.timeline.routeButton}
-                        </button>
-                        <button className="flex items-center justify-center gap-2 bg-status-success hover:bg-[#20bd5c] text-white px-4 py-2 rounded-lg text-sm font-bold transition-all w-full xl:w-auto">
-                            <DashboardIcon name="chat" className="h-4 w-4" aria-hidden="true" />
-                            {DASHBOARD_CONTENT.timeline.whatsappButton}
-                        </button>
+                        {mapsUrl ? (
+                            <a
+                                href={mapsUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-neutral-text-strong px-4 py-2 rounded-lg text-sm font-bold transition-all w-full xl:w-auto"
+                            >
+                                <DashboardIcon name="near_me" className="h-4 w-4" aria-hidden="true" />
+                                {DASHBOARD_CONTENT.timeline.routeButton}
+                            </a>
+                        ) : (
+                            <button
+                                disabled
+                                className="flex items-center justify-center gap-2 bg-brand-primary text-neutral-text-strong px-4 py-2 rounded-lg text-sm font-bold transition-all w-full xl:w-auto opacity-60 cursor-not-allowed"
+                            >
+                                <DashboardIcon name="near_me" className="h-4 w-4" aria-hidden="true" />
+                                {DASHBOARD_CONTENT.timeline.routeButton}
+                            </button>
+                        )}
+
+                        {whatsappUrl ? (
+                            <a
+                                href={whatsappUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="flex items-center justify-center gap-2 bg-status-success hover:bg-[#20bd5c] text-white px-4 py-2 rounded-lg text-sm font-bold transition-all w-full xl:w-auto"
+                            >
+                                <DashboardIcon name="chat" className="h-4 w-4" aria-hidden="true" />
+                                {DASHBOARD_CONTENT.timeline.whatsappButton}
+                            </a>
+                        ) : (
+                            <button
+                                disabled
+                                className="flex items-center justify-center gap-2 bg-status-success text-white px-4 py-2 rounded-lg text-sm font-bold transition-all w-full xl:w-auto opacity-60 cursor-not-allowed"
+                            >
+                                <DashboardIcon name="chat" className="h-4 w-4" aria-hidden="true" />
+                                {DASHBOARD_CONTENT.timeline.whatsappButton}
+                            </button>
+                        )}
                     </div>
                 ) : (
                     <button className="p-2 text-neutral-text-muted hover:text-brand-primary transition-colors self-end md:self-auto">

@@ -1,11 +1,34 @@
+"use client";
+
+import { FormEvent, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import { MaterialIcon } from "@/components/core/MaterialIcon";
 import { HOME_CONTENT } from "@/consts/home";
 
 export function HeroSection() {
   const { hero } = HOME_CONTENT;
+  const router = useRouter();
+  const [cep, setCep] = useState("");
+
+  const handleCepChange = (value: string) => {
+    const digitsOnly = value.replace(/\D/g, "").slice(0, 8);
+    setCep(digitsOnly);
+  };
+
+  const handleSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const trimmedCep = cep.trim();
+    if (!trimmedCep) {
+      router.push("/search");
+      return;
+    }
+
+    const params = new URLSearchParams({ cep: trimmedCep });
+    router.push(`/search?${params.toString()}`);
+  };
 
   return (
     <section className="relative min-h-125 flex items-center justify-center overflow-hidden bg-neutral-surface">
@@ -20,23 +43,30 @@ export function HeroSection() {
         </h1>
         <p className="text-lg text-neutral-text-muted mb-10 max-w-2xl mx-auto font-medium">{hero.subtitle}</p>
 
-        <div className="max-w-4xl mx-auto bg-brand-glass backdrop-blur-md p-2 rounded-2xl shadow-premium flex flex-col md:flex-row gap-2 border border-brand-primary/20">
+        <form
+          onSubmit={handleSearch}
+          className="max-w-4xl mx-auto bg-brand-glass backdrop-blur-md p-2 rounded-2xl shadow-premium flex flex-col md:flex-row gap-2 border border-brand-primary/20"
+        >
           <div className="flex-1 flex items-center px-4 py-3 bg-neutral-canvas/80 rounded-xl border border-neutral-border">
             <MaterialIcon name="location_on" className="text-brand-primary mr-3" />
             <input
               type="text"
+              value={cep}
+              onChange={(event) => handleCepChange(event.target.value)}
+              inputMode="numeric"
+              maxLength={8}
               placeholder={hero.searchPlaceholder}
               className="w-full border-none focus:ring-0 text-neutral-text-strong placeholder:text-neutral-text-muted bg-transparent outline-none"
             />
           </div>
-          <Link
-            href="/search"
+          <button
+            type="submit"
             className="bg-brand-primary hover:bg-brand-primary-hover text-neutral-text-strong font-bold px-8 py-4 rounded-xl transition-all flex items-center justify-center gap-2 shadow-hover"
           >
             <MaterialIcon name="search" />
             {hero.searchButtonLabel}
-          </Link>
-        </div>
+          </button>
+        </form>
       </div>
     </section>
   );

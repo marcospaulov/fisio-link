@@ -5,9 +5,15 @@ import { PendingRequestCard } from "@/components/dashboard/molecules/PendingRequ
 
 type DashboardPendingRequestsProps = {
     requests: DashboardRequest[];
+    isUpdatingRequest?: boolean;
+    onRequestAction?: (requestId: string, status: "CONFIRMADO" | "CANCELADO") => void;
 };
 
-export function DashboardPendingRequests({ requests }: DashboardPendingRequestsProps) {
+export function DashboardPendingRequests({
+    requests,
+    isUpdatingRequest = false,
+    onRequestAction,
+}: DashboardPendingRequestsProps) {
     const { requests: content, states } = DASHBOARD_CONTENT;
 
     return (
@@ -26,7 +32,14 @@ export function DashboardPendingRequests({ requests }: DashboardPendingRequestsP
                 {requests.length === 0 ? (
                     <p className="text-sm text-neutral-text-muted">{states.emptyRequests}</p>
                 ) : (
-                    requests.map((request) => <PendingRequestCard key={request.id} request={request} />)
+                    requests.map((request) => (
+                        <PendingRequestCard
+                            key={request.id}
+                            request={request}
+                            isSubmitting={isUpdatingRequest}
+                            onAction={onRequestAction}
+                        />
+                    ))
                 )}
             </div>
 

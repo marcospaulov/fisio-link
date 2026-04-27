@@ -17,7 +17,7 @@ type UseDashboardDataResult = {
 };
 
 export function useDashboardData(): UseDashboardDataResult {
-    const { token, validateTokenInCookies } = useAuthCookie();
+    const { token, hasToken, isInitializing, validateTokenInCookies } = useAuthCookie();
     const [data, setData] = useState<DashboardData | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -35,13 +35,31 @@ export function useDashboardData(): UseDashboardDataResult {
         const controller = new AbortController();
 
         async function fetchDashboard() {
+            if (isInitializing) {
+                return;
+            }
+
+            if (!hasToken || !token) {
+                const hasValidSession = validateTokenInCookies();
+                if (hasValidSession) {
+                    return;
+                }
+
+                setData(null);
+                setError("Sessão expirada. Faça login novamente para acessar o dashboard.");
+                setIsLoading(false);
+                return;
+            }
+
             setIsLoading(true);
             setError(null);
 
             try {
                 const response = await fetch(`${getApiBaseUrl()}/dashboard`, {
                     signal: controller.signal,
-                    headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
                 });
 
                 if (!response.ok) {
@@ -66,7 +84,7 @@ export function useDashboardData(): UseDashboardDataResult {
         return () => {
             controller.abort();
         };
-    }, [token, fetchKey]);
+    }, [token, hasToken, isInitializing, fetchKey, validateTokenInCookies]);
 
     return {
         data,

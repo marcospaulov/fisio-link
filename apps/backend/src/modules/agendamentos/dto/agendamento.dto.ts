@@ -5,5 +5,5 @@ export type CreateAgendamentoDto = {
 };
 
 export type UpdateStatusAgendamentoDto = {
-  status: 'CONFIRMADO' | 'CANCELADO';
+  status: 'CONFIRMADO' | 'CANCELADO' | 'CONCLUIDO';
 };

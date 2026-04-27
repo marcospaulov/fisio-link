@@ -55,10 +55,6 @@ export function ProfilePageContent({ profileId }: ProfilePageContentProps) {
                                     professionalId={profile.professional.databaseId}
                                     professionalName={profile.professional.name}
                                     specialty={profile.professional.title}
-                                    monthLabel={profile.booking.monthLabel}
-                                    weekDays={profile.booking.weekDays}
-                                    days={profile.booking.days}
-                                    timeSlots={profile.booking.timeSlots}
                                     price={profile.services[0]?.price || "R$ 0,00"}
                                 />
                             </div>

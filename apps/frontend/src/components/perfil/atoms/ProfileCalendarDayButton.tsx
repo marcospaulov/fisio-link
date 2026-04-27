@@ -12,7 +12,7 @@ export function ProfileCalendarDayButton({ day, isSelected, onClick }: ProfileCa
         ? active
             ? "bg-brand-primary text-white font-bold shadow-soft"
             : "hover:bg-brand-primary/20 text-neutral-text-strong"
-        : "text-neutral-border cursor-not-allowed";
+        : "text-neutral-border bg-neutral-surface/70 opacity-60 cursor-not-allowed";
 
     return (
         <button

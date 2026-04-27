@@ -12,7 +12,7 @@ export function ProfileTimeSlotButton({ slot, isSelected, onClick }: ProfileTime
         ? active
             ? "border-2 border-brand-primary bg-brand-primary/10 text-brand-primary"
             : "border border-neutral-border hover:border-brand-primary hover:text-brand-primary text-neutral-text-strong"
-        : "bg-neutral-surface text-neutral-border cursor-not-allowed";
+        : "border border-neutral-border bg-neutral-surface text-neutral-border line-through opacity-65 cursor-not-allowed";
 
     return (
         <button

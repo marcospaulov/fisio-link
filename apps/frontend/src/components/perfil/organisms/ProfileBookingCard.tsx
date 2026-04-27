@@ -1,24 +1,21 @@
 "use client";
 
-import { useState, useMemo, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ProfileCalendarDayButton } from "@/components/perfil/atoms/ProfileCalendarDayButton";
 import { ProfileIcon } from "@/components/perfil/atoms/ProfileIcon";
 import { ProfileTimeSlotButton } from "@/components/perfil/atoms/ProfileTimeSlotButton";
 import { ProfileMonthSelector } from "@/components/perfil/molecules/ProfileMonthSelector";
 import { ProfileSectionHeading } from "@/components/perfil/molecules/ProfileSectionHeading";
-import { PROFILE_CONTENT, type ProfileCalendarDay, type ProfileTimeSlot } from "@/consts/perfil";
+import { PROFILE_CONTENT } from "@/consts/perfil";
 import { BookingFlow } from "@/components/agendamentos/organisms/BookingFlow";
-import { setHours, setMinutes, isValid, parseISO, getDay } from "date-fns";
+import { Loader2 } from "lucide-react";
+import { useProfessionalCalendar } from "@/hooks/useProfessionalCalendar";
 
 type ProfileBookingCardProps = {
     professionalId: number;
     professionalName: string;
     specialty: string;
-    monthLabel: string;
-    weekDays: string[];
-    days: ProfileCalendarDay[];
-    timeSlots: ProfileTimeSlot[];
     price: string;
 };
 
@@ -26,89 +23,37 @@ export function ProfileBookingCard({
     professionalId,
     professionalName,
     specialty,
-    monthLabel,
-    weekDays,
-    days,
-    timeSlots,
     price
 }: ProfileBookingCardProps) {
-    const [selectedDayId, setSelectedDayId] = useState<string | null>(
-        days.find(d => d.isSelected)?.id || days.find(d => d.isAvailable)?.id || null
-    );
-    const [selectedSlotId, setSelectedSlotId] = useState<string | null>(
-        timeSlots.find(s => s.isSelected)?.id || timeSlots.find(s => s.isAvailable)?.id || null
-    );
     const [isModalOpen, setIsModalOpen] = useState(false);
     const searchParams = useSearchParams();
     const containerRef = useRef<HTMLDivElement>(null);
+
+    const {
+        weekDays,
+        monthLabel,
+        leadingEmptyDays,
+        days,
+        timeSlots,
+        selectedDayId,
+        selectedSlotId,
+        selectedDateTimeISO,
+        isLoading,
+        error,
+        noAvailabilityMessage,
+        goToPreviousMonth,
+        goToNextMonth,
+        selectDay,
+        selectSlot,
+    } = useProfessionalCalendar({
+        professionalId,
+    });
 
     useEffect(() => {
         if (searchParams.get("agendar") === "true") {
             containerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
         }
     }, [searchParams]);
-
-    const filteredTimeSlots = useMemo(() => {
-        if (!selectedDayId) return [];
-        try {
-            const date = parseISO(selectedDayId);
-            const dayOfWeek = getDay(date);
-            return timeSlots.filter(slot => slot.dayOfWeek === dayOfWeek);
-        } catch {
-            return [];
-        }
-    }, [selectedDayId, timeSlots]);
-
-    const leadingEmptyDays = useMemo(() => {
-        if (days.length === 0) return 0;
-
-        try {
-            const firstDay = parseISO(days[0].id);
-            if (!isValid(firstDay)) return 0;
-
-            return getDay(firstDay);
-        } catch {
-            return 0;
-        }
-    }, [days]);
-
-    const handleDaySelect = (dayId: string) => {
-        setSelectedDayId(dayId);
-
-        try {
-            const date = parseISO(dayId);
-            const dayOfWeek = getDay(date);
-            const slotsForDay = timeSlots.filter(slot => slot.dayOfWeek === dayOfWeek);
-
-            if (slotsForDay.length > 0) {
-                setSelectedSlotId(slotsForDay[0].id);
-            } else {
-                setSelectedSlotId(null);
-            }
-        } catch {
-            setSelectedSlotId(null);
-        }
-    };
-
-    const selectedDateTimeISO = useMemo(() => {
-        if (!selectedDayId || !selectedSlotId) return "";
-
-        try {
-            // selectedSlotId can be "dayOfWeek-HH:mm" or just "HH:mm" depending on how we set it
-            // but in api.ts we set it as `${dayOfWeek}-${start}`
-            const timePart = selectedSlotId.includes("-") ? selectedSlotId.split("-")[1] : selectedSlotId;
-            const [hours, minutes] = timePart.split(":").map(Number);
-
-            const date = parseISO(selectedDayId);
-            if (!isValid(date)) return "";
-
-            const finalDate = setMinutes(setHours(date, hours), minutes);
-            return finalDate.toISOString();
-        } catch (e) {
-            console.error("Erro ao processar data", e);
-            return "";
-        }
-    }, [selectedDayId, selectedSlotId]);
 
     const handleBookingClick = () => {
         if (selectedDayId && selectedSlotId) {
@@ -130,29 +75,48 @@ export function ProfileBookingCard({
                     nextIcon={PROFILE_CONTENT.booking.nextMonthIcon}
                     previousLabel={PROFILE_CONTENT.booking.previousMonthLabel}
                     nextLabel={PROFILE_CONTENT.booking.nextMonthLabel}
+                    onPreviousMonth={goToPreviousMonth}
+                    onNextMonth={goToNextMonth}
                 />
 
-                <div className="grid grid-cols-7 gap-1 text-center text-xs mb-2">
-                    {weekDays.map((weekDay) => (
-                        <div key={weekDay} className="text-neutral-text-muted">
-                            {weekDay}
+                {isLoading ? (
+                    <div className="flex items-center justify-center gap-2 rounded-xl border border-neutral-border bg-neutral-surface py-10 text-neutral-text-muted">
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        Carregando disponibilidade...
+                    </div>
+                ) : error ? (
+                    <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+                        {error}
+                    </div>
+                ) : noAvailabilityMessage ? (
+                    <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+                        {noAvailabilityMessage}
+                    </div>
+                ) : (
+                    <>
+                        <div className="grid grid-cols-7 gap-1 text-center text-xs mb-2">
+                            {weekDays.map((weekDay) => (
+                                <div key={weekDay} className="text-neutral-text-muted">
+                                    {weekDay}
+                                </div>
+                            ))}
                         </div>
-                    ))}
-                </div>
 
-                <div className="grid grid-cols-7 gap-1">
-                    {Array.from({ length: leadingEmptyDays }).map((_, index) => (
-                        <span key={`empty-${index}`} aria-hidden="true" className="h-9" />
-                    ))}
-                    {days.map((day) => (
-                        <ProfileCalendarDayButton
-                            key={day.id}
-                            day={day}
-                            isSelected={selectedDayId === day.id}
-                            onClick={() => handleDaySelect(day.id)}
-                        />
-                    ))}
-                </div>
+                        <div className="grid grid-cols-7 gap-1">
+                            {Array.from({ length: leadingEmptyDays }).map((_, index) => (
+                                <span key={`empty-${index}`} aria-hidden="true" className="h-9" />
+                            ))}
+                            {days.map((day) => (
+                                <ProfileCalendarDayButton
+                                    key={day.id}
+                                    day={day}
+                                    isSelected={selectedDayId === day.id}
+                                    onClick={() => selectDay(day.id)}
+                                />
+                            ))}
+                        </div>
+                    </>
+                )}
             </div>
 
             <div className="mb-8">
@@ -161,15 +125,15 @@ export function ProfileBookingCard({
                 </label>
 
                 <div className="grid grid-cols-3 gap-2">
-                    {filteredTimeSlots.map((slot) => (
+                    {timeSlots.map((slot) => (
                         <ProfileTimeSlotButton
                             key={slot.id}
                             slot={slot}
                             isSelected={selectedSlotId === slot.id}
-                            onClick={() => setSelectedSlotId(slot.id)}
+                            onClick={() => selectSlot(slot.id)}
                         />
                     ))}
-                    {filteredTimeSlots.length === 0 && (
+                    {timeSlots.length === 0 && !isLoading && !error && !noAvailabilityMessage && (
                         <p className="col-span-3 text-center text-sm text-neutral-text-muted py-4">
                             Nenhum horário disponível para este dia.
                         </p>

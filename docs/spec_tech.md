@@ -12,7 +12,7 @@ A plataforma adotará uma arquitetura inicial de **Monolito Modular**, evoluindo
 
 - **Estilo arquitetural**: API-First com Monolito Modular baseado em Domain-Driven Design (DDD).
 - **Componentes principais**:
-  - _Client Facing_: Web App (Painel do Profissional) e App (App do Paciente/Profissional).
+  - _Client Facing_: Web App (Painel do Profissional) e  App (App do Paciente/Profissional).
   - _API Gateway/Proxy_: Ponto único de entrada, responsável por roteamento, rate limiting e terminação SSL (ex: Nginx ou AWS API Gateway).
   - _Core Services_: Módulos NestJS isolados internamente (IdentityModule, CatalogModule, BookingModule, PaymentModule).
 - **Serviço de observabilidade**: Rastreamento distribuído e coleta de métricas para monitoramento proativo de performance e detecção de anomalias no tempo de resposta (RNF-002).
@@ -27,7 +27,7 @@ A plataforma adotará uma arquitetura inicial de **Monolito Modular**, evoluindo
 ### Frontend
 
 - **Linguagem**: TypeScript
-- **Framework web/**: React.js (Web) / React Native (App para ambos os perfis).
+- **Framework web/**: React.js (Web) / React Native ( App para ambos os perfis).
 - **Estilização**: Tailwind CSS (Web) / StyleSheet API otimizada (React Native).
 
 ### Backend
@@ -114,96 +114,53 @@ Ao utilizar IA para auxiliar na geração de código para este projeto, as segui
 1. **Contexto de Arquitetura**: "Você é um desenvolvedor Node.js Sênior trabalhando em um Monolito Modular utilizando NestJS e TypeScript."
 2. **Padrão de Código**: Exija o uso estrito de tipagem, classes DTO com decorators do `class-validator`, e injeção de dependências limpa através de construtores.
 3. **Tratamento de Erros**: Instrua a IA a criar e utilizar Custom Exception Filters do NestJS (`@Catch()`) para tratamento padronizado de exceções HTTP.
-4. **Persistência**: Peça para gerar o schema do Prisma (ou Entidades do TypeORM) considerando os relacionamentos e índices corretos para geolocalização.
-
-## Modelo de Banco de Dados (Atualizado V3)
+4. **Persistência**: Peça para gerar o schema do Prisma (ou Entidades do TypeORM) considerando os relacionamentos e índices corretos para geolocalizaç�## Modelo de Banco de Dados (Atualizado V2)
 
 A arquitetura de dados utiliza o Supabase como fonte da verdade para dados transacionais e de negócio, enquanto o Clerk atua apenas como Identity Provider.
 
-### Enums
-
-#### UserRole
-- `PACIENTE`
-- `FISIOTERAPEUTA`
-- `ADMIN`
-
-#### StatusVerificacao
-- `PENDENTE`
-- `APROVADO`
-- `REJEITADO`
-
-#### DiaSemana
-- `SEGUNDA`, `TERCA`, `QUARTA`, `QUINTA`, `SEXTA`, `SABADO`, `DOMINGO`
-
-#### StatusAgendamento
-- `PENDENTE`, `CONFIRMADO`, `CANCELADO`, `CONCLUIDO`, `EXPIRADO`
-
 ### Entidades Principais
 
-#### USUARIO (`usuarios`)
+#### USUARIO
 - `id_usuario`: PK (Int, Autoincrement)
 - `clerk_id`: Unique (Varchar) - Referência ao ID do Clerk
 - `email`: Unique (Varchar)
 - `nome`: (Varchar)
 - `telefone`: (Varchar, opcional)
 - `id_endereco`: FK -> ENDERECO.id_endereco (opcional)
-- `role`: Enum (PACIENTE, FISIOTERAPEUTA, ADMIN) [Default: PACIENTE]
+- `role`: Enum (PACIENTE, FISIOTERAPEUTA, ADMIN)
 - `created_at`, `updated_at`
 
-#### ENDERECO (`enderecos`)
+#### ENDERECO
 - `id_endereco`: PK (Int, Autoincrement)
 - `pais`, `estado`, `cidade`, `rua`, `numero`, `bairro`, `cep`
 - `complemento`, `latitude`, `longitude`
 
-#### FISIOTERAPEUTA (`fisioterapeutas`)
+#### FISIOTERAPEUTA
 - `id_fisioterapeuta`: PK (Int, Autoincrement)
 - `id_usuario`: FK -> USUARIO.id_usuario (Unique)
 - `crefito`: Unique (Varchar)
-- `especialidade`: (Varchar)
-- `bio`: (Text, opcional)
-- `foto_perfil`: (Varchar, opcional)
-- `foto_documento_crefito`: (Varchar, opcional)
 - `valor_atendimento`: Decimal(10,2)
 - `raio_atendimento`: Int
-- `status_verificacao`: Enum (PENDENTE, APROVADO, REJEITADO) [Default: APROVADO]
-- `media_avaliacao`: Float [Default: 0]
-- `total_avaliacoes`: Int [Default: 0]
+- `especialidade`: (Varchar)
 
-#### PACIENTE (`pacientes`)
+#### PACIENTE
 - `id_paciente`: PK (Int, Autoincrement)
 - `id_usuario`: FK -> USUARIO.id_usuario (Unique)
 - `cpf`: Unique (Varchar)
 - `convenio`: (Varchar)
 - `descricao`: (Text)
 
-#### DISPONIBILIDADE (`disponibilidades`)
-- `id_disponibilidade`: PK (Int, Autoincrement)
-- `id_fisioterapeuta`: FK -> FISIOTERAPEUTA.id_fisioterapeuta
-- `dia_semana`: Enum (DiaSemana)
-- `hora_inicio`: (String, HH:mm)
-- `hora_fim`: (String, HH:mm)
-- *Constraint*: Unique(id_fisioterapeuta, dia_semana, hora_inicio)
-
-#### AGENDAMENTO (`agendamentos`)
-- `id_agendamento`: PK (Int, Autoincrement)
-- `id_paciente`: FK -> PACIENTE.id_paciente
-- `id_fisioterapeuta`: FK -> FISIOTERAPEUTA.id_fisioterapeuta
-- `data_hora`: (Timestamp)
-- `status`: Enum (StatusAgendamento) [Default: PENDENTE]
-- `observacoes`: (Text, opcional)
-- `expires_at`: (Timestamp, opcional)
-- `created_at`, `updated_at`
-
-#### AVALIACAO (`avaliacoes`)
-- `id_avaliacao`: PK (Int, Autoincrement)
-- `id_agendamento`: FK -> AGENDAMENTO.id_agendamento (Unique)
-- `id_fisioterapeuta`: FK -> FISIOTERAPEUTA.id_fisioterapeuta
-- `nota`: (Int, 1-5)
-- `comentario`: (Text, opcional)
-- `created_at`
-
 ### Regras de Negócio e Constraints
 1. **Unicidade**: O `clerk_id` garante o vínculo seguro entre a autenticação externa e o banco local.
-2. **Separação de Preocupações**: O Clerk armazena apenas `nome`, `email` e `role`. Todos os dados profissionais residem no Supabase.
-3. **Relacionamentos**: `Usuario` possui relacionamento 1:1 com `Fisioterapeuta` ou `Paciente`.
-4. **Agendamento**: Impede sobreposição de horários para o mesmo fisioterapeuta (Regra de Negócio API).
+2. **Separação de Preocupações**: O Clerk armazena apenas `nome`, `email` e `role` (para performance de rotas no front). Todos os dados profissionais e de saúde residem exclusivamente no Supabase.
+3. **Relacionamentos**: `Usuario` possui um relacionamento 1:1 opcional com `Fisioterapeuta` ou `Paciente`.
+4. **Endereçamento**: Um `Usuario` possui um `id_endereco` que aponta para a tabela central de endereços.
+
+### Fluxo de Onboarding
+1. **Webhook**: No `user.created` do Clerk, o backend cria o registro em `USUARIO`.
+2. **Seleção de Perfil**: O usuário escolhe o papel, o backend atualiza a `role` em `USUARIO` e (redundantemente) no Clerk.
+3. **Dados Adicionais**: O frontend envia dados de perfil e endereço via API REST, que são salvos nas tabelas correspondentes e vinculados ao `id_usuario`.
+ora_inicio)
+	 - AGENDA(paciente_id, data_hora_inicio)
+	 - AGENDA(status, data_hora_inicio)
+7) Regra de negocio: impedir sobreposicao de horarios para o mesmo fisioterapeuta.

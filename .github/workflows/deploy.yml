@@ -60,6 +60,23 @@ jobs:
       - name: Terraform Validate
         run: terraform validate
 
+      - name: Import Existing Vercel Projects (if needed)
+        run: |
+          if [ -n "${VERCEL_PROJECT_ID_BACK}" ]; then
+            if [ -n "${TF_VAR_vercel_team_id}" ]; then
+              terraform import 'module.vercel.vercel_project.backend' "${TF_VAR_vercel_team_id}/${VERCEL_PROJECT_ID_BACK}" || terraform import 'module.vercel.vercel_project.backend' "${VERCEL_PROJECT_ID_BACK}" || true
+            else
+              terraform import 'module.vercel.vercel_project.backend' "${VERCEL_PROJECT_ID_BACK}" || true
+            fi
+          fi
+          if [ -n "${VERCEL_PROJECT_ID_FRONT}" ]; then
+            if [ -n "${TF_VAR_vercel_team_id}" ]; then
+              terraform import 'module.vercel.vercel_project.frontend' "${TF_VAR_vercel_team_id}/${VERCEL_PROJECT_ID_FRONT}" || terraform import 'module.vercel.vercel_project.frontend' "${VERCEL_PROJECT_ID_FRONT}" || true
+            else
+              terraform import 'module.vercel.vercel_project.frontend' "${VERCEL_PROJECT_ID_FRONT}" || true
+            fi
+          fi
+
       - name: Terraform Plan
         id: plan
         run: terraform plan -out=tfplan -no-color
@@ -72,9 +89,9 @@ jobs:
           path: infra/terraform/tfplan
           retention-days: 5
 
-      # Apply desativado temporariamente (main e developer)
+      # Apply somente na branch main
       - name: Terraform Apply
-        if: false
+        if: github.ref == 'refs/heads/main'
         run: terraform apply -auto-approve tfplan
   
   # Etapa de Qualidade: Linting e Testes
@@ -116,6 +133,9 @@ jobs:
     name: Deploy Backend
     needs: [quality, terraform]
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/backend
     env:
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_BACK }}
     steps:

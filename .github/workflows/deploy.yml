@@ -91,7 +91,7 @@ jobs:
 
       # Apply somente na branch main
       - name: Terraform Apply
-        if: github.ref == 'refs/heads/main'
+        if: false
         run: terraform apply -auto-approve tfplan
   
   # Etapa de Qualidade: Linting e Testes

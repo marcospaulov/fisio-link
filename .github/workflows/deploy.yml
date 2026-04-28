@@ -72,9 +72,9 @@ jobs:
           path: infra/terraform/tfplan
           retention-days: 5
 
-      # Apply somente na branch main
+      # Apply desativado temporariamente (main e developer)
       - name: Terraform Apply
-        if: github.ref == 'refs/heads/main'
+        if: false
         run: terraform apply -auto-approve tfplan
   
   # Etapa de Qualidade: Linting e Testes

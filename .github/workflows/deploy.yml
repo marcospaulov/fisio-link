@@ -116,9 +116,6 @@ jobs:
     name: Deploy Backend
     needs: [quality, terraform]
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: apps/backend
     env:
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_BACK }}
     steps:
